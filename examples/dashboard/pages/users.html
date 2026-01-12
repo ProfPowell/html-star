@@ -1,0 +1,56 @@
+<h1 class="page-title">Users Management</h1>
+
+<div class="card">
+  <div class="card-header">
+    <h2>All Users</h2>
+    <input type="search" placeholder="Search users..."
+           style="padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 4px;"
+           data-href="/api/users/search"
+           data-target="#users-table"
+           data-trigger="input"
+           data-include="self"
+           name="q">
+  </div>
+  <div class="card-body" id="users-table">
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr style="background: #f9fafb;">
+          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e5e7eb;">Name</th>
+          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e5e7eb;">Email</th>
+          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e5e7eb;">Role</th>
+          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e5e7eb;">Status</th>
+          <th style="padding: 12px; text-align: left; border-bottom: 2px solid #e5e7eb;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">Alice Johnson</td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">alice@example.com</td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">Admin</td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;"><span style="background: #d1fae5; color: #065f46; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem;">Active</span></td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">
+            <a href="#" style="color: #2563eb; text-decoration: none;">Edit</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">Bob Smith</td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">bob@example.com</td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">Editor</td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;"><span style="background: #d1fae5; color: #065f46; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem;">Active</span></td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">
+            <a href="#" style="color: #2563eb; text-decoration: none;">Edit</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">Carol Davis</td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">carol@example.com</td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">Viewer</td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;"><span style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem;">Pending</span></td>
+          <td style="padding: 12px; border-bottom: 1px solid #e5e7eb;">
+            <a href="#" style="color: #2563eb; text-decoration: none;">Edit</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

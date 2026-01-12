@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-transitions>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPA Navigation - html++ Example</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    nav a[data-loading] {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    main {
+      background: white;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      min-height: 300px;
+    }
+
+    main h2 {
+      color: #2563eb;
+      margin-bottom: 15px;
+    }
+
+    main p {
+      margin-bottom: 15px;
+    }
+
+    main ul {
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    /* View Transitions */
+    main {
+      view-transition-name: main-content;
+    }
+
+    ::view-transition-old(main-content) {
+      animation: fade-slide-out 0.15s ease-out;
+    }
+
+    ::view-transition-new(main-content) {
+      animation: fade-slide-in 0.15s ease-in;
+    }
+
+    @keyframes fade-slide-out {
+      to {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+    }
+
+    @keyframes fade-slide-in {
+      from {
+        opacity: 0;
+        transform: translateX(10px);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #10b981;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>html++ SPA Navigation</h1>
+      <!-- Navigation with cascading data-target and data-push -->
+      <nav data-target="#main" data-push>
+        <a href="/examples/spa-nav/pages/home.html">Home</a>
+        <a href="/examples/spa-nav/pages/users.html">Users</a>
+        <a href="/examples/spa-nav/pages/settings.html">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <main id="main">
+      <h2>Welcome to html++</h2>
+      <p>This example demonstrates <strong>SPA-style navigation</strong> using html++.</p>
+      <p>Key features shown:</p>
+      <ul>
+        <li><strong>Cascading attributes</strong> - The nav sets <code>data-target="#main"</code> and <code>data-push</code> for all child links</li>
+        <li><strong>View Transitions</strong> - Smooth animations between pages</li>
+        <li><strong>History management</strong> - Browser back/forward works correctly</li>
+        <li><strong>Progressive enhancement</strong> - Links work without JavaScript too</li>
+      </ul>
+      <p>Click the navigation links above to see it in action!</p>
+      <p><span class="badge">~3.5KB gzipped</span> No build step required.</p>
+    </main>
+  </div>
+
+  <script src="/dist/html++.js"></script>
+</body>
+</html>

@@ -17,6 +17,8 @@
   "scripts": {
     "build": "node esbuild.config.js",
     "dev": "node esbuild.config.js --watch",
+    "serve": "node server.js",
+    "start": "npm run build && npm run serve",
     "test": "vitest run",
     "test:watch": "vitest"
   },

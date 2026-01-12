@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-transitions>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forms - html++ Example</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #2563eb;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 25px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button:disabled,
+    button[data-loading] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Loading state */
+    form[data-loading] {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    /* Result messages */
+    #result {
+      margin-top: 15px;
+    }
+
+    .success {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 15px;
+      border-radius: 4px;
+      border: 1px solid #6ee7b7;
+    }
+
+    .error {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 15px;
+      border-radius: 4px;
+      border: 1px solid #fca5a5;
+    }
+
+    /* Persisted indicator */
+    .persist-indicator {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 5px;
+    }
+
+    code {
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Form Handling</h1>
+    <p class="subtitle">html++ form submission with validation feedback and draft persistence</p>
+
+    <!-- Contact Form with persistence -->
+    <div class="card">
+      <h2>Contact Form (with draft saving)</h2>
+      <p style="margin-bottom: 15px; color: #6b7280; font-size: 0.9rem;">
+        Your input is automatically saved to localStorage. Try typing, then refresh the page!
+      </p>
+
+      <form action="/api/contact" method="post" data-target="#contact-result" data-disable>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required
+                 data-persist="contact-name">
+          <p class="persist-indicator">Auto-saved as draft</p>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required
+                 data-persist="contact-email">
+          <p class="persist-indicator">Auto-saved as draft</p>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required
+                    data-persist="contact-message"></textarea>
+          <p class="persist-indicator">Auto-saved as draft</p>
+        </div>
+
+        <button type="submit">Send Message</button>
+      </form>
+
+      <div id="contact-result"></div>
+    </div>
+
+    <!-- Subscribe Form -->
+    <div class="card">
+      <h2>Newsletter Subscription</h2>
+      <p style="margin-bottom: 15px; color: #6b7280; font-size: 0.9rem;">
+        Simple form with inline result display.
+      </p>
+
+      <form action="/api/subscribe" method="post" data-target="#subscribe-result" data-swap="inner">
+        <div style="display: flex; gap: 10px;">
+          <input type="email" name="email" placeholder="your@email.com" required style="flex: 1;">
+          <button type="submit">Subscribe</button>
+        </div>
+      </form>
+
+      <div id="subscribe-result" style="margin-top: 15px;"></div>
+    </div>
+
+    <!-- Code explanation -->
+    <div class="card">
+      <h2>How it works</h2>
+      <p style="margin-bottom: 10px;">The contact form uses these html++ features:</p>
+      <ul style="margin-left: 20px;">
+        <li><code>data-target="#contact-result"</code> - Where to show the response</li>
+        <li><code>data-disable</code> - Disable form during submission</li>
+        <li><code>data-persist="key"</code> - Auto-save input values to localStorage</li>
+      </ul>
+      <p style="margin-top: 15px; color: #6b7280; font-size: 0.9rem;">
+        Note: This demo requires the dev server to handle form submissions.
+      </p>
+    </div>
+  </div>
+
+  <script src="/dist/html++.js"></script>
+</body>
+</html>
