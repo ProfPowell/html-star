@@ -1,0 +1,41 @@
+{
+  "name": "html-plus-plus",
+  "version": "0.2.0",
+  "description": "A platform-native hypermedia framework for modern browsers",
+  "main": "dist/html++.js",
+  "module": "dist/html++.esm.js",
+  "exports": {
+    ".": {
+      "import": "./dist/html++.esm.js",
+      "require": "./dist/html++.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "node esbuild.config.js",
+    "dev": "node esbuild.config.js --watch",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://local_proxy@127.0.0.1:42793/git/ProfPowell/html-"
+  },
+  "keywords": [
+    "htmx",
+    "hypermedia",
+    "ajax",
+    "spa",
+    "view-transitions"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.27.2",
+    "jsdom": "^27.4.0",
+    "vitest": "^4.0.16"
+  }
+}
