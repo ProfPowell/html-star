@@ -1,0 +1,128 @@
+<h1>JavaScript API</h1>
+<p class="lead">html++ exposes a simple JavaScript API for programmatic control.</p>
+
+<h2>Global Object</h2>
+
+<p>When loaded via script tag, html++ exposes the <code>HPP</code> global:</p>
+
+<pre><code>console.log(HPP.version); // "0.2.0"</code></pre>
+
+<p>When using ES modules:</p>
+
+<pre><code>import HPP from 'html-plus-plus';
+// or
+import { init, resolve, swap } from 'html-plus-plus';</code></pre>
+
+<h2>Core Functions</h2>
+
+<h3>HPP.init(root)</h3>
+<p>Initialize html++ on a DOM subtree. Called automatically on page load and after swaps.</p>
+<pre><code>// Initialize new dynamically added content
+const newContent = document.getElementById('dynamic-content');
+HPP.init(newContent);</code></pre>
+
+<h3>HPP.resolve(element, attribute)</h3>
+<p>Resolve an attribute value by walking up the DOM tree.</p>
+<pre><code>const link = document.querySelector('a');
+const target = HPP.resolve(link, 'target');  // e.g., "#main"
+const swap = HPP.resolve(link, 'swap');      // e.g., "inner"</code></pre>
+
+<h3>HPP.hasAttr(element, attribute)</h3>
+<p>Check if an element has a truthy attribute value.</p>
+<pre><code>if (HPP.hasAttr(link, 'push')) {
+  console.log('This link pushes to history');
+}</code></pre>
+
+<h3>HPP.resolveAll(element)</h3>
+<p>Get all resolved attributes for an element.</p>
+<pre><code>const attrs = HPP.resolveAll(link);
+// { target: "#main", swap: "inner", push: "", transitions: "true" }</code></pre>
+
+<h2>Swap Function</h2>
+
+<h3>HPP.swap(target, html, strategy)</h3>
+<p>Swap content into an element. Returns a Promise.</p>
+<pre><code>const target = document.getElementById('content');
+await HPP.swap(target, '&lt;p&gt;New content&lt;/p&gt;', 'inner');
+
+// With View Transitions (if supported)
+await HPP.swap(target, html, 'append');</code></pre>
+
+<h2>Request Functions</h2>
+
+<h3>HPP.getURL(element)</h3>
+<p>Get the URL from an element.</p>
+<pre><code>const url = HPP.getURL(link); // From href, action, or data-href</code></pre>
+
+<h3>HPP.getMethod(element)</h3>
+<p>Get the HTTP method for an element.</p>
+<pre><code>const method = HPP.getMethod(form); // "POST"</code></pre>
+
+<h3>HPP.shouldSkip(element, url)</h3>
+<p>Check if an element should be skipped by html++.</p>
+<pre><code>if (HPP.shouldSkip(link, link.href)) {
+  console.log('External link or opt-out');
+}</code></pre>
+
+<h2>Persistence Functions</h2>
+
+<h3>HPP.clearPersisted(element)</h3>
+<p>Clear the persisted value for an element.</p>
+<pre><code>const input = document.querySelector('[data-persist]');
+HPP.clearPersisted(input);</code></pre>
+
+<h3>HPP.clearPersistedByPrefix(prefix, scope)</h3>
+<p>Clear all persisted values matching a prefix.</p>
+<pre><code>// Clear all "draft-" values from localStorage
+HPP.clearPersistedByPrefix('draft-');
+
+// Clear from sessionStorage
+HPP.clearPersistedByPrefix('temp-', 'session');</code></pre>
+
+<h2>SSE Functions</h2>
+
+<h3>HPP.closeSSE(element)</h3>
+<p>Close an SSE connection for an element.</p>
+<pre><code>const feed = document.querySelector('[data-sse]');
+HPP.closeSSE(feed);</code></pre>
+
+<h3>HPP.closeAllSSE()</h3>
+<p>Close all SSE connections.</p>
+<pre><code>HPP.closeAllSSE();</code></pre>
+
+<h3>HPP.stopPolling(element)</h3>
+<p>Stop polling for an element.</p>
+<pre><code>const status = document.querySelector('[data-poll]');
+HPP.stopPolling(status);</code></pre>
+
+<h2>Utility Functions</h2>
+
+<h3>HPP.debounce(fn, ms)</h3>
+<p>Create a debounced function.</p>
+<pre><code>const debouncedSearch = HPP.debounce((query) => {
+  console.log('Searching for:', query);
+}, 300);
+
+input.addEventListener('input', (e) => debouncedSearch(e.target.value));</code></pre>
+
+<h2>Configuration</h2>
+
+<h3>HPP.getConfig()</h3>
+<p>Get the current configuration.</p>
+<pre><code>const config = HPP.getConfig();
+// { defaults: {...}, selectors: {...} }</code></pre>
+
+<h3>HPP.clearConfigCache()</h3>
+<p>Clear the cached configuration (useful after dynamic config changes).</p>
+<pre><code>HPP.clearConfigCache();</code></pre>
+
+<h2>Constants</h2>
+
+<h3>HPP.DEFAULTS</h3>
+<p>The built-in default values (read-only).</p>
+<pre><code>console.log(HPP.DEFAULTS);
+// { swap: "inner", transitions: "true", debounce: 300 }</code></pre>
+
+<h3>HPP.version</h3>
+<p>The library version.</p>
+<pre><code>console.log(HPP.version); // "0.2.0"</code></pre>

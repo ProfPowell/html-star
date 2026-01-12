@@ -1,0 +1,113 @@
+<h1>History & URLs</h1>
+<p class="lead">Manage browser history and URLs for proper navigation behavior.</p>
+
+<h2>Push vs Replace</h2>
+
+<p>html++ provides two ways to update the browser URL:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>History Effect</th>
+      <th>Back Button</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>data-push</code></td>
+      <td>Adds new entry</td>
+      <td>Returns to previous</td>
+    </tr>
+    <tr>
+      <td><code>data-replace</code></td>
+      <td>Replaces current entry</td>
+      <td>Skips this page</td>
+    </tr>
+    <tr>
+      <td>(neither)</td>
+      <td>No URL change</td>
+      <td>N/A</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>When to Use Each</h2>
+
+<h3>data-push (Navigation)</h3>
+<p>Use for navigation between pages:</p>
+<pre><code>&lt;nav data-target="#main" data-push&gt;
+  &lt;a href="/home"&gt;Home&lt;/a&gt;
+  &lt;a href="/about"&gt;About&lt;/a&gt;
+  &lt;a href="/contact"&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+
+<h3>data-replace (Filters/Pagination)</h3>
+<p>Use when you don't want cluttered history:</p>
+<pre><code>&lt;!-- Pagination shouldn't add history for each page --&gt;
+&lt;div class="pagination" data-target="#results" data-replace&gt;
+  &lt;a href="/search?page=1"&gt;1&lt;/a&gt;
+  &lt;a href="/search?page=2"&gt;2&lt;/a&gt;
+  &lt;a href="/search?page=3"&gt;3&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+
+<h3>No URL Change (Inline Updates)</h3>
+<p>Use when the update doesn't represent a new "page":</p>
+<pre><code>&lt;!-- Inline edit doesn't need a URL --&gt;
+&lt;button data-href="/users/123/edit"
+        data-target="#user-form"&gt;
+  Edit
+&lt;/button&gt;</code></pre>
+
+<h2>Back/Forward Navigation</h2>
+
+<p>html++ handles browser back/forward buttons by reloading the page. This ensures the correct state is shown without complex state management.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title">Why reload?</div>
+  <p>html++ prioritizes simplicity over complexity. Rather than maintaining a JavaScript-based history stack, it lets the browser do what it does best—navigate to URLs.</p>
+</div>
+
+<h2>Bookmarkable URLs</h2>
+
+<p>Because html++ uses real URLs, all your pages are bookmarkable and shareable. If someone shares a URL, they get the same page.</p>
+
+<h2>Example: SPA Navigation</h2>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en" data-transitions&gt;
+&lt;body data-target="#main"&gt;
+  &lt;nav data-push&gt;
+    &lt;a href="/"&gt;Home&lt;/a&gt;
+    &lt;a href="/dashboard"&gt;Dashboard&lt;/a&gt;
+    &lt;a href="/settings"&gt;Settings&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;main id="main"&gt;
+    &lt;!-- Content here --&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<p>This gives you:</p>
+<ul>
+  <li>✅ SPA-like navigation (no full page reload)</li>
+  <li>✅ Working back/forward buttons</li>
+  <li>✅ Bookmarkable URLs</li>
+  <li>✅ Works without JavaScript (graceful degradation)</li>
+</ul>
+
+<h2>Inheritance</h2>
+
+<p>Both <code>data-push</code> and <code>data-replace</code> inherit from ancestors:</p>
+
+<pre><code>&lt;nav data-target="#main" data-push&gt;
+  &lt;!-- All links here will push --&gt;
+  &lt;a href="/home"&gt;Home&lt;/a&gt;
+  &lt;a href="/about"&gt;About&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;aside data-target="#sidebar"&gt;
+  &lt;!-- These won't push (no data-push inherited) --&gt;
+  &lt;a href="/help"&gt;Help&lt;/a&gt;
+&lt;/aside&gt;</code></pre>

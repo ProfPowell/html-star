@@ -1,0 +1,49 @@
+<h1>Introduction</h1>
+<p class="lead">html++ enhances well-written HTML with declarative AJAX capabilities, rewarding semantic markup by inferring behavior from standard attributes.</p>
+
+<h2>What is html++?</h2>
+
+<p>html++ is a lightweight JavaScript library that brings AJAX capabilities to your HTML using <code>data-*</code> attributes. Instead of writing JavaScript to handle clicks, fetch data, and update the DOM, you simply add attributes to your existing HTML elements.</p>
+
+<div class="callout callout-info">
+  <div class="callout-title">Philosophy</div>
+  <p>html++ follows the principle of <strong>progressive enhancement</strong>. Your pages work perfectly without JavaScript—html++ just makes them better.</p>
+</div>
+
+<h2>Core Principles</h2>
+
+<ol>
+  <li><strong>Inference over annotation</strong> — URLs from <code>href</code>/<code>action</code>, methods from <code>method</code>/<code>formmethod</code></li>
+  <li><strong>Cascade over repetition</strong> — Parent attributes flow to children; override when needed</li>
+  <li><strong>Platform over abstraction</strong> — View Transitions, Navigation API, Dialog, Popover</li>
+  <li><strong>Valid HTML only</strong> — All configuration via <code>data-*</code> attributes or <code>&lt;meta&gt;</code> tags</li>
+  <li><strong>Progressive enhancement</strong> — Links work without JS; JS makes them better</li>
+</ol>
+
+<h2>Why html++?</h2>
+
+<p>Modern web development often requires complex JavaScript frameworks to achieve simple interactions. html++ takes a different approach:</p>
+
+<ul>
+  <li><strong>No build step</strong> — Just add a script tag and start using it</li>
+  <li><strong>Tiny footprint</strong> — Under 4KB gzipped, no dependencies</li>
+  <li><strong>Standards-based</strong> — Uses native browser APIs like View Transitions</li>
+  <li><strong>Accessible by default</strong> — Works with screen readers and keyboard navigation</li>
+</ul>
+
+<h2>What html++ is NOT</h2>
+
+<p>html++ is intentionally minimal. It does not include:</p>
+
+<ul>
+  <li>DOM diffing/morphing (use idiomorph if needed)</li>
+  <li>Client-side routing (uses real URLs)</li>
+  <li>State management (use native APIs or other libraries)</li>
+  <li>WebSocket support (SSE only)</li>
+</ul>
+
+<p>These limitations are features, not bugs. They keep the library small and focused.</p>
+
+<h2>Next Steps</h2>
+
+<p>Ready to get started? Check out the <a href="/docs/pages/installation.html" data-push>Installation guide</a> or jump straight to the <a href="/docs/pages/quick-start.html" data-push>Quick Start</a>.</p>

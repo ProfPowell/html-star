@@ -1,0 +1,122 @@
+<h1>Persistence</h1>
+<p class="lead">Automatically save and restore form input values using localStorage or sessionStorage.</p>
+
+<h2>Basic Usage</h2>
+
+<p>Add <code>data-persist</code> to any input to save its value:</p>
+
+<pre><code>&lt;input type="text"
+       name="draft-title"
+       data-persist="article-title"&gt;</code></pre>
+
+<p>The value is automatically:</p>
+<ul>
+  <li>Restored when the page loads</li>
+  <li>Saved on every input change</li>
+</ul>
+
+<h2>Storage Scope</h2>
+
+<p>By default, values are saved to <code>localStorage</code> (persists across sessions). Use <code>data-persist-scope</code> for session-only storage:</p>
+
+<pre><code>&lt;!-- Persists across browser sessions --&gt;
+&lt;input data-persist="username"&gt;
+
+&lt;!-- Cleared when browser closes --&gt;
+&lt;input data-persist="temp-search"
+       data-persist-scope="session"&gt;</code></pre>
+
+<h2>Form Draft Example</h2>
+
+<p>Save an entire form as a draft:</p>
+
+<pre><code>&lt;form action="/posts" method="post"&gt;
+  &lt;input name="title"
+         data-persist="post-draft-title"
+         placeholder="Title"&gt;
+
+  &lt;textarea name="body"
+            data-persist="post-draft-body"
+            placeholder="Write your post..."&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Publish&lt;/button&gt;
+  &lt;button type="reset"&gt;Clear Draft&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+<div class="callout callout-info">
+  <div class="callout-title">Form Reset</div>
+  <p>When a form is reset, html++ automatically clears the persisted values for all inputs in that form.</p>
+</div>
+
+<h2>Supported Input Types</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Input Type</th>
+      <th>What's Saved</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>text, email, tel, url, etc.</td>
+      <td>value</td>
+    </tr>
+    <tr>
+      <td>textarea</td>
+      <td>value</td>
+    </tr>
+    <tr>
+      <td>checkbox</td>
+      <td>checked state</td>
+    </tr>
+    <tr>
+      <td>radio</td>
+      <td>selected value</td>
+    </tr>
+    <tr>
+      <td>select</td>
+      <td>selected value</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Storage Keys</h2>
+
+<p>Values are stored with a <code>hpp:</code> prefix to avoid conflicts:</p>
+
+<pre><code>&lt;input data-persist="my-key"&gt;
+&lt;!-- Stored as: localStorage["hpp:my-key"] --&gt;</code></pre>
+
+<h2>JavaScript API</h2>
+
+<p>Clear persisted values programmatically:</p>
+
+<pre><code>// Clear a specific element's persisted value
+HPP.clearPersisted(document.querySelector('[data-persist="draft"]'));
+
+// Clear all values with a prefix
+HPP.clearPersistedByPrefix('post-draft');
+
+// Clear all (session storage)
+HPP.clearPersistedByPrefix('', 'session');</code></pre>
+
+<h2>User Preferences Example</h2>
+
+<pre><code>&lt;!-- Theme preference --&gt;
+&lt;select data-persist="theme-preference"
+        onchange="applyTheme(this.value)"&gt;
+  &lt;option value="light"&gt;Light&lt;/option&gt;
+  &lt;option value="dark"&gt;Dark&lt;/option&gt;
+  &lt;option value="system"&gt;System&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;!-- Sidebar collapsed state --&gt;
+&lt;input type="checkbox"
+       data-persist="sidebar-collapsed"
+       onchange="toggleSidebar(this.checked)"&gt;</code></pre>
+
+<div class="callout callout-warning">
+  <div class="callout-title">Privacy Consideration</div>
+  <p>Don't persist sensitive data like passwords or personal information. Use session storage for sensitive drafts that should be cleared when the browser closes.</p>
+</div>

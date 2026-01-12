@@ -1,0 +1,140 @@
+<h1>Attribute Cascade</h1>
+<p class="lead">html++ attributes cascade down the DOM tree like CSS properties. Set once, inherit everywhere.</p>
+
+<h2>The Key Insight</h2>
+
+<p>Instead of repeating attributes on every element:</p>
+
+<pre><code>&lt;!-- Without cascade (verbose) --&gt;
+&lt;nav&gt;
+  &lt;a href="/" data-target="#main" data-push&gt;Home&lt;/a&gt;
+  &lt;a href="/users" data-target="#main" data-push&gt;Users&lt;/a&gt;
+  &lt;a href="/settings" data-target="#main" data-push&gt;Settings&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+
+<p>Set them once on the parent:</p>
+
+<pre><code>&lt;!-- With cascade (clean) --&gt;
+&lt;nav data-target="#main" data-push&gt;
+  &lt;a href="/"&gt;Home&lt;/a&gt;
+  &lt;a href="/users"&gt;Users&lt;/a&gt;
+  &lt;a href="/settings"&gt;Settings&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+
+<h2>How It Works</h2>
+
+<p>When html++ needs an attribute value, it walks up the DOM tree:</p>
+
+<ol>
+  <li>Check the element itself</li>
+  <li>Check each parent element up to <code>&lt;body&gt;</code></li>
+  <li>Check the <code>&lt;html&gt;</code> element</li>
+  <li>Check <code>&lt;meta&gt;</code> tags in the head</li>
+  <li>Use built-in defaults</li>
+</ol>
+
+<p>The first value found wins (nearest ancestor).</p>
+
+<h2>Inheritance Example</h2>
+
+<pre><code>&lt;html data-swap="inner"&gt;           &lt;!-- Global default --&gt;
+  &lt;body data-target="#main"&gt;       &lt;!-- All descendants target #main --&gt;
+    &lt;nav data-push&gt;                &lt;!-- Nav links push history --&gt;
+      &lt;a href="/"&gt;Home&lt;/a&gt;         &lt;!-- → #main, pushes --&gt;
+      &lt;a href="/users"&gt;Users&lt;/a&gt;   &lt;!-- → #main, pushes --&gt;
+      &lt;a href="/login"
+         data-target="#modal"&gt;     &lt;!-- → #modal (override) --&gt;
+        Login
+      &lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;aside data-target="#sidebar"&gt; &lt;!-- Override for this section --&gt;
+      &lt;a href="/help"&gt;Help&lt;/a&gt;     &lt;!-- → #sidebar --&gt;
+    &lt;/aside&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h2>Inheritable Attributes</h2>
+
+<p>Not all attributes inherit. Here's the breakdown:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Attribute</th>
+      <th>Inherits</th>
+      <th>Rationale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>data-target</code></td>
+      <td>✅</td>
+      <td>Container defines where children load</td>
+    </tr>
+    <tr>
+      <td><code>data-swap</code></td>
+      <td>✅</td>
+      <td>Consistent swap strategy for section</td>
+    </tr>
+    <tr>
+      <td><code>data-push</code></td>
+      <td>✅</td>
+      <td>Navigation sections push history</td>
+    </tr>
+    <tr>
+      <td><code>data-confirm</code></td>
+      <td>✅</td>
+      <td>Dangerous zones require confirmation</td>
+    </tr>
+    <tr>
+      <td><code>data-transitions</code></td>
+      <td>✅</td>
+      <td>Enable/disable for sections</td>
+    </tr>
+    <tr>
+      <td><code>data-trigger</code></td>
+      <td>❌</td>
+      <td>Element-specific</td>
+    </tr>
+    <tr>
+      <td><code>data-select</code></td>
+      <td>❌</td>
+      <td>Request-specific</td>
+    </tr>
+    <tr>
+      <td><code>data-persist</code></td>
+      <td>❌</td>
+      <td>Must be explicit</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Opting Out</h2>
+
+<p>Use an empty string to break inheritance:</p>
+
+<pre><code>&lt;nav data-target="#main" data-push&gt;
+  &lt;a href="/dashboard"&gt;Dashboard&lt;/a&gt;  &lt;!-- AJAX --&gt;
+  &lt;a href="/logout" data-target=""&gt;Logout&lt;/a&gt;  &lt;!-- Full page --&gt;
+&lt;/nav&gt;</code></pre>
+
+<p>The <code>data-target=""</code> explicitly opts out, making that link behave like a normal link.</p>
+
+<h2>Configuration Priority</h2>
+
+<p>From lowest to highest priority:</p>
+
+<ol>
+  <li>Built-in defaults (<code>swap: "inner"</code>, etc.)</li>
+  <li><code>&lt;meta name="html++:*"&gt;</code> tags</li>
+  <li><code>&lt;html data-*&gt;</code> attributes</li>
+  <li><code>&lt;body data-*&gt;</code> attributes</li>
+  <li>Ancestor <code>data-*</code> (nearest wins)</li>
+  <li>Element's own <code>data-*</code></li>
+</ol>
+
+<div class="callout callout-tip">
+  <div class="callout-title">Pro Tip</div>
+  <p>Set sensible defaults on <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>, then override only where needed. This keeps your HTML clean and consistent.</p>
+</div>

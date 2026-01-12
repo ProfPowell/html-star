@@ -1,0 +1,125 @@
+<h1>Quick Start</h1>
+<p class="lead">Build your first html++ enhanced page in under 5 minutes.</p>
+
+<h2>Step 1: Add the Script</h2>
+
+<p>Include html++ in your HTML file:</p>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title&gt;My html++ App&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Your content here --&gt;
+
+  &lt;script src="https://unpkg.com/html-plus-plus"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h2>Step 2: Create Navigation</h2>
+
+<p>Add a navigation with <code>data-target</code> to specify where content loads:</p>
+
+<pre><code>&lt;nav data-target="#main" data-push&gt;
+  &lt;a href="/pages/home.html"&gt;Home&lt;/a&gt;
+  &lt;a href="/pages/about.html"&gt;About&lt;/a&gt;
+  &lt;a href="/pages/contact.html"&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main id="main"&gt;
+  &lt;h1&gt;Welcome!&lt;/h1&gt;
+  &lt;p&gt;Click a link above to load content.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+
+<div class="callout callout-info">
+  <div class="callout-title">What's happening?</div>
+  <ul>
+    <li><code>data-target="#main"</code> — Load content into the #main element</li>
+    <li><code>data-push</code> — Update the browser URL (enables back button)</li>
+    <li>All child links inherit these attributes automatically!</li>
+  </ul>
+</div>
+
+<h2>Step 3: Create Page Fragments</h2>
+
+<p>Create simple HTML files for each page. No <code>&lt;html&gt;</code> or <code>&lt;head&gt;</code> needed—just the content:</p>
+
+<p><strong>pages/home.html:</strong></p>
+<pre><code>&lt;h1&gt;Home&lt;/h1&gt;
+&lt;p&gt;Welcome to our website!&lt;/p&gt;</code></pre>
+
+<p><strong>pages/about.html:</strong></p>
+<pre><code>&lt;h1&gt;About&lt;/h1&gt;
+&lt;p&gt;Learn more about us.&lt;/p&gt;</code></pre>
+
+<h2>Step 4: Add View Transitions (Optional)</h2>
+
+<p>Enable smooth animations by adding <code>data-transitions</code> to your html element:</p>
+
+<pre><code>&lt;html lang="en" data-transitions&gt;</code></pre>
+
+<p>Add some CSS for the transition:</p>
+
+<pre><code>#main {
+  view-transition-name: main-content;
+}
+
+::view-transition-old(main-content) {
+  animation: fade-out 0.15s ease-out;
+}
+
+::view-transition-new(main-content) {
+  animation: fade-in 0.15s ease-in;
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}</code></pre>
+
+<h2>Complete Example</h2>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en" data-transitions&gt;
+&lt;head&gt;
+  &lt;title&gt;My html++ App&lt;/title&gt;
+  &lt;style&gt;
+    #main { view-transition-name: main; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;nav data-target="#main" data-push&gt;
+    &lt;a href="/pages/home.html"&gt;Home&lt;/a&gt;
+    &lt;a href="/pages/about.html"&gt;About&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;main id="main"&gt;
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+  &lt;/main&gt;
+
+  &lt;script src="https://unpkg.com/html-plus-plus"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h2>Try It Out</h2>
+
+<p>That's it! You now have SPA-style navigation with:</p>
+
+<ul>
+  <li>✅ AJAX page loading</li>
+  <li>✅ Browser history support</li>
+  <li>✅ Smooth View Transitions</li>
+  <li>✅ Graceful fallback (works without JS)</li>
+</ul>
+
+<h2>Next Steps</h2>
+
+<ul>
+  <li><a href="/docs/pages/cascade.html" data-push>Learn about attribute cascade</a></li>
+  <li><a href="/docs/pages/swapping.html" data-push>Explore swap strategies</a></li>
+  <li><a href="/examples/" data-target="">Browse interactive examples</a></li>
+</ul>

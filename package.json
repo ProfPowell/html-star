@@ -20,7 +20,10 @@
     "serve": "node server.js",
     "start": "npm run build && npm run serve",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:all": "npm run test && npm run test:e2e"
   },
   "repository": {
     "type": "git",
@@ -36,6 +39,7 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
     "esbuild": "^0.27.2",
     "jsdom": "^27.4.0",
     "vitest": "^4.0.16"

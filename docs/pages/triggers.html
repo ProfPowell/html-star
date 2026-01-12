@@ -1,0 +1,146 @@
+<h1>Triggers</h1>
+<p class="lead">Control when requests are made with various trigger events.</p>
+
+<h2>Default Triggers</h2>
+
+<p>html++ uses sensible defaults based on element type:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Element</th>
+      <th>Default Trigger</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>&lt;a&gt;</code></td>
+      <td>click</td>
+    </tr>
+    <tr>
+      <td><code>&lt;button&gt;</code></td>
+      <td>click</td>
+    </tr>
+    <tr>
+      <td><code>&lt;form&gt;</code></td>
+      <td>submit</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Custom Triggers</h2>
+
+<p>Use <code>data-trigger</code> to specify a different trigger:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Trigger</th>
+      <th>When it fires</th>
+      <th>Use Case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>click</code></td>
+      <td>Element is clicked</td>
+      <td>Buttons, links</td>
+    </tr>
+    <tr>
+      <td><code>submit</code></td>
+      <td>Form is submitted</td>
+      <td>Forms</td>
+    </tr>
+    <tr>
+      <td><code>change</code></td>
+      <td>Value changes (blur)</td>
+      <td>Selects, checkboxes</td>
+    </tr>
+    <tr>
+      <td><code>input</code></td>
+      <td>Value changes (debounced)</td>
+      <td>Search inputs</td>
+    </tr>
+    <tr>
+      <td><code>visible</code></td>
+      <td>Element enters viewport</td>
+      <td>Infinite scroll</td>
+    </tr>
+    <tr>
+      <td><code>load</code></td>
+      <td>Immediately on init</td>
+      <td>Load on page load</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+
+<h3>Live Search (input)</h3>
+<pre><code>&lt;input type="search"
+       name="q"
+       data-href="/search"
+       data-target="#results"
+       data-trigger="input"
+       data-include="self"&gt;
+&lt;div id="results"&gt;&lt;/div&gt;</code></pre>
+
+<p>Fires on each keystroke, debounced by 300ms (configurable).</p>
+
+<h3>Filter Select (change)</h3>
+<pre><code>&lt;select name="category"
+        data-href="/products"
+        data-target="#products"
+        data-trigger="change"
+        data-include="self"&gt;
+  &lt;option value="all"&gt;All&lt;/option&gt;
+  &lt;option value="electronics"&gt;Electronics&lt;/option&gt;
+  &lt;option value="books"&gt;Books&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+
+<h3>Infinite Scroll (visible)</h3>
+<pre><code>&lt;div data-href="/posts?page=2"
+     data-trigger="visible"
+     data-target="#feed"
+     data-swap="beforeend"&gt;
+  Loading more...
+&lt;/div&gt;</code></pre>
+
+<p>Uses IntersectionObserver. Fires once when element becomes visible.</p>
+
+<h3>Load on Init (load)</h3>
+<pre><code>&lt;div data-href="/api/status"
+     data-trigger="load"
+     data-target="self"&gt;
+  Loading status...
+&lt;/div&gt;</code></pre>
+
+<p>Fires immediately when html++ initializes.</p>
+
+<h2>Including Values</h2>
+
+<p>Use <code>data-include</code> to include input values in the request:</p>
+
+<pre><code>&lt;!-- Include self --&gt;
+&lt;input name="q" data-include="self"&gt;
+
+&lt;!-- Include by selector --&gt;
+&lt;button data-include="#filters input"&gt;Apply&lt;/button&gt;
+
+&lt;!-- Include entire form --&gt;
+&lt;button data-include="form"&gt;Submit&lt;/button&gt;</code></pre>
+
+<h2>Debounce Configuration</h2>
+
+<p>The default debounce for <code>input</code> trigger is 300ms. Override it:</p>
+
+<pre><code>&lt;!-- Via data attribute (element level) --&gt;
+&lt;input data-trigger="input" data-debounce="500"&gt;
+
+&lt;!-- Via meta tag (global) --&gt;
+&lt;meta name="html++:debounce" content="200"&gt;</code></pre>
+
+<div class="callout callout-warning">
+  <div class="callout-title">Note on trigger inheritance</div>
+  <p><code>data-trigger</code> does NOT inherit from ancestors. Each element must specify its own trigger if it differs from the default.</p>
+</div>

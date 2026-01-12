@@ -1,0 +1,90 @@
+<h1>Installation</h1>
+<p class="lead">Add html++ to your project in seconds. No build step required.</p>
+
+<h2>CDN (Recommended)</h2>
+
+<p>The fastest way to get started is via CDN. Just add this script tag:</p>
+
+<pre><code>&lt;script src="https://unpkg.com/html-plus-plus"&gt;&lt;/script&gt;</code></pre>
+
+<p>Or use jsDelivr:</p>
+
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/html-plus-plus"&gt;&lt;/script&gt;</code></pre>
+
+<h2>npm</h2>
+
+<p>If you prefer npm:</p>
+
+<pre><code>npm install html-plus-plus</code></pre>
+
+<p>Then import it in your JavaScript:</p>
+
+<pre><code>// ES Modules
+import HPP from 'html-plus-plus';
+
+// Or CommonJS
+const HPP = require('html-plus-plus');</code></pre>
+
+<h2>Download</h2>
+
+<p>You can also download the files directly:</p>
+
+<ul>
+  <li><a href="/dist/html++.min.js">html++.min.js</a> — Minified production build (~3.5KB gzipped)</li>
+  <li><a href="/dist/html++.js">html++.js</a> — Development build with source maps</li>
+  <li><a href="/dist/html++.esm.js">html++.esm.js</a> — ES Module build</li>
+</ul>
+
+<h2>Verification</h2>
+
+<p>To verify html++ is loaded correctly, open your browser console and type:</p>
+
+<pre><code>console.log(HPP.version); // Should print "0.2.0"</code></pre>
+
+<h2>Browser Support</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Chrome</th>
+      <th>Firefox</th>
+      <th>Safari</th>
+      <th>Edge</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Core (fetch, data-*)</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td>View Transitions</td>
+      <td>111+</td>
+      <td>❌*</td>
+      <td>18+</td>
+      <td>111+</td>
+    </tr>
+    <tr>
+      <td>dialog.showModal()</td>
+      <td>✅</td>
+      <td>✅</td>
+      <td>15.4+</td>
+      <td>✅</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>* Firefox View Transitions behind flag, expected 2025.</em></p>
+
+<div class="callout callout-tip">
+  <div class="callout-title">Graceful Degradation</div>
+  <p>Core functionality works in all modern browsers. View Transitions are automatically skipped in unsupported browsers.</p>
+</div>
+
+<h2>Next Steps</h2>
+
+<p>Now that html++ is installed, head to the <a href="/docs/pages/quick-start.html" data-push>Quick Start guide</a> to build your first enhanced page.</p>

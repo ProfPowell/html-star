@@ -1,0 +1,152 @@
+<h1>URL & Method Inference</h1>
+<p class="lead">html++ intelligently infers request URLs and methods from standard HTML attributes.</p>
+
+<h2>URL Inference</h2>
+
+<p>html++ gets the request URL from standard HTML attributes:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Element</th>
+      <th>URL Source</th>
+      <th>Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>&lt;a&gt;</code></td>
+      <td><code>href</code></td>
+      <td><code>&lt;a href="/users"&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>&lt;form&gt;</code></td>
+      <td><code>action</code></td>
+      <td><code>&lt;form action="/submit"&gt;</code></td>
+    </tr>
+    <tr>
+      <td><code>&lt;button&gt;</code> in form</td>
+      <td><code>formaction</code></td>
+      <td><code>&lt;button formaction="/save"&gt;</code></td>
+    </tr>
+    <tr>
+      <td>Any element</td>
+      <td><code>data-href</code></td>
+      <td><code>&lt;div data-href="/api/data"&gt;</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Priority: <code>data-href</code> > <code>href</code> > <code>action</code> > <code>formaction</code></p>
+
+<h2>Method Inference</h2>
+
+<p>The HTTP method is inferred similarly:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Element</th>
+      <th>Method Source</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>&lt;a&gt;</code></td>
+      <td>(implicit)</td>
+      <td>GET</td>
+    </tr>
+    <tr>
+      <td><code>&lt;form&gt;</code></td>
+      <td><code>method</code></td>
+      <td>GET</td>
+    </tr>
+    <tr>
+      <td><code>&lt;button&gt;</code> in form</td>
+      <td><code>formmethod</code></td>
+      <td>Form's method</td>
+    </tr>
+    <tr>
+      <td>Any element</td>
+      <td><code>data-method</code></td>
+      <td>GET</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Examples</h2>
+
+<h3>Links (GET by default)</h3>
+<pre><code>&lt;!-- Uses href, method is GET --&gt;
+&lt;a href="/users" data-target="#main"&gt;View Users&lt;/a&gt;</code></pre>
+
+<h3>Forms</h3>
+<pre><code>&lt;!-- Uses action and method --&gt;
+&lt;form action="/users" method="post" data-target="#result"&gt;
+  &lt;input name="email" type="email"&gt;
+  &lt;button&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+<h3>Custom Methods</h3>
+<pre><code>&lt;!-- DELETE request --&gt;
+&lt;button data-href="/users/123"
+        data-method="delete"
+        data-target="#user-row"
+        data-swap="delete"&gt;
+  Delete User
+&lt;/button&gt;</code></pre>
+
+<h3>Non-Link Elements</h3>
+<pre><code>&lt;!-- Any element can make requests --&gt;
+&lt;div data-href="/api/status"
+     data-trigger="load"
+     data-target="self"&gt;
+  Loading status...
+&lt;/div&gt;</code></pre>
+
+<h2>Skip Rules</h2>
+
+<p>html++ automatically skips certain elements:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Condition</th>
+      <th>Example</th>
+      <th>Reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>External URL</td>
+      <td><code>href="https://other.com"</code></td>
+      <td>Different origin</td>
+    </tr>
+    <tr>
+      <td>Anchor link</td>
+      <td><code>href="#section"</code></td>
+      <td>In-page navigation</td>
+    </tr>
+    <tr>
+      <td>Download</td>
+      <td><code>&lt;a download&gt;</code></td>
+      <td>File download</td>
+    </tr>
+    <tr>
+      <td>New window</td>
+      <td><code>target="_blank"</code></td>
+      <td>Opens new window</td>
+    </tr>
+    <tr>
+      <td>Opt-out</td>
+      <td><code>data-target=""</code></td>
+      <td>Explicitly disabled</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-info">
+  <div class="callout-title">Why Inference?</div>
+  <p>By using standard HTML attributes, your markup stays clean and valid. Links work without JavaScript, and html++ enhances them when available. No need for redundant <code>data-url</code> attributes when <code>href</code> already exists!</p>
+</div>
