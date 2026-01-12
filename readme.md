@@ -1,4 +1,4 @@
-# html++ v2
+# html-star v2
 
 **A platform-native hypermedia framework for modern browsers**
 
@@ -10,7 +10,7 @@ Target Size: < 4KB gzipped
 
 ## Philosophy
 
-html++ enhances well-written HTML with declarative AJAX capabilities. It rewards semantic markup by inferring behavior from standard attributes, cascading configuration down the DOM like CSS, and leveraging modern platform APIs.
+html-star enhances well-written HTML with declarative AJAX capabilities. It rewards semantic markup by inferring behavior from standard attributes, cascading configuration down the DOM like CSS, and leveraging modern platform APIs.
 
 ### Core Principles
 
@@ -704,12 +704,12 @@ Graceful degradation: Core functionality works everywhere. View Transitions enha
 
 ### Overview
 
-Build html++ as a production-ready library using Claude Code for rapid, test-driven implementation.
+Build html-star as a production-ready library using Claude Code for rapid, test-driven implementation.
 
 ### Repository Structure
 
 ```
-html-plus-plus/
+html-star/
 ├── src/
 │   ├── index.js           # Entry, auto-init, exports
 │   ├── config.js          # Meta/JSON/attribute config loading
