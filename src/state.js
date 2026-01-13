@@ -6,10 +6,10 @@
  */
 
 // Storage key prefix to avoid collisions
-const PREFIX = 'hpp:';
+const PREFIX = 'htmlstar:';
 
 // Track initialized elements
-const INIT_KEY = '_hppPersist';
+const INIT_KEY = '_htmlstarPersist';
 
 /**
  * Get the appropriate storage based on scope
@@ -87,7 +87,7 @@ export function clearPersisted(el) {
 /**
  * Clear all persisted values matching a prefix
  *
- * @param {string} prefix - Key prefix (without hpp:)
+ * @param {string} prefix - Key prefix (without htmlstar:)
  * @param {string} scope - 'local' or 'session'
  */
 export function clearPersistedByPrefix(prefix, scope = 'local') {
@@ -130,8 +130,8 @@ export function initPersistence(root) {
   // Handle form resets - clear persisted values
   const forms = root.querySelectorAll('form');
   for (const form of forms) {
-    if (form._hppPersistReset) continue;
-    form._hppPersistReset = true;
+    if (form._htmlstarPersistReset) continue;
+    form._htmlstarPersistReset = true;
 
     form.addEventListener('reset', () => {
       const persistedInputs = form.querySelectorAll('[data-persist]');

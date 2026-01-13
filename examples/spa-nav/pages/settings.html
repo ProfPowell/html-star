@@ -1,32 +1,189 @@
-<h2>Settings</h2>
-<p>Configure your application preferences.</p>
+<!doctype html>
+<html lang="en" data-transitions>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SPA Navigation - html★ Example</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<form style="margin: 20px 0;">
-  <div style="margin-bottom: 15px;">
-    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Display Name</label>
-    <input type="text" value="John Doe" style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 4px;">
-  </div>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+    }
 
-  <div style="margin-bottom: 15px;">
-    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Email Notifications</label>
-    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-      <input type="checkbox" checked>
-      <span>Receive email updates</span>
-    </label>
-  </div>
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #1d4ed8;
+      color: white;
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+    }
 
-  <div style="margin-bottom: 15px;">
-    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Theme</label>
-    <select style="width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 4px;">
-      <option>Light</option>
-      <option>Dark</option>
-      <option>System</option>
-    </select>
-  </div>
+    .skip-link:focus {
+      top: 0;
+    }
 
-  <button type="button" style="background: #2563eb; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
-    Save Settings
-  </button>
-</form>
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
 
-<p><em>This is a demo form - it doesn't actually save anything.</em></p>
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.1);
+      transition: background 0.2s;
+      display: block;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    nav a[data-loading] {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    main {
+      background: white;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      min-height: 300px;
+      max-width: 800px;
+      margin: 0 auto 20px;
+    }
+
+    main h2 {
+      color: #2563eb;
+      margin-bottom: 15px;
+    }
+
+    main p {
+      margin-bottom: 15px;
+    }
+
+    main ul {
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    /* View Transitions */
+    main {
+      view-transition-name: main-content;
+    }
+
+    ::view-transition-old(main-content) {
+      animation: fade-slide-out 0.15s ease-out;
+    }
+
+    ::view-transition-new(main-content) {
+      animation: fade-slide-in 0.15s ease-in;
+    }
+
+    @keyframes fade-slide-out {
+      to {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+    }
+
+    @keyframes fade-slide-in {
+      from {
+        opacity: 0;
+        transform: translateX(10px);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #10b981;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>html★ SPA Navigation</h1>
+    <!-- Navigation with cascading data-target and data-push -->
+    <nav data-target="#main" data-push data-select="#main" aria-label="Main navigation">
+      <ul>
+        <li><a href="/examples/spa-nav/pages/home.html">Home</a></li>
+        <li><a href="/examples/spa-nav/pages/users.html">Users</a></li>
+        <li><a href="/examples/spa-nav/pages/settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h2>Settings</h2>
+    <p>Configure your application preferences.</p>
+    
+    <form class="settings-form">
+      <p class="form-group">
+        <label for="display-name">Display Name</label>
+        <input type="text" id="display-name" name="displayName" value="John Doe"/>
+      </p>
+    
+      <fieldset class="form-group">
+        <legend>Email Notifications</legend>
+        <label class="checkbox-label">
+          <input type="checkbox" checked/>
+          <span>Receive email updates</span>
+        </label>
+      </fieldset>
+    
+      <p class="form-group">
+        <label for="theme">Theme</label>
+        <select id="theme" name="theme">
+          <option>Light</option>
+          <option>Dark</option>
+          <option>System</option>
+        </select>
+      </p>
+    
+      <button type="button" class="btn btn--primary">Save Settings</button>
+    </form>
+    
+    <p><em>This is a demo form — it doesn't actually save anything.</em></p>
+  </main>
+
+  <script type="module" src="/dist/html-star.js"></script>
+</body>
+</html>

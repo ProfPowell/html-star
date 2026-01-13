@@ -1,11 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-transitions>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="html++:target" content="#content">
-  <meta name="html++:swap" content="inner">
-  <title>html++ Documentation</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="htmlstar:target" content="#content"/>
+  <meta name="htmlstar:swap" content="inner"/>
+  <title>html★ Documentation</title>
+  <meta name="description" content="Documentation for html★, a platform-native hypermedia framework for modern browsers"/>
   <style>
     :root {
       --primary: #2563eb;
@@ -30,13 +31,26 @@
       line-height: 1.7;
       color: var(--text);
       background: var(--bg);
-    }
-
-    /* Layout */
-    .docs-layout {
       display: grid;
       grid-template-columns: var(--sidebar-width) 1fr;
       min-height: 100vh;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary);
+      color: white;
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+      border-radius: 0 0 4px 0;
+    }
+
+    .skip-link:focus {
+      top: 0;
     }
 
     /* Sidebar */
@@ -85,6 +99,13 @@
       letter-spacing: 0.5px;
       color: var(--text-light);
       padding: 10px 10px 5px;
+      margin: 0;
+    }
+
+    .sidebar-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
     .sidebar-nav a {
@@ -302,12 +323,21 @@
       justify-content: center;
       gap: 10px;
       margin-bottom: 30px;
+      list-style: none;
+      padding: 0;
     }
 
     .hero-actions {
       display: flex;
       justify-content: center;
       gap: 15px;
+    }
+
+    .quick-start h2 {
+      margin-top: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+      font-size: 1.2rem;
     }
 
     .btn {
@@ -345,6 +375,8 @@
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 20px;
       margin: 30px 0;
+      list-style: none;
+      padding: 0;
     }
 
     .feature-card {
@@ -384,9 +416,69 @@
       margin-top: 0;
     }
 
+    /* Examples grid */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+      list-style: none;
+      padding: 0;
+    }
+
+    .example-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .example-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+
+    .example-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .example-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .example-card p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin: 0 0 12px;
+    }
+
+    .example-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .feature-tag {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
     /* Mobile */
     @media (max-width: 768px) {
-      .docs-layout {
+      body {
         grid-template-columns: 1fr;
       }
 
@@ -409,78 +501,93 @@
   </style>
 </head>
 <body>
-  <div class="docs-layout">
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <a href="/docs/" class="sidebar-logo">html++</a>
-        <div class="sidebar-version">v0.2.0</div>
-      </div>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-      <nav class="sidebar-nav" data-push>
-        <div class="nav-section">
-          <div class="nav-section-title">Getting Started</div>
-          <a href="/docs/pages/introduction.html" class="active">Introduction</a>
-          <a href="/docs/pages/installation.html">Installation</a>
-          <a href="/docs/pages/quick-start.html">Quick Start</a>
-        </div>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <header class="sidebar-header">
+      <a href="/docs/" class="sidebar-logo" data-target="">html★</a>
+      <p class="sidebar-version">v0.2.0</p>
+    </header>
 
-        <div class="nav-section">
-          <div class="nav-section-title">Core Concepts</div>
-          <a href="/docs/pages/how-it-works.html">How It Works</a>
-          <a href="/docs/pages/cascade.html">Attribute Cascade</a>
-          <a href="/docs/pages/inference.html">URL & Method Inference</a>
-        </div>
+    <nav class="sidebar-nav" aria-label="Documentation" data-push data-select="#content">
+      <section class="nav-section">
+        <h2 class="nav-section-title">Getting Started</h2>
+        <ul>
+          <li><a href="/docs/pages/introduction.html" class="active">Introduction</a></li>
+          <li><a href="/docs/pages/installation.html">Installation</a></li>
+          <li><a href="/docs/pages/quick-start.html">Quick Start</a></li>
+        </ul>
+      </section>
 
-        <div class="nav-section">
-          <div class="nav-section-title">Features</div>
-          <a href="/docs/pages/swapping.html">Content Swapping</a>
-          <a href="/docs/pages/triggers.html">Triggers</a>
-          <a href="/docs/pages/history.html">History & URLs</a>
-          <a href="/docs/pages/transitions.html">View Transitions</a>
-          <a href="/docs/pages/persistence.html">Persistence</a>
-          <a href="/docs/pages/sse.html">SSE & Polling</a>
-        </div>
+      <section class="nav-section">
+        <h2 class="nav-section-title">Core Concepts</h2>
+        <ul>
+          <li><a href="/docs/pages/how-it-works.html">How It Works</a></li>
+          <li><a href="/docs/pages/cascade.html">Attribute Cascade</a></li>
+          <li><a href="/docs/pages/inference.html">URL &amp; Method Inference</a></li>
+        </ul>
+      </section>
 
-        <div class="nav-section">
-          <div class="nav-section-title">Reference</div>
-          <a href="/docs/pages/attributes.html">All Attributes</a>
-          <a href="/docs/pages/api.html">JavaScript API</a>
-          <a href="/docs/pages/css.html">CSS Integration</a>
-        </div>
+      <section class="nav-section">
+        <h2 class="nav-section-title">Features</h2>
+        <ul>
+          <li><a href="/docs/pages/swapping.html">Content Swapping</a></li>
+          <li><a href="/docs/pages/triggers.html">Triggers</a></li>
+          <li><a href="/docs/pages/history.html">History &amp; URLs</a></li>
+          <li><a href="/docs/pages/transitions.html">View Transitions</a></li>
+          <li><a href="/docs/pages/persistence.html">Persistence</a></li>
+          <li><a href="/docs/pages/sse.html">SSE &amp; Polling</a></li>
+        </ul>
+      </section>
 
-        <div class="nav-section">
-          <div class="nav-section-title">Examples</div>
-          <a href="/examples/" data-target="">View Examples →</a>
-        </div>
-      </nav>
-    </aside>
+      <section class="nav-section">
+        <h2 class="nav-section-title">Reference</h2>
+        <ul>
+          <li><a href="/docs/pages/attributes.html">All Attributes</a></li>
+          <li><a href="/docs/pages/api.html">JavaScript API</a></li>
+          <li><a href="/docs/pages/css.html">CSS Integration</a></li>
+        </ul>
+      </section>
 
-    <!-- Main Content -->
-    <main class="main">
-      <div id="content">
-        <!-- Hero / Introduction -->
-        <div class="hero">
-          <h1>html++</h1>
-          <p class="hero-tagline">A platform-native hypermedia framework for modern browsers</p>
+      <section class="nav-section">
+        <h2 class="nav-section-title">Examples</h2>
+        <ul>
+          <li><a href="/examples/spa-nav/" data-target="">SPA Navigation</a></li>
+          <li><a href="/examples/forms/" data-target="">Forms</a></li>
+          <li><a href="/examples/live-search/" data-target="">Live Search</a></li>
+          <li><a href="/examples/infinite-scroll/" data-target="">Infinite Scroll</a></li>
+          <li><a href="/examples/dashboard/" data-target="">Dashboard</a></li>
+        </ul>
+      </section>
+    </nav>
+  </aside>
 
-          <div class="hero-badges">
-            <span class="badge badge-green">~3.5KB gzipped</span>
-            <span class="badge badge-blue">No build step</span>
-            <span class="badge badge-green">Valid HTML</span>
-          </div>
+  <!-- Main Content -->
+  <main id="main" class="main">
+    <article id="content">
+      <!-- Hero / Introduction -->
+      <header class="hero">
+        <h1>html★</h1>
+        <p class="hero-tagline">A platform-native hypermedia framework for modern browsers</p>
 
-          <div class="hero-actions">
-            <a href="/docs/pages/quick-start.html" class="btn btn-primary" data-push>Get Started</a>
-            <a href="/examples/" class="btn btn-secondary" data-target="">View Examples</a>
-          </div>
-        </div>
+        <ul class="hero-badges" aria-label="Key benefits">
+          <li><span class="badge badge-green">~3.5KB gzipped</span></li>
+          <li><span class="badge badge-blue">No build step</span></li>
+          <li><span class="badge badge-green">Valid HTML</span></li>
+        </ul>
 
-        <div class="quick-start">
-          <h3>Quick Start</h3>
-          <p>Add html++ to your page and start using data attributes:</p>
-          <pre><code>&lt;!-- Add the script --&gt;
-&lt;script src="https://unpkg.com/html-plus-plus"&gt;&lt;/script&gt;
+        <nav class="hero-actions" aria-label="Get started">
+          <a href="/docs/pages/quick-start.html" class="btn btn-primary" data-push>Get Started</a>
+          <a href="#examples-heading" class="btn btn-secondary" data-target="">View Examples</a>
+        </nav>
+      </header>
+
+      <section class="quick-start" aria-labelledby="quick-start-heading">
+        <h2 id="quick-start-heading">Quick Start</h2>
+        <p>Add html★ to your page and start using data attributes:</p>
+        <pre><code>&lt;!-- Add the script --&gt;
+&lt;script src="https://unpkg.com/html-star"&gt;&lt;/script&gt;
 
 &lt;!-- AJAX-enable your navigation --&gt;
 &lt;nav data-target="#main" data-push&gt;
@@ -491,49 +598,58 @@
 &lt;main id="main"&gt;
   &lt;!-- Content loads here --&gt;
 &lt;/main&gt;</code></pre>
-        </div>
+      </section>
 
-        <h2>Key Features</h2>
+      <section aria-labelledby="features-heading">
+        <h2 id="features-heading">Key Features</h2>
 
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">🔗</div>
-            <h3>Attribute Cascade</h3>
-            <p>Set <code>data-target</code> once on a container and all child links inherit it. Just like CSS!</p>
-          </div>
+        <ul class="features-grid">
+          <li>
+            <article class="feature-card">
+              <h3>Attribute Cascade</h3>
+              <p>Set <code>data-target</code> once on a container and all child links inherit it. Just like CSS!</p>
+            </article>
+          </li>
 
-          <div class="feature-card">
-            <div class="feature-icon">🎯</div>
-            <h3>Smart Inference</h3>
-            <p>URLs from <code>href</code>/<code>action</code>, methods from <code>method</code>. No redundant attributes.</p>
-          </div>
+          <li>
+            <article class="feature-card">
+              <h3>Smart Inference</h3>
+              <p>URLs from <code>href</code>/<code>action</code>, methods from <code>method</code>. No redundant attributes.</p>
+            </article>
+          </li>
 
-          <div class="feature-card">
-            <div class="feature-icon">✨</div>
-            <h3>View Transitions</h3>
-            <p>Native View Transitions API support for smooth, animated page changes.</p>
-          </div>
+          <li>
+            <article class="feature-card">
+              <h3>View Transitions</h3>
+              <p>Native View Transitions API support for smooth, animated page changes.</p>
+            </article>
+          </li>
 
-          <div class="feature-card">
-            <div class="feature-icon">📝</div>
-            <h3>Valid HTML</h3>
-            <p>All configuration via standard <code>data-*</code> attributes. No custom syntax.</p>
-          </div>
+          <li>
+            <article class="feature-card">
+              <h3>Valid HTML</h3>
+              <p>All configuration via standard <code>data-*</code> attributes. No custom syntax.</p>
+            </article>
+          </li>
 
-          <div class="feature-card">
-            <div class="feature-icon">⚡</div>
-            <h3>Tiny & Fast</h3>
-            <p>Under 4KB gzipped. No dependencies. No build step required.</p>
-          </div>
+          <li>
+            <article class="feature-card">
+              <h3>Tiny &amp; Fast</h3>
+              <p>Under 4KB gzipped. No dependencies. No build step required.</p>
+            </article>
+          </li>
 
-          <div class="feature-card">
-            <div class="feature-icon">🔄</div>
-            <h3>Progressive Enhancement</h3>
-            <p>Links work without JavaScript. html++ makes them better.</p>
-          </div>
-        </div>
+          <li>
+            <article class="feature-card">
+              <h3>Progressive Enhancement</h3>
+              <p>Links work without JavaScript. html★ makes them better.</p>
+            </article>
+          </li>
+        </ul>
+      </section>
 
-        <h2>The Key Insight</h2>
+      <section aria-labelledby="insight-heading">
+        <h2 id="insight-heading">The Key Insight</h2>
 
         <p>This nav requires <strong>one attribute</strong> to AJAX-enable five links:</p>
 
@@ -548,60 +664,129 @@
 &lt;main id="main"&gt;&lt;!-- Content loads here --&gt;&lt;/main&gt;</code></pre>
 
         <p>Without JS, they're normal links. With JS, they become SPA navigation with View Transitions and browser history.</p>
+      </section>
 
-        <h2>Comparison</h2>
+      <section aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading">Comparison</h2>
 
         <table>
           <thead>
             <tr>
-              <th>Feature</th>
-              <th>HTMX</th>
-              <th>Hotwired</th>
-              <th>html++</th>
+              <th scope="col">Feature</th>
+              <th scope="col">HTMX</th>
+              <th scope="col">Hotwired</th>
+              <th scope="col">html★</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Size (gzip)</td>
+              <th scope="row">Size (gzip)</th>
               <td>14KB</td>
               <td>~20KB</td>
               <td><strong>~3.5KB</strong></td>
             </tr>
             <tr>
-              <td>Attribute cascade</td>
+              <th scope="row">Attribute cascade</th>
               <td>❌</td>
               <td>❌</td>
               <td><strong>✅</strong></td>
             </tr>
             <tr>
-              <td>URL inference</td>
+              <th scope="row">URL inference</th>
               <td>❌</td>
               <td>Partial</td>
               <td><strong>✅</strong></td>
             </tr>
             <tr>
-              <td>View Transitions</td>
+              <th scope="row">View Transitions</th>
               <td>Plugin</td>
               <td>Partial</td>
               <td><strong>Native</strong></td>
             </tr>
             <tr>
-              <td>Valid HTML</td>
+              <th scope="row">Valid HTML</th>
               <td>❌ (hx-*)</td>
               <td>❌</td>
               <td><strong>✅</strong></td>
             </tr>
           </tbody>
         </table>
+      </section>
 
-        <div class="callout callout-info">
-          <div class="callout-title">Ready to dive in?</div>
-          <p>Check out the <a href="/docs/pages/quick-start.html" data-push>Quick Start guide</a> or browse the <a href="/examples/" data-target="">interactive examples</a>.</p>
-        </div>
-      </div>
-    </main>
-  </div>
+      <section aria-labelledby="examples-heading">
+        <h2 id="examples-heading">Examples</h2>
+        <p>Explore interactive demos showcasing html★ features:</p>
 
-  <script src="/dist/html++.js"></script>
+        <ul class="examples-grid">
+          <li>
+            <a href="/examples/spa-nav/" class="example-card" data-target="">
+              <h3>SPA Navigation</h3>
+              <p>Multi-page app with AJAX navigation, View Transitions, and browser history.</p>
+              <ul class="example-features" aria-label="Features used">
+                <li><span class="feature-tag">data-target</span></li>
+                <li><span class="feature-tag">data-push</span></li>
+                <li><span class="feature-tag">View Transitions</span></li>
+              </ul>
+            </a>
+          </li>
+
+          <li>
+            <a href="/examples/forms/" class="example-card" data-target="">
+              <h3>Forms</h3>
+              <p>Form submission with validation feedback and automatic draft persistence.</p>
+              <ul class="example-features" aria-label="Features used">
+                <li><span class="feature-tag">data-persist</span></li>
+                <li><span class="feature-tag">data-disable</span></li>
+                <li><span class="feature-tag">AJAX submit</span></li>
+              </ul>
+            </a>
+          </li>
+
+          <li>
+            <a href="/examples/live-search/" class="example-card" data-target="">
+              <h3>Live Search</h3>
+              <p>Search-as-you-type with debounced input and instant results.</p>
+              <ul class="example-features" aria-label="Features used">
+                <li><span class="feature-tag">data-trigger="input"</span></li>
+                <li><span class="feature-tag">data-include</span></li>
+                <li><span class="feature-tag">Debounce</span></li>
+              </ul>
+            </a>
+          </li>
+
+          <li>
+            <a href="/examples/infinite-scroll/" class="example-card" data-target="">
+              <h3>Infinite Scroll</h3>
+              <p>Load more content as you scroll using IntersectionObserver.</p>
+              <ul class="example-features" aria-label="Features used">
+                <li><span class="feature-tag">data-trigger="visible"</span></li>
+                <li><span class="feature-tag">data-swap</span></li>
+                <li><span class="feature-tag">data-select</span></li>
+              </ul>
+            </a>
+          </li>
+
+          <li>
+            <a href="/examples/dashboard/" class="example-card" data-target="">
+              <h3>Dashboard</h3>
+              <p>Full dashboard with navigation, modals, SSE notifications, and more.</p>
+              <ul class="example-features" aria-label="Features used">
+                <li><span class="feature-tag">data-sse</span></li>
+                <li><span class="feature-tag">dialog</span></li>
+                <li><span class="feature-tag">data-confirm</span></li>
+              </ul>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <aside class="callout callout-info" aria-labelledby="cta-heading">
+        <p class="callout-title" id="cta-heading">Ready to dive in?</p>
+        <p>Check out the <a href="/docs/pages/quick-start.html" data-push>Quick Start guide</a> to get started.</p>
+      </aside>
+    </article>
+  </main>
+
+  <script type="module" src="/dist/html-star.js"></script>
 </body>
 </html>

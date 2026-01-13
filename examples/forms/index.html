@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-transitions>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Forms - html++ Example</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Forms - html★ Example</title>
   <style>
     * {
       box-sizing: border-box;
@@ -24,7 +24,7 @@
       margin: 0 auto;
     }
 
-    h1 {
+    header h1 {
       color: #2563eb;
       margin-bottom: 10px;
     }
@@ -49,8 +49,50 @@
       border-bottom: 1px solid #e5e7eb;
     }
 
+    .card-description {
+      margin-bottom: 15px;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
     .form-group {
       margin-bottom: 20px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .subscribe-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .subscribe-form input {
+      flex: 1;
+    }
+
+    output {
+      display: block;
+      margin-top: 15px;
+    }
+
+    .card ul {
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    .note {
+      margin-top: 15px;
+      color: #6b7280;
+      font-size: 0.9rem;
     }
 
     label {
@@ -139,77 +181,78 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Form Handling</h1>
-    <p class="subtitle">html++ form submission with validation feedback and draft persistence</p>
+  <main class="container">
+    <header>
+      <h1>Form Handling</h1>
+      <p class="subtitle">html★ form submission with validation feedback and draft persistence</p>
+    </header>
 
     <!-- Contact Form with persistence -->
-    <div class="card">
+    <article class="card">
       <h2>Contact Form (with draft saving)</h2>
-      <p style="margin-bottom: 15px; color: #6b7280; font-size: 0.9rem;">
+      <p class="card-description">
         Your input is automatically saved to localStorage. Try typing, then refresh the page!
       </p>
 
       <form action="/api/contact" method="post" data-target="#contact-result" data-disable>
-        <div class="form-group">
+        <p class="form-group">
           <label for="name">Name</label>
           <input type="text" id="name" name="name" required
-                 data-persist="contact-name">
-          <p class="persist-indicator">Auto-saved as draft</p>
-        </div>
+                 data-persist="contact-name"/>
+          <small class="persist-indicator">Auto-saved as draft</small>
+        </p>
 
-        <div class="form-group">
+        <p class="form-group">
           <label for="email">Email</label>
           <input type="email" id="email" name="email" required
-                 data-persist="contact-email">
-          <p class="persist-indicator">Auto-saved as draft</p>
-        </div>
+                 data-persist="contact-email"/>
+          <small class="persist-indicator">Auto-saved as draft</small>
+        </p>
 
-        <div class="form-group">
+        <p class="form-group">
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="4" required
                     data-persist="contact-message"></textarea>
-          <p class="persist-indicator">Auto-saved as draft</p>
-        </div>
+          <small class="persist-indicator">Auto-saved as draft</small>
+        </p>
 
         <button type="submit">Send Message</button>
       </form>
 
-      <div id="contact-result"></div>
-    </div>
+      <output id="contact-result"></output>
+    </article>
 
     <!-- Subscribe Form -->
-    <div class="card">
+    <article class="card">
       <h2>Newsletter Subscription</h2>
-      <p style="margin-bottom: 15px; color: #6b7280; font-size: 0.9rem;">
+      <p class="card-description">
         Simple form with inline result display.
       </p>
 
-      <form action="/api/subscribe" method="post" data-target="#subscribe-result" data-swap="inner">
-        <div style="display: flex; gap: 10px;">
-          <input type="email" name="email" placeholder="your@email.com" required style="flex: 1;">
-          <button type="submit">Subscribe</button>
-        </div>
+      <form action="/api/subscribe" method="post" data-target="#subscribe-result" data-swap="inner" class="subscribe-form">
+        <label for="subscribe-email" class="visually-hidden">Email address</label>
+        <input type="email" id="subscribe-email" name="email" placeholder="your@email.com" required/>
+        <button type="submit">Subscribe</button>
       </form>
 
-      <div id="subscribe-result" style="margin-top: 15px;"></div>
-    </div>
+      <output id="subscribe-result"></output>
+    </article>
 
     <!-- Code explanation -->
-    <div class="card">
+    <aside class="card">
       <h2>How it works</h2>
-      <p style="margin-bottom: 10px;">The contact form uses these html++ features:</p>
-      <ul style="margin-left: 20px;">
-        <li><code>data-target="#contact-result"</code> - Where to show the response</li>
-        <li><code>data-disable</code> - Disable form during submission</li>
-        <li><code>data-persist="key"</code> - Auto-save input values to localStorage</li>
+      <p>The contact form uses these html★ features:</p>
+      <ul>
+        <li><code>data-target="#contact-result"</code> — Where to show the response</li>
+        <li><code>data-disable</code> — Disable form during submission</li>
+        <li><code>data-persist="key"</code> — Auto-save input values to localStorage</li>
       </ul>
-      <p style="margin-top: 15px; color: #6b7280; font-size: 0.9rem;">
+      <p class="note">
         Note: This demo requires the dev server to handle form submissions.
       </p>
-    </div>
-  </div>
+    </aside>
+  </main>
 
-  <script src="/dist/html++.js"></script>
+  <script type="module" src="/dist/html-star.js"></script>
 </body>
 </html>

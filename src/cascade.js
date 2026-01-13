@@ -16,6 +16,7 @@ export const DEFAULTS = {
 const INHERITABLE = new Set([
   'target',
   'swap',
+  'select',
   'push',
   'replace',
   'confirm',
@@ -35,7 +36,7 @@ function toCamelCase(str) {
  *
  * Priority (lowest to highest):
  * 1. Built-in defaults
- * 2. <meta name="html++:*"> tags
+ * 2. <meta name="htmlstar:*"> tags
  * 3. <html data-*> attributes
  * 4. <body data-*> attributes
  * 5. Ancestor data-* (nearest wins)
@@ -72,8 +73,8 @@ export function resolve(el, attr) {
     return html.dataset[camelAttr];
   }
 
-  // Check <meta name="html++:attr"> tags
-  const meta = document.querySelector(`meta[name="html++:${attr}"]`);
+  // Check <meta name="htmlstar:attr"> tags
+  const meta = document.querySelector(`meta[name="htmlstar:${attr}"]`);
   if (meta) {
     return meta.getAttribute('content');
   }

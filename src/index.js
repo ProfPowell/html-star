@@ -1,5 +1,5 @@
 /**
- * html++ v2
+ * html★ (htmlstar)
  * A platform-native hypermedia framework for modern browsers
  *
  * @version 0.2.0
@@ -12,9 +12,10 @@ import { swap, handleRequest, getURL, getMethod, shouldSkip } from './request.js
 import { initTriggers, debounce } from './triggers.js';
 import { initPersistence, clearPersisted, clearPersistedByPrefix } from './state.js';
 import { initSSE, initPolling, closeSSE, closeAllSSE, stopPolling } from './sse.js';
+import { initNavigation, updateHistory, hasNavigationAPI } from './navigation.js';
 
 /**
- * Initialize html++ on a root element
+ * Initialize htmlstar on a root element
  * Called automatically on DOMContentLoaded, and after swaps
  *
  * @param {HTMLElement|Document} root - Root element to initialize
@@ -32,14 +33,6 @@ function init(root = document) {
 }
 
 /**
- * Handle browser back/forward navigation
- * Reloads the page to ensure correct state
- */
-function handlePopState() {
-  location.reload();
-}
-
-/**
  * Auto-initialize when DOM is ready
  */
 function autoInit() {
@@ -49,15 +42,15 @@ function autoInit() {
     init();
   }
 
-  // Handle back/forward navigation
-  window.addEventListener('popstate', handlePopState);
+  // Initialize navigation handling (Navigation API or History API fallback)
+  initNavigation(init);
 }
 
 // Auto-initialize
 autoInit();
 
 // Export public API
-const HPP = {
+const htmlstar = {
   // Core
   init,
   resolve,
@@ -87,6 +80,10 @@ const HPP = {
   closeAllSSE,
   stopPolling,
 
+  // Navigation
+  hasNavigationAPI,
+  updateHistory,
+
   // Version
   version: '0.2.0',
 
@@ -96,10 +93,10 @@ const HPP = {
 
 // Expose globally for non-module usage
 if (typeof window !== 'undefined') {
-  window.HPP = HPP;
+  window.htmlstar = htmlstar;
 }
 
-export default HPP;
+export default htmlstar;
 export {
   init,
   resolve,
@@ -118,5 +115,7 @@ export {
   closeSSE,
   closeAllSSE,
   stopPolling,
+  hasNavigationAPI,
+  updateHistory,
   DEFAULTS
 };

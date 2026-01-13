@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Infinite Scroll - html++ Example</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Infinite Scroll - html★ Example</title>
   <style>
     * {
       box-sizing: border-box;
@@ -24,7 +24,7 @@
       margin: 0 auto;
     }
 
-    h1 {
+    .container > header h1 {
       color: #2563eb;
       margin-bottom: 10px;
     }
@@ -46,11 +46,11 @@
       border-bottom: 1px solid #e5e7eb;
     }
 
-    .post:last-child {
+    .post:last-of-type {
       border-bottom: none;
     }
 
-    .post-header {
+    .post > header {
       display: flex;
       align-items: center;
       gap: 12px;
@@ -67,6 +67,7 @@
       justify-content: center;
       color: white;
       font-weight: bold;
+      flex-shrink: 0;
     }
 
     .post-meta {
@@ -75,16 +76,18 @@
 
     .post-author {
       font-weight: 600;
-      margin-bottom: 2px;
+      margin: 0 0 2px;
     }
 
     .post-time {
       font-size: 0.85rem;
       color: #6b7280;
+      display: block;
     }
 
     .post-content {
       color: #374151;
+      margin: 0;
     }
 
     .post-image {
@@ -105,12 +108,16 @@
       margin-top: 15px;
       padding-top: 15px;
       border-top: 1px solid #f3f4f6;
+      list-style: none;
     }
 
     .post-action {
       color: #6b7280;
       font-size: 0.9rem;
       cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
     }
 
     .post-action:hover {
@@ -153,102 +160,131 @@
       margin-bottom: 20px;
     }
 
+    .hint p {
+      margin: 0;
+    }
+
+    .hint--bottom {
+      margin-top: 20px;
+    }
+
     .hint code {
       background: #dbeafe;
       padding: 2px 6px;
       border-radius: 3px;
     }
+
+    .feature-list {
+      margin-top: 10px;
+    }
+
+    .feature-list dt {
+      margin-top: 8px;
+    }
+
+    .feature-list dd {
+      margin-left: 0;
+      color: #4b5563;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Infinite Scroll</h1>
-    <p class="subtitle">Load more content as you scroll using html++</p>
+  <main class="container">
+    <header>
+      <h1>Infinite Scroll</h1>
+      <p class="subtitle">Load more content as you scroll using html★</p>
+    </header>
 
-    <div class="hint">
-      <strong>How it works:</strong> Scroll down to see more posts load automatically!<br>
-      Uses <code>data-trigger="visible"</code> with IntersectionObserver.
-    </div>
+    <aside class="hint" aria-label="Instructions">
+      <p><strong>How it works:</strong> Scroll down to see more posts load automatically!</p>
+      <p>Uses <code>data-trigger="visible"</code> with IntersectionObserver.</p>
+    </aside>
 
-    <div class="feed" id="feed">
+    <section class="feed" id="feed" aria-label="Social feed">
       <!-- Initial posts -->
-      <div class="post">
-        <div class="post-header">
-          <div class="post-avatar">A</div>
-          <div class="post-meta">
-            <div class="post-author">Alice Johnson</div>
-            <div class="post-time">2 hours ago</div>
-          </div>
-        </div>
-        <div class="post-content">
-          Just discovered html++! It's amazing how much you can do with just data attributes.
+      <article class="post">
+        <header>
+          <span class="post-avatar" aria-hidden="true">A</span>
+          <p class="post-meta">
+            <strong class="post-author">Alice Johnson</strong>
+            <time class="post-time" datetime="2025-01-12T08:00:00">2 hours ago</time>
+          </p>
+        </header>
+        <p class="post-content">
+          Just discovered html★! It's amazing how much you can do with just data attributes.
           No build step, no virtual DOM, just enhanced HTML. 🚀
-        </div>
-        <div class="post-actions">
-          <span class="post-action">❤️ 42</span>
-          <span class="post-action">💬 12</span>
-          <span class="post-action">🔄 5</span>
-        </div>
-      </div>
+        </p>
+        <menu class="post-actions">
+          <li><button type="button" class="post-action">❤️ 42</button></li>
+          <li><button type="button" class="post-action">💬 12</button></li>
+          <li><button type="button" class="post-action">🔄 5</button></li>
+        </menu>
+      </article>
 
-      <div class="post">
-        <div class="post-header">
-          <div class="post-avatar">B</div>
-          <div class="post-meta">
-            <div class="post-author">Bob Smith</div>
-            <div class="post-time">3 hours ago</div>
-          </div>
-        </div>
-        <div class="post-content">
-          The attribute cascade in html++ is genius. Set data-target once on a container
+      <article class="post">
+        <header>
+          <span class="post-avatar" aria-hidden="true">B</span>
+          <p class="post-meta">
+            <strong class="post-author">Bob Smith</strong>
+            <time class="post-time" datetime="2025-01-12T07:00:00">3 hours ago</time>
+          </p>
+        </header>
+        <p class="post-content">
+          The attribute cascade in html★ is genius. Set data-target once on a container
           and all child links inherit it. Just like CSS!
-        </div>
-        <div class="post-image">📷 Image placeholder</div>
-        <div class="post-actions">
-          <span class="post-action">❤️ 38</span>
-          <span class="post-action">💬 8</span>
-          <span class="post-action">🔄 3</span>
-        </div>
-      </div>
+        </p>
+        <figure class="post-image" aria-label="Placeholder image">📷 Image placeholder</figure>
+        <menu class="post-actions">
+          <li><button type="button" class="post-action">❤️ 38</button></li>
+          <li><button type="button" class="post-action">💬 8</button></li>
+          <li><button type="button" class="post-action">🔄 3</button></li>
+        </menu>
+      </article>
 
-      <div class="post">
-        <div class="post-header">
-          <div class="post-avatar">C</div>
-          <div class="post-meta">
-            <div class="post-author">Carol Davis</div>
-            <div class="post-time">5 hours ago</div>
-          </div>
-        </div>
-        <div class="post-content">
-          View Transitions + html++ = smooth SPA-like experience with zero JavaScript framework overhead.
+      <article class="post">
+        <header>
+          <span class="post-avatar" aria-hidden="true">C</span>
+          <p class="post-meta">
+            <strong class="post-author">Carol Davis</strong>
+            <time class="post-time" datetime="2025-01-12T05:00:00">5 hours ago</time>
+          </p>
+        </header>
+        <p class="post-content">
+          View Transitions + html★ = smooth SPA-like experience with zero JavaScript framework overhead.
           The future of web development is going back to basics!
-        </div>
-        <div class="post-actions">
-          <span class="post-action">❤️ 56</span>
-          <span class="post-action">💬 15</span>
-          <span class="post-action">🔄 8</span>
-        </div>
-      </div>
+        </p>
+        <menu class="post-actions">
+          <li><button type="button" class="post-action">❤️ 56</button></li>
+          <li><button type="button" class="post-action">💬 15</button></li>
+          <li><button type="button" class="post-action">🔄 8</button></li>
+        </menu>
+      </article>
 
-      <!-- Load more trigger - becomes visible when scrolled to -->
-      <div class="load-more"
-           data-href="/api/posts?page=2"
-           data-trigger="visible"
-           data-target="#feed"
-           data-swap="beforeend"
-           data-select=".post">
+      <!-- Load more trigger - becomes visible when scrolled to, replaces itself with new posts + next loader -->
+      <p class="load-more"
+         id="load-more"
+         data-href="/api/posts?page=2"
+         data-trigger="visible"
+         data-target="self"
+         data-swap="outer"
+         aria-live="polite">
         Loading more posts...
-      </div>
-    </div>
+      </p>
+    </section>
 
-    <div class="hint" style="margin-top: 20px;">
-      <strong>Key attributes:</strong><br>
-      <code>data-trigger="visible"</code> - Load when element enters viewport<br>
-      <code>data-swap="beforeend"</code> - Append new posts to feed<br>
-      <code>data-select=".post"</code> - Extract only .post elements from response
-    </div>
-  </div>
+    <aside class="hint hint--bottom" aria-labelledby="key-attrs-heading">
+      <p id="key-attrs-heading"><strong>Key attributes:</strong></p>
+      <dl class="feature-list">
+        <dt><code>data-trigger="visible"</code></dt>
+        <dd>Load when element enters viewport</dd>
+        <dt><code>data-swap="beforeend"</code></dt>
+        <dd>Append new posts to feed</dd>
+        <dt><code>data-select=".post"</code></dt>
+        <dd>Extract only .post elements from response</dd>
+      </dl>
+    </aside>
+  </main>
 
-  <script src="/dist/html++.js"></script>
+  <script type="module" src="/dist/html-star.js"></script>
 </body>
 </html>

@@ -1,94 +1,515 @@
-<h1 class="page-title">Analytics</h1>
+<!doctype html>
+<html lang="en" data-transitions>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dashboard - html★ Example</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<div class="stats-grid">
-  <div class="stat-card">
-    <h3>Page Views</h3>
-    <div class="value">284,392</div>
-    <div class="change positive">↑ 24% this week</div>
-  </div>
-  <div class="stat-card">
-    <h3>Unique Visitors</h3>
-    <div class="value">45,821</div>
-    <div class="change positive">↑ 18% this week</div>
-  </div>
-  <div class="stat-card">
-    <h3>Bounce Rate</h3>
-    <div class="value">32.4%</div>
-    <div class="change negative">↑ 2.1% this week</div>
-  </div>
-  <div class="stat-card">
-    <h3>Avg. Session</h3>
-    <div class="value">4m 32s</div>
-    <div class="change positive">↑ 12s this week</div>
-  </div>
-</div>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+    }
 
-<div class="content-grid">
-  <div class="card">
-    <div class="card-header">
-      <h2>Traffic Sources</h2>
-    </div>
-    <div class="card-body">
-      <div style="margin-bottom: 15px;">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
-          <span>Direct</span>
-          <span>42%</span>
-        </div>
-        <div style="background: #e5e7eb; border-radius: 4px; height: 8px;">
-          <div style="background: #2563eb; width: 42%; height: 100%; border-radius: 4px;"></div>
-        </div>
-      </div>
-      <div style="margin-bottom: 15px;">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
-          <span>Organic Search</span>
-          <span>31%</span>
-        </div>
-        <div style="background: #e5e7eb; border-radius: 4px; height: 8px;">
-          <div style="background: #10b981; width: 31%; height: 100%; border-radius: 4px;"></div>
-        </div>
-      </div>
-      <div style="margin-bottom: 15px;">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
-          <span>Social Media</span>
-          <span>18%</span>
-        </div>
-        <div style="background: #e5e7eb; border-radius: 4px; height: 8px;">
-          <div style="background: #f59e0b; width: 18%; height: 100%; border-radius: 4px;"></div>
-        </div>
-      </div>
-      <div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
-          <span>Referral</span>
-          <span>9%</span>
-        </div>
-        <div style="background: #e5e7eb; border-radius: 4px; height: 8px;">
-          <div style="background: #8b5cf6; width: 9%; height: 100%; border-radius: 4px;"></div>
-        </div>
-      </div>
-    </div>
-  </div>
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #2563eb;
+      color: white;
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+    }
 
-  <div class="card">
-    <div class="card-header">
-      <h2>Top Pages</h2>
-    </div>
-    <div class="card-body">
-      <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6;">
-        <div style="font-weight: 500;">/products</div>
-        <div style="font-size: 0.85rem; color: #6b7280;">12,847 views</div>
-      </div>
-      <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6;">
-        <div style="font-weight: 500;">/checkout</div>
-        <div style="font-size: 0.85rem; color: #6b7280;">8,234 views</div>
-      </div>
-      <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f3f4f6;">
-        <div style="font-weight: 500;">/about</div>
-        <div style="font-size: 0.85rem; color: #6b7280;">5,128 views</div>
-      </div>
-      <div>
-        <div style="font-weight: 500;">/contact</div>
-        <div style="font-size: 0.85rem; color: #6b7280;">3,842 views</div>
-      </div>
-    </div>
-  </div>
-</div>
+    .skip-link:focus {
+      top: 0;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      grid-template-rows: 60px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .dashboard-header {
+      grid-column: 1 / -1;
+      background: #1e293b;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .notification-bell {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.2rem;
+      background: none;
+      border: none;
+      color: white;
+      padding: 0;
+    }
+
+    .notification-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #ef4444;
+      color: white;
+      font-size: 0.7rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sidebar */
+    .dashboard-sidebar {
+      background: #334155;
+      padding: 20px 0;
+    }
+
+    .dashboard-sidebar nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .dashboard-sidebar nav a {
+      display: block;
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 12px 20px;
+      transition: all 0.2s;
+    }
+
+    .dashboard-sidebar nav a:hover {
+      background: #475569;
+      color: white;
+    }
+
+    .dashboard-sidebar nav a.active {
+      background: #2563eb;
+      color: white;
+    }
+
+    .dashboard-sidebar nav a[data-loading] {
+      opacity: 0.6;
+    }
+
+    /* Main content */
+    main {
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #1e293b;
+    }
+
+    /* Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .stat-card h2 {
+      font-size: 0.85rem;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .stat-card .value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    .stat-card .change {
+      font-size: 0.85rem;
+      margin-top: 5px;
+      margin-bottom: 0;
+    }
+
+    .stat-card .change.positive {
+      color: #10b981;
+    }
+
+    .stat-card .change.negative {
+      color: #ef4444;
+    }
+
+    /* Activity feed */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .card-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-header h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .card-body {
+      padding: 15px 20px;
+    }
+
+    ul.card-body {
+      list-style: none;
+      margin: 0;
+    }
+
+    .btn-refresh {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .status-connected {
+      font-size: 0.8rem;
+      color: #10b981;
+    }
+
+    /* Activity items */
+    .activity-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .activity-icon.user { background: #dbeafe; }
+    .activity-icon.order { background: #d1fae5; }
+    .activity-icon.alert { background: #fee2e2; }
+
+    .activity-text {
+      flex: 1;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .activity-text time {
+      display: block;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    /* Notifications panel */
+    #notifications {
+      max-height: 300px;
+      overflow-y: auto;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .notification {
+      padding: 12px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 0.9rem;
+    }
+
+    .notification:last-child {
+      border-bottom: none;
+    }
+
+    .notification.new {
+      background: #eff6ff;
+    }
+
+    /* Quick actions */
+    .quick-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+    }
+
+    .quick-actions button {
+      padding: 8px 16px;
+      background: #f3f4f6;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .quick-actions button:hover {
+      background: #e5e7eb;
+    }
+
+    .card--actions {
+      margin-top: 20px;
+    }
+
+    /* Modal */
+    dialog {
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      padding: 0;
+      max-width: 500px;
+      width: 90%;
+    }
+
+    dialog::backdrop {
+      background: rgba(0,0,0,0.5);
+    }
+
+    .modal-header {
+      padding: 20px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #6b7280;
+    }
+
+    /* View transitions */
+    #content {
+      view-transition-name: dashboard-content;
+    }
+
+    ::view-transition-old(dashboard-content) {
+      animation: fade-out 0.15s ease-out;
+    }
+
+    ::view-transition-new(dashboard-content) {
+      animation: fade-in 0.15s ease-in;
+    }
+
+    @keyframes fade-out {
+      to { opacity: 0; }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="dashboard">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="dashboard-header">
+    <p class="logo">html★ Dashboard</p>
+    <menu class="header-actions">
+      <li>
+        <button type="button" class="notification-bell" data-href="/api/notifications" data-target="#modal-content" aria-label="Notifications">
+          🔔
+          <span class="notification-count" aria-label="3 unread">3</span>
+        </button>
+      </li>
+      <li>Admin User</li>
+    </menu>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside class="dashboard-sidebar" aria-label="Dashboard navigation">
+    <nav data-target="#content" data-push data-select="#content" aria-label="Main menu">
+      <ul>
+        <li><a href="/examples/dashboard/pages/overview.html" class="active" aria-current="page">📊 Overview</a></li>
+        <li><a href="/examples/dashboard/pages/users.html">👥 Users</a></li>
+        <li><a href="/examples/dashboard/pages/orders.html">📦 Orders</a></li>
+        <li><a href="/examples/dashboard/pages/analytics.html">📈 Analytics</a></li>
+        <li><a href="/examples/dashboard/pages/settings.html">⚙️ Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main">
+    <article id="content">
+      <h1 class="page-title">Analytics</h1>
+      
+      <section class="stats-grid" aria-label="Traffic statistics">
+        <article class="stat-card">
+          <h2>Page Views</h2>
+          <p class="value">284,392</p>
+          <p class="change positive">↑ 24% this week</p>
+        </article>
+        <article class="stat-card">
+          <h2>Unique Visitors</h2>
+          <p class="value">45,821</p>
+          <p class="change positive">↑ 18% this week</p>
+        </article>
+        <article class="stat-card">
+          <h2>Bounce Rate</h2>
+          <p class="value">32.4%</p>
+          <p class="change negative">↑ 2.1% this week</p>
+        </article>
+        <article class="stat-card">
+          <h2>Avg. Session</h2>
+          <p class="value">4m 32s</p>
+          <p class="change positive">↑ 12s this week</p>
+        </article>
+      </section>
+      
+      <section class="content-grid">
+        <article class="card">
+          <header class="card-header">
+            <h2>Traffic Sources</h2>
+          </header>
+          <ul class="card-body traffic-sources">
+            <li class="traffic-item">
+              <p class="traffic-label"><span>Direct</span><span>42%</span></p>
+              <progress value="42" max="100" class="traffic-bar traffic-bar--primary">42%</progress>
+            </li>
+            <li class="traffic-item">
+              <p class="traffic-label"><span>Organic Search</span><span>31%</span></p>
+              <progress value="31" max="100" class="traffic-bar traffic-bar--success">31%</progress>
+            </li>
+            <li class="traffic-item">
+              <p class="traffic-label"><span>Social Media</span><span>18%</span></p>
+              <progress value="18" max="100" class="traffic-bar traffic-bar--warning">18%</progress>
+            </li>
+            <li class="traffic-item">
+              <p class="traffic-label"><span>Referral</span><span>9%</span></p>
+              <progress value="9" max="100" class="traffic-bar traffic-bar--purple">9%</progress>
+            </li>
+          </ul>
+        </article>
+      
+        <article class="card">
+          <header class="card-header">
+            <h2>Top Pages</h2>
+          </header>
+          <ol class="card-body top-pages">
+            <li class="page-item">
+              <strong>/products</strong>
+              <small>12,847 views</small>
+            </li>
+            <li class="page-item">
+              <strong>/checkout</strong>
+              <small>8,234 views</small>
+            </li>
+            <li class="page-item">
+              <strong>/about</strong>
+              <small>5,128 views</small>
+            </li>
+            <li class="page-item">
+              <strong>/contact</strong>
+              <small>3,842 views</small>
+            </li>
+          </ol>
+        </article>
+      </section>
+    </article>
+  </main>
+
+  <!-- Modal Dialog -->
+  <dialog id="modal" aria-labelledby="modal-title">
+    <article id="modal-content">
+      <!-- Modal content loaded here -->
+    </article>
+  </dialog>
+
+  <script type="module" src="/dist/html-star.js"></script>
+  <script>
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modal-content');
+
+    // Open modal when content is loaded
+    new MutationObserver(() => {
+      if (modalContent.children.length > 0 && !modal.open) {
+        modal.showModal();
+      }
+    }).observe(modalContent, { childList: true });
+
+    // Close modal when clicking backdrop
+    modal.addEventListener('click', function(e) {
+      if (e.target === this) this.close();
+    });
+  </script>
+</body>
+</html>

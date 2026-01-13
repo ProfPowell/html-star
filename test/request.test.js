@@ -199,6 +199,7 @@ describe('request.js', () => {
       const html = '<html><body><div id="main"><p>Content</p></div><div id="sidebar">Side</div></body></html>';
       const result = extractFragment(html, '#main');
 
+      // Returns innerHTML of matched element(s) to avoid nesting
       expect(result).toBe('<p>Content</p>');
     });
 

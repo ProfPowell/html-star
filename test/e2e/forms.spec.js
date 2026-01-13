@@ -44,9 +44,9 @@ test.describe('Forms Example', () => {
 
     // Clean up: clear localStorage
     await page.evaluate(() => {
-      localStorage.removeItem('hpp:contact-name');
-      localStorage.removeItem('hpp:contact-email');
-      localStorage.removeItem('hpp:contact-message');
+      localStorage.removeItem('htmlstar:contact-name');
+      localStorage.removeItem('htmlstar:contact-email');
+      localStorage.removeItem('htmlstar:contact-message');
     });
   });
 });

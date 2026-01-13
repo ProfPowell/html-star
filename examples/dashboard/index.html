@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-transitions>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - html++ Example</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dashboard - html★ Example</title>
   <style>
     * {
       box-sizing: border-box;
@@ -18,6 +18,22 @@
       background: #f5f5f5;
     }
 
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #2563eb;
+      color: white;
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
     .dashboard {
       display: grid;
       grid-template-columns: 250px 1fr;
@@ -26,7 +42,7 @@
     }
 
     /* Header */
-    header {
+    .dashboard-header {
       grid-column: 1 / -1;
       background: #1e293b;
       color: white;
@@ -39,18 +55,26 @@
     .logo {
       font-weight: bold;
       font-size: 1.2rem;
+      margin: 0;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 15px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
     .notification-bell {
       position: relative;
       cursor: pointer;
       font-size: 1.2rem;
+      background: none;
+      border: none;
+      color: white;
+      padding: 0;
     }
 
     .notification-count {
@@ -69,12 +93,18 @@
     }
 
     /* Sidebar */
-    aside {
+    .dashboard-sidebar {
       background: #334155;
       padding: 20px 0;
     }
 
-    aside nav a {
+    .dashboard-sidebar nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .dashboard-sidebar nav a {
       display: block;
       color: #94a3b8;
       text-decoration: none;
@@ -82,17 +112,17 @@
       transition: all 0.2s;
     }
 
-    aside nav a:hover {
+    .dashboard-sidebar nav a:hover {
       background: #475569;
       color: white;
     }
 
-    aside nav a.active {
+    .dashboard-sidebar nav a.active {
       background: #2563eb;
       color: white;
     }
 
-    aside nav a[data-loading] {
+    .dashboard-sidebar nav a[data-loading] {
       opacity: 0.6;
     }
 
@@ -123,23 +153,26 @@
       box-shadow: 0 1px 3px rgba(0,0,0,0.1);
     }
 
-    .stat-card h3 {
+    .stat-card h2 {
       font-size: 0.85rem;
       color: #6b7280;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       margin-bottom: 10px;
+      font-weight: 600;
     }
 
     .stat-card .value {
       font-size: 2rem;
       font-weight: bold;
       color: #1e293b;
+      margin: 0;
     }
 
     .stat-card .change {
       font-size: 0.85rem;
       margin-top: 5px;
+      margin-bottom: 0;
     }
 
     .stat-card .change.positive {
@@ -174,10 +207,30 @@
     .card-header h2 {
       font-size: 1rem;
       font-weight: 600;
+      margin: 0;
     }
 
     .card-body {
       padding: 15px 20px;
+    }
+
+    ul.card-body {
+      list-style: none;
+      margin: 0;
+    }
+
+    .btn-refresh {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .status-connected {
+      font-size: 0.8rem;
+      color: #10b981;
     }
 
     /* Activity items */
@@ -200,6 +253,7 @@
       align-items: center;
       justify-content: center;
       font-size: 0.9rem;
+      flex-shrink: 0;
     }
 
     .activity-icon.user { background: #dbeafe; }
@@ -208,14 +262,12 @@
 
     .activity-text {
       flex: 1;
-    }
-
-    .activity-text p {
       font-size: 0.9rem;
-      margin-bottom: 2px;
+      margin: 0;
     }
 
     .activity-text time {
+      display: block;
       font-size: 0.8rem;
       color: #6b7280;
     }
@@ -224,6 +276,9 @@
     #notifications {
       max-height: 300px;
       overflow-y: auto;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
     .notification {
@@ -245,6 +300,8 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
     }
 
     .quick-actions button {
@@ -258,6 +315,10 @@
 
     .quick-actions button:hover {
       background: #e5e7eb;
+    }
+
+    .card--actions {
+      margin-top: 20px;
     }
 
     /* Modal */
@@ -316,158 +377,176 @@
     }
   </style>
 </head>
-<body>
-  <div class="dashboard">
-    <!-- Header -->
-    <header>
-      <div class="logo">html++ Dashboard</div>
-      <div class="header-actions">
-        <div class="notification-bell" data-href="/api/notifications" data-target="#modal-content">
+<body class="dashboard">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="dashboard-header">
+    <p class="logo">html★ Dashboard</p>
+    <menu class="header-actions">
+      <li>
+        <button type="button" class="notification-bell" data-href="/api/notifications" data-target="#modal-content" aria-label="Notifications">
           🔔
-          <span class="notification-count">3</span>
-        </div>
-        <span>Admin User</span>
-      </div>
-    </header>
+          <span class="notification-count" aria-label="3 unread">3</span>
+        </button>
+      </li>
+      <li>Admin User</li>
+    </menu>
+  </header>
 
-    <!-- Sidebar Navigation -->
-    <aside>
-      <nav data-target="#content" data-push>
-        <a href="/examples/dashboard/pages/overview.html" class="active">📊 Overview</a>
-        <a href="/examples/dashboard/pages/users.html">👥 Users</a>
-        <a href="/examples/dashboard/pages/orders.html">📦 Orders</a>
-        <a href="/examples/dashboard/pages/analytics.html">📈 Analytics</a>
-        <a href="/examples/dashboard/pages/settings.html">⚙️ Settings</a>
-      </nav>
-    </aside>
+  <!-- Sidebar Navigation -->
+  <aside class="dashboard-sidebar" aria-label="Dashboard navigation">
+    <nav data-target="#content" data-push data-select="#content" aria-label="Main menu">
+      <ul>
+        <li><a href="/examples/dashboard/pages/overview.html" class="active" aria-current="page">📊 Overview</a></li>
+        <li><a href="/examples/dashboard/pages/users.html">👥 Users</a></li>
+        <li><a href="/examples/dashboard/pages/orders.html">📦 Orders</a></li>
+        <li><a href="/examples/dashboard/pages/analytics.html">📈 Analytics</a></li>
+        <li><a href="/examples/dashboard/pages/settings.html">⚙️ Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
 
-    <!-- Main Content -->
-    <main>
-      <div id="content">
-        <h1 class="page-title">Dashboard Overview</h1>
+  <!-- Main Content -->
+  <main id="main">
+    <article id="content">
+      <h1 class="page-title">Dashboard Overview</h1>
 
-        <!-- Stats -->
-        <div class="stats-grid">
-          <div class="stat-card">
-            <h3>Total Users</h3>
-            <div class="value">12,847</div>
-            <div class="change positive">↑ 12% from last month</div>
-          </div>
-          <div class="stat-card">
-            <h3>Revenue</h3>
-            <div class="value">$48,352</div>
-            <div class="change positive">↑ 8% from last month</div>
-          </div>
-          <div class="stat-card">
-            <h3>Orders</h3>
-            <div class="value">1,423</div>
-            <div class="change negative">↓ 3% from last month</div>
-          </div>
-          <div class="stat-card">
-            <h3>Conversion</h3>
-            <div class="value">3.2%</div>
-            <div class="change positive">↑ 0.5% from last month</div>
-          </div>
-        </div>
+      <!-- Stats -->
+      <section class="stats-grid" aria-label="Key metrics">
+        <article class="stat-card">
+          <h2>Total Users</h2>
+          <p class="value">12,847</p>
+          <p class="change positive">↑ 12% from last month</p>
+        </article>
+        <article class="stat-card">
+          <h2>Revenue</h2>
+          <p class="value">$48,352</p>
+          <p class="change positive">↑ 8% from last month</p>
+        </article>
+        <article class="stat-card">
+          <h2>Orders</h2>
+          <p class="value">1,423</p>
+          <p class="change negative">↓ 3% from last month</p>
+        </article>
+        <article class="stat-card">
+          <h2>Conversion</h2>
+          <p class="value">3.2%</p>
+          <p class="change positive">↑ 0.5% from last month</p>
+        </article>
+      </section>
 
-        <!-- Content Grid -->
-        <div class="content-grid">
-          <!-- Recent Activity -->
-          <div class="card">
-            <div class="card-header">
-              <h2>Recent Activity</h2>
-              <button style="background: #2563eb; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;"
-                      data-href="/api/activity/refresh"
-                      data-target="#activity-feed"
-                      data-swap="inner">
-                Refresh
-              </button>
-            </div>
-            <div class="card-body" id="activity-feed">
-              <div class="activity-item">
-                <div class="activity-icon user">👤</div>
-                <div class="activity-text">
-                  <p><strong>New user</strong> registered: alice@example.com</p>
-                  <time>2 minutes ago</time>
-                </div>
-              </div>
-              <div class="activity-item">
-                <div class="activity-icon order">📦</div>
-                <div class="activity-text">
-                  <p><strong>Order #1234</strong> was completed</p>
-                  <time>15 minutes ago</time>
-                </div>
-              </div>
-              <div class="activity-item">
-                <div class="activity-icon alert">⚠️</div>
-                <div class="activity-text">
-                  <p><strong>Server alert:</strong> High CPU usage detected</p>
-                  <time>1 hour ago</time>
-                </div>
-              </div>
-              <div class="activity-item">
-                <div class="activity-icon user">👤</div>
-                <div class="activity-text">
-                  <p><strong>User updated:</strong> bob@example.com changed password</p>
-                  <time>2 hours ago</time>
-                </div>
-              </div>
-            </div>
-          </div>
+      <!-- Content Grid -->
+      <section class="content-grid">
+        <!-- Recent Activity -->
+        <article class="card">
+          <header class="card-header">
+            <h2>Recent Activity</h2>
+            <button type="button" class="btn-refresh"
+                    data-href="/api/activity/refresh"
+                    data-target="#activity-feed"
+                    data-swap="inner">
+              Refresh
+            </button>
+          </header>
+          <ul class="card-body" id="activity-feed">
+            <li class="activity-item">
+              <span class="activity-icon user" aria-hidden="true">👤</span>
+              <p class="activity-text">
+                <strong>New user</strong> registered: alice@example.com
+                <time datetime="2025-01-12T10:00:00">2 minutes ago</time>
+              </p>
+            </li>
+            <li class="activity-item">
+              <span class="activity-icon order" aria-hidden="true">📦</span>
+              <p class="activity-text">
+                <strong>Order #1234</strong> was completed
+                <time datetime="2025-01-12T09:47:00">15 minutes ago</time>
+              </p>
+            </li>
+            <li class="activity-item">
+              <span class="activity-icon alert" aria-hidden="true">⚠️</span>
+              <p class="activity-text">
+                <strong>Server alert:</strong> High CPU usage detected
+                <time datetime="2025-01-12T09:02:00">1 hour ago</time>
+              </p>
+            </li>
+            <li class="activity-item">
+              <span class="activity-icon user" aria-hidden="true">👤</span>
+              <p class="activity-text">
+                <strong>User updated:</strong> bob@example.com changed password
+                <time datetime="2025-01-12T08:02:00">2 hours ago</time>
+              </p>
+            </li>
+          </ul>
+        </article>
 
-          <!-- Live Notifications -->
-          <div class="card">
-            <div class="card-header">
-              <h2>Live Notifications</h2>
-              <span style="font-size: 0.8rem; color: #10b981;">● Connected</span>
-            </div>
-            <div class="card-body">
-              <div id="notifications" data-sse="/api/notifications/stream" data-swap="prepend">
-                <div class="notification">
-                  Welcome to the dashboard! Live updates will appear here.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- Live Notifications -->
+        <article class="card">
+          <header class="card-header">
+            <h2>Live Notifications</h2>
+            <output class="status-connected">● Connected</output>
+          </header>
+          <section class="card-body">
+            <ul id="notifications" data-sse="/api/notifications/stream" data-swap="prepend" aria-live="polite">
+              <li class="notification">
+                Welcome to the dashboard! Live updates will appear here.
+              </li>
+            </ul>
+          </section>
+        </article>
+      </section>
 
-        <!-- Quick Actions -->
-        <div class="card" style="margin-top: 20px;">
-          <div class="card-header">
-            <h2>Quick Actions</h2>
-          </div>
-          <div class="card-body">
-            <div class="quick-actions">
-              <button data-href="/examples/dashboard/modals/new-user.html"
-                      data-target="#modal-content">
-                + New User
-              </button>
-              <button data-href="/examples/dashboard/modals/new-order.html"
-                      data-target="#modal-content">
-                + New Order
-              </button>
-              <button data-href="/api/export"
-                      data-target="">
-                📥 Export Data
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
+      <!-- Quick Actions -->
+      <article class="card card--actions">
+        <header class="card-header">
+          <h2>Quick Actions</h2>
+        </header>
+        <menu class="card-body quick-actions">
+          <li>
+            <button type="button" data-href="/examples/dashboard/modals/new-user.html"
+                    data-target="#modal-content">
+              + New User
+            </button>
+          </li>
+          <li>
+            <button type="button" data-href="/examples/dashboard/modals/new-order.html"
+                    data-target="#modal-content">
+              + New Order
+            </button>
+          </li>
+          <li>
+            <button type="button" data-href="/api/export"
+                    data-target="">
+              📥 Export Data
+            </button>
+          </li>
+        </menu>
+      </article>
+    </article>
+  </main>
 
   <!-- Modal Dialog -->
-  <dialog id="modal">
-    <div id="modal-content">
+  <dialog id="modal" aria-labelledby="modal-title">
+    <article id="modal-content">
       <!-- Modal content loaded here -->
-    </div>
+    </article>
   </dialog>
 
-  <script src="/dist/html++.js"></script>
+  <script type="module" src="/dist/html-star.js"></script>
   <script>
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modal-content');
+
+    // Open modal when content is loaded
+    new MutationObserver(() => {
+      if (modalContent.children.length > 0 && !modal.open) {
+        modal.showModal();
+      }
+    }).observe(modalContent, { childList: true });
+
     // Close modal when clicking backdrop
-    document.getElementById('modal').addEventListener('click', function(e) {
+    modal.addEventListener('click', function(e) {
       if (e.target === this) this.close();
     });
   </script>

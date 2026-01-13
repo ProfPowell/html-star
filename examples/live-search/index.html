@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Search - html++ Example</title>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Live Search - html★ Example</title>
   <style>
     * {
       box-sizing: border-box;
@@ -24,7 +24,7 @@
       margin: 0 auto;
     }
 
-    h1 {
+    header h1 {
       color: #2563eb;
       margin-bottom: 10px;
     }
@@ -34,19 +34,27 @@
       margin-bottom: 30px;
     }
 
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
     .search-box {
       background: white;
       border-radius: 8px;
       padding: 20px;
       box-shadow: 0 2px 4px rgba(0,0,0,0.1);
       margin-bottom: 20px;
-    }
-
-    .search-input {
       position: relative;
     }
 
-    .search-input input {
+    .search-box input {
       width: 100%;
       padding: 15px 15px 15px 45px;
       border: 2px solid #e5e7eb;
@@ -55,25 +63,25 @@
       transition: border-color 0.2s;
     }
 
-    .search-input input:focus {
+    .search-box input:focus {
       outline: none;
       border-color: #2563eb;
     }
 
-    .search-input::before {
+    .search-box::before {
       content: "🔍";
       position: absolute;
-      left: 15px;
+      left: 35px;
       top: 50%;
       transform: translateY(-50%);
       font-size: 1.2rem;
     }
 
     /* Loading indicator */
-    .search-input[data-loading]::after {
+    .search-box[data-loading]::after {
       content: "";
       position: absolute;
-      right: 15px;
+      right: 35px;
       top: 50%;
       transform: translateY(-50%);
       width: 20px;
@@ -147,10 +155,27 @@
       margin-bottom: 20px;
     }
 
+    .hint--bottom {
+      margin-top: 20px;
+    }
+
     .hint code {
       background: #dbeafe;
       padding: 2px 6px;
       border-radius: 3px;
+    }
+
+    .feature-list {
+      margin-top: 10px;
+    }
+
+    .feature-list dt {
+      margin-top: 8px;
+    }
+
+    .feature-list dd {
+      margin-left: 0;
+      color: #4b5563;
     }
 
     mark {
@@ -161,41 +186,46 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Live Search</h1>
-    <p class="subtitle">Search with debounced input using html++</p>
+  <main class="container">
+    <header>
+      <h1>Live Search</h1>
+      <p class="subtitle">Search with debounced input using html★</p>
+    </header>
 
-    <div class="hint">
+    <aside class="hint" aria-label="Search suggestions">
       <strong>Try searching for:</strong> alice, bob, carol, david, emma, frank
-    </div>
+    </aside>
 
-    <div class="search-box">
-      <div class="search-input">
-        <input type="search"
-               name="q"
-               placeholder="Search users..."
-               autocomplete="off"
-               data-href="/api/search"
-               data-target="#results"
-               data-trigger="input"
-               data-include="self">
-      </div>
-    </div>
+    <search class="search-box">
+      <label for="search-input" class="visually-hidden">Search users</label>
+      <input type="search"
+             id="search-input"
+             name="q"
+             placeholder="Search users..."
+             autocomplete="off"
+             data-href="/api/search"
+             data-target="#results"
+             data-trigger="input"
+             data-include="self"/>
+    </search>
 
-    <div id="results">
-      <div class="no-results">
-        <p>Start typing to search...</p>
-      </div>
-    </div>
+    <section id="results" aria-live="polite" aria-label="Search results">
+      <p class="no-results">Start typing to search...</p>
+    </section>
 
-    <div class="hint" style="margin-top: 20px;">
-      <strong>How it works:</strong><br>
-      <code>data-trigger="input"</code> - Fires on every keystroke (debounced 300ms)<br>
-      <code>data-include="self"</code> - Includes the input value in the request<br>
-      <code>data-href="/api/search"</code> - The search endpoint
-    </div>
-  </div>
+    <aside class="hint hint--bottom" aria-labelledby="howto-heading">
+      <p id="howto-heading"><strong>How it works:</strong></p>
+      <dl class="feature-list">
+        <dt><code>data-trigger="input"</code></dt>
+        <dd>Fires on every keystroke (debounced 300ms)</dd>
+        <dt><code>data-include="self"</code></dt>
+        <dd>Includes the input value in the request</dd>
+        <dt><code>data-href="/api/search"</code></dt>
+        <dd>The search endpoint</dd>
+      </dl>
+    </aside>
+  </main>
 
-  <script src="/dist/html++.js"></script>
+  <script type="module" src="/dist/html-star.js"></script>
 </body>
 </html>

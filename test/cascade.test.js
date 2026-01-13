@@ -12,7 +12,7 @@ describe('cascade.js', () => {
   afterEach(() => {
     container.remove();
     // Clean up any meta tags
-    document.querySelectorAll('meta[name^="html++:"]').forEach(m => m.remove());
+    document.querySelectorAll('meta[name^="htmlstar:"]').forEach(m => m.remove());
     // Clean up html/body dataset
     delete document.documentElement.dataset.target;
     delete document.documentElement.dataset.swap;
@@ -80,7 +80,7 @@ describe('cascade.js', () => {
 
     it('should inherit from meta tags', () => {
       const meta = document.createElement('meta');
-      meta.setAttribute('name', 'html++:target');
+      meta.setAttribute('name', 'htmlstar:target');
       meta.setAttribute('content', '#app');
       document.head.appendChild(meta);
 

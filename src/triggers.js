@@ -14,7 +14,7 @@ import { resolve, DEFAULTS } from './cascade.js';
 import { handleRequest, getURL } from './request.js';
 
 // Track initialized elements to avoid double-binding
-const INIT_KEY = '_hpp';
+const INIT_KEY = '_htmlstar';
 
 /**
  * Create a debounced version of a function
@@ -38,7 +38,7 @@ export function debounce(fn, ms) {
  * @param {Function} onInit - Callback for reinitializing new content
  */
 export function initClickTriggers(root, onInit) {
-  const elements = root.querySelectorAll('a[href], button[formaction]');
+  const elements = root.querySelectorAll('a[href], button[formaction], [data-href]:not([data-trigger])');
 
   for (const el of elements) {
     if (el[INIT_KEY]) continue;

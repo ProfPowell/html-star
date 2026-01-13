@@ -111,10 +111,10 @@ Configuration cascades from global to local, highest priority wins:
 │  1. Built-in defaults                                               │
 │     └── swap: "inner", transitions: true, debounce: 300ms           │
 │                                                                      │
-│  2. <meta name="html++:*"> tags                                     │
+│  2. <meta name="htmlstar:*"> tags                                     │
 │     └── Document-wide settings from CMS/templates                   │
 │                                                                      │
-│  3. <script type="html++/config"> JSON block                        │
+│  3. <script type="htmlstar/config"> JSON block                        │
 │     └── Complex configuration, selector-based rules                 │
 │                                                                      │
 │  4. <html data-*> attributes                                        │
@@ -136,16 +136,16 @@ Configuration cascades from global to local, highest priority wins:
 
 ```html
 <head>
-  <meta name="html++:target" content="#main">
-  <meta name="html++:swap" content="inner">
-  <meta name="html++:transitions" content="true">
+  <meta name="htmlstar:target" content="#main">
+  <meta name="htmlstar:swap" content="inner">
+  <meta name="htmlstar:transitions" content="true">
 </head>
 ```
 
 ### JSON Configuration Block
 
 ```html
-<script type="html++/config">
+<script type="htmlstar/config">
 {
   "defaults": {
     "target": "#main",
@@ -226,7 +226,7 @@ Empty string breaks inheritance:
 
 ## Inference Rules
 
-html++ infers from standard HTML attributes:
+htmlstar infers from standard HTML attributes:
 
 |Element           |URL Source  |Method Source     |
 |------------------|------------|------------------|
@@ -244,7 +244,7 @@ An element is "activated" when:
 
 ### Skip Rules
 
-html++ skips elements automatically:
+htmlstar skips elements automatically:
 
 |Condition           |Example                   |Reason            |
 |--------------------|--------------------------|------------------|
@@ -304,7 +304,7 @@ html++ skips elements automatically:
 
 -----
 
-## State Attributes (Set by html++)
+## State Attributes (Set by htmlstar)
 
 CSS can target these:
 
@@ -444,10 +444,10 @@ nav:has([data-loading]) {
 
 ```javascript
 /**
- * html++ v2
+ * htmlstar
  * ~150 lines core implementation
  */
-const HPP = (() => {
+const htmlstar = (() => {
   const DEFAULTS = { swap: 'inner', transitions: true, debounce: 300 };
 
   // Resolve attribute walking up DOM
@@ -461,7 +461,7 @@ const HPP = (() => {
     const html = document.documentElement;
     if (html.dataset[attr] !== undefined) return html.dataset[attr];
     // Check meta
-    const meta = document.querySelector(`meta[name="html++:${attr}"]`);
+    const meta = document.querySelector(`meta[name="htmlstar:${attr}"]`);
     if (meta) return meta.content;
     return DEFAULTS[attr] ?? null;
   }
@@ -521,7 +521,7 @@ const HPP = (() => {
 
     const targetSelector = resolve(el, 'target');
     const target = targetSelector === 'self' ? el : document.querySelector(targetSelector);
-    if (!target) return console.warn(`html++: target "${targetSelector}" not found`);
+    if (!target) return console.warn(`htmlstar: target "${targetSelector}" not found`);
 
     const method = getMethod(el);
     const swapStrategy = resolve(el, 'swap') || 'inner';
@@ -529,7 +529,7 @@ const HPP = (() => {
     el.dataset.loading = '';
 
     try {
-      const opts = { method, headers: { 'X-Requested-With': 'html++' } };
+      const opts = { method, headers: { 'X-Requested-With': 'htmlstar' } };
 
       if (method !== 'GET' && el.closest('form')) {
         opts.body = new FormData(el.closest('form'));
@@ -571,7 +571,7 @@ const HPP = (() => {
     } catch (err) {
       el.dataset.error = '';
       el.dataset.errorMessage = err.message;
-      console.error('html++:', err);
+      console.error('htmlstar:', err);
     } finally {
       delete el.dataset.loading;
     }
@@ -587,22 +587,22 @@ const HPP = (() => {
   function init(root = document) {
     // Links and buttons
     root.querySelectorAll('a[href], button[formaction]').forEach(el => {
-      if (el._hpp) return;
-      el._hpp = true;
+      if (el._htmlstar) return;
+      el._htmlstar = true;
       el.addEventListener('click', e => handleRequest(el, e));
     });
 
     // Forms
     root.querySelectorAll('form[action]').forEach(el => {
-      if (el._hpp) return;
-      el._hpp = true;
+      if (el._htmlstar) return;
+      el._htmlstar = true;
       el.addEventListener('submit', e => handleRequest(el, e));
     });
 
     // Trigger: input (debounced)
     root.querySelectorAll('[data-trigger="input"]').forEach(el => {
-      if (el._hpp) return;
-      el._hpp = true;
+      if (el._htmlstar) return;
+      el._htmlstar = true;
       el.addEventListener('input', debounce(e => handleRequest(el, e), DEFAULTS.debounce));
     });
 
@@ -617,8 +617,8 @@ const HPP = (() => {
 
     // SSE
     root.querySelectorAll('[data-sse]').forEach(el => {
-      if (el._hppSSE) return;
-      el._hppSSE = true;
+      if (el._htmlstarSSE) return;
+      el._htmlstarSSE = true;
       const source = new EventSource(el.dataset.sse);
       source.onmessage = e => swap(el, e.data, resolve(el, 'swap') || 'prepend');
     });
@@ -627,9 +627,9 @@ const HPP = (() => {
     root.querySelectorAll('[data-persist]').forEach(el => {
       const key = el.dataset.persist;
       const scope = el.dataset.persistScope === 'session' ? sessionStorage : localStorage;
-      const saved = scope.getItem(`hpp:${key}`);
+      const saved = scope.getItem(`htmlstar:${key}`);
       if (saved) el.value = saved;
-      el.addEventListener('input', () => scope.setItem(`hpp:${key}`, el.value));
+      el.addEventListener('input', () => scope.setItem(`htmlstar:${key}`, el.value));
     });
   }
 
@@ -651,7 +651,7 @@ const HPP = (() => {
 
 ## Limitations
 
-By design, html++ does not include:
+By design, htmlstar does not include:
 
 1. **No DOM morphing** — Full swap only. Use idiomorph separately if needed.
 1. **No request queue** — Multiple clicks fire multiple requests. Debounce at server.
@@ -678,7 +678,7 @@ Graceful degradation: Core functionality works everywhere. View Transitions enha
 
 ## Comparison
 
-|Feature          |HTMX      |Hotwired|Unpoly|html++|
+|Feature          |HTMX      |Hotwired|Unpoly|htmlstar|
 |-----------------|----------|--------|------|------|
 |Size (gzip)      |14KB      |~20KB   |~40KB |~3KB  |
 |Attribute cascade|❌       |❌     |❌   |✅   |
@@ -719,9 +719,9 @@ html-star/
 │   ├── state.js           # Persistence (localStorage/sessionStorage)
 │   └── sse.js             # Server-sent events
 ├── dist/
-│   ├── html++.js          # Dev build (~8KB)
-│   ├── html++.min.js      # Production (~3KB gzip)
-│   └── html++.min.js.map
+│   ├── html-star.js          # Dev build (~8KB)
+│   ├── html-star.min.js      # Production (~3KB gzip)
+│   └── html-star.min.js.map
 ├── test/
 │   ├── cascade.test.js
 │   ├── request.test.js
@@ -734,7 +734,7 @@ html-star/
 │   ├── infinite-scroll/
 │   └── dashboard/
 ├── docs/
-│   ├── index.html         # Docs site (uses html++ itself)
+│   ├── index.html         # Docs site (uses htmlstar itself)
 │   └── reference.md
 ├── package.json
 ├── esbuild.config.js
@@ -786,7 +786,7 @@ claude "Create examples/spa-nav - 3-page SPA with nav, content area"
 claude "Create examples/forms - create/edit forms with validation feedback"
 claude "Create examples/live-search - search input with results"
 claude "Create examples/infinite-scroll - load more on scroll"
-claude "Create docs/index.html - documentation site using html++ for navigation"
+claude "Create docs/index.html - documentation site using htmlstar for navigation"
 ```
 
 **Deliverables:**

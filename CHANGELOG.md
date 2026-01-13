@@ -48,14 +48,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - CSS state attributes: `[data-loading]`, `[data-swapping]`, `[data-success]`, `[data-error]`
 
 - **Configuration**
-  - Meta tag configuration (`<meta name="html++:*">`)
-  - JSON configuration block (`<script type="html++/config">`)
+  - Meta tag configuration (`<meta name="htmlstar:*">`)
+  - JSON configuration block (`<script type="htmlstar/config">`)
   - Built-in defaults with cascade override
 
 - **JavaScript API**
-  - `HPP.init()` for manual initialization
-  - `HPP.resolve()` for attribute resolution
-  - `HPP.swap()` for programmatic swapping
+  - `htmlstar.init()` for manual initialization
+  - `htmlstar.resolve()` for attribute resolution
+  - `htmlstar.swap()` for programmatic swapping
   - Persistence and SSE management functions
 
 - **Examples**
@@ -66,7 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Dashboard combining all features
 
 - **Documentation**
-  - Interactive documentation site (built with html++)
+  - Interactive documentation site (built with htmlstar)
   - Complete API reference
   - CSS integration guide
 

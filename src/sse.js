@@ -9,7 +9,7 @@ import { resolve } from './cascade.js';
 import { swap } from './request.js';
 
 // Track initialized elements and their EventSource connections
-const INIT_KEY = '_hppSSE';
+const INIT_KEY = '_htmlstarSSE';
 const connections = new Map();
 
 /**
@@ -43,7 +43,7 @@ function initSSEConnection(el) {
 
   // Handle errors
   source.onerror = (err) => {
-    console.error('html++ SSE error:', err);
+    console.error('htmlstar SSE error:', err);
     el.dataset.sseError = '';
   };
 
@@ -109,7 +109,7 @@ export function initPolling(root, onInit) {
   const elements = root.querySelectorAll('[data-poll]');
 
   for (const el of elements) {
-    if (el._hppPoll) continue;
+    if (el._htmlstarPoll) continue;
 
     const interval = parseInterval(el.dataset.poll);
     if (!interval) continue;
@@ -125,7 +125,7 @@ export function initPolling(root, onInit) {
       try {
         const targetUrl = el.dataset.href || url;
         const res = await fetch(targetUrl, {
-          headers: { 'X-Requested-With': 'html++' }
+          headers: { 'X-Requested-With': 'htmlstar' }
         });
 
         if (!res.ok) throw new Error(res.statusText);
@@ -136,12 +136,12 @@ export function initPolling(root, onInit) {
 
         if (onInit) onInit(el);
       } catch (err) {
-        console.error('html++ polling error:', err);
+        console.error('htmlstar polling error:', err);
         el.dataset.pollError = '';
       }
     };
 
-    el._hppPoll = setInterval(poll, interval);
+    el._htmlstarPoll = setInterval(poll, interval);
   }
 }
 
@@ -174,8 +174,8 @@ function parseInterval(str) {
  * @param {HTMLElement} el - Element with polling
  */
 export function stopPolling(el) {
-  if (el._hppPoll) {
-    clearInterval(el._hppPoll);
-    delete el._hppPoll;
+  if (el._htmlstarPoll) {
+    clearInterval(el._htmlstarPoll);
+    delete el._htmlstarPoll;
   }
 }

@@ -1,9 +1,168 @@
-<h2>Home</h2>
-<p>Welcome back! This is the home page content loaded via html++.</p>
-<p>Notice how:</p>
-<ul>
-  <li>The URL in your browser changed to <code>/examples/spa-nav/pages/home.html</code></li>
-  <li>The content swapped with a smooth animation (View Transitions)</li>
-  <li>You can use the browser back button to return</li>
-</ul>
-<p>The entire navigation requires just <strong>one attribute</strong> on the parent nav element!</p>
+<!doctype html>
+<html lang="en" data-transitions>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SPA Navigation - html★ Example</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #1d4ed8;
+      color: white;
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.1);
+      transition: background 0.2s;
+      display: block;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    nav a[data-loading] {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    main {
+      background: white;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      min-height: 300px;
+      max-width: 800px;
+      margin: 0 auto 20px;
+    }
+
+    main h2 {
+      color: #2563eb;
+      margin-bottom: 15px;
+    }
+
+    main p {
+      margin-bottom: 15px;
+    }
+
+    main ul {
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    /* View Transitions */
+    main {
+      view-transition-name: main-content;
+    }
+
+    ::view-transition-old(main-content) {
+      animation: fade-slide-out 0.15s ease-out;
+    }
+
+    ::view-transition-new(main-content) {
+      animation: fade-slide-in 0.15s ease-in;
+    }
+
+    @keyframes fade-slide-out {
+      to {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+    }
+
+    @keyframes fade-slide-in {
+      from {
+        opacity: 0;
+        transform: translateX(10px);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #10b981;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>html★ SPA Navigation</h1>
+    <!-- Navigation with cascading data-target and data-push -->
+    <nav data-target="#main" data-push data-select="#main" aria-label="Main navigation">
+      <ul>
+        <li><a href="/examples/spa-nav/pages/home.html">Home</a></li>
+        <li><a href="/examples/spa-nav/pages/users.html">Users</a></li>
+        <li><a href="/examples/spa-nav/pages/settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h2>Home</h2>
+    <p>Welcome back! This is the home page content loaded via html★.</p>
+    <p>Notice how:</p>
+    <ul>
+      <li>The URL in your browser changed to <code>/examples/spa-nav/pages/home.html</code></li>
+      <li>The content swapped with a smooth animation (View Transitions)</li>
+      <li>You can use the browser back button to return</li>
+    </ul>
+    <p>The entire navigation requires just <strong>one attribute</strong> on the parent nav element!</p>
+  </main>
+
+  <script type="module" src="/dist/html-star.js"></script>
+</body>
+</html>

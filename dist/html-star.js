@@ -1,12 +1,12 @@
-// src/cascade.js
-var DEFAULTS = {
+const DEFAULTS = {
   swap: "inner",
   transitions: "true",
   debounce: 300
 };
-var INHERITABLE = /* @__PURE__ */ new Set([
+const INHERITABLE = /* @__PURE__ */ new Set([
   "target",
   "swap",
+  "select",
   "push",
   "replace",
   "confirm",
@@ -35,7 +35,7 @@ function resolve(el, attr) {
   if (html && html.dataset && html.dataset[camelAttr] !== void 0) {
     return html.dataset[camelAttr];
   }
-  const meta = document.querySelector(`meta[name="html++:${attr}"]`);
+  const meta = document.querySelector(`meta[name="htmlstar:${attr}"]`);
   if (meta) {
     return meta.getAttribute("content");
   }
@@ -78,24 +78,22 @@ function resolveAll(el) {
   }
   return result;
 }
-
-// src/config.js
-var cachedConfig = null;
+let cachedConfig = null;
 function loadJSONConfig() {
-  const script = document.querySelector('script[type="html++/config"]');
+  const script = document.querySelector('script[type="htmlstar/config"]');
   if (!script) return null;
   try {
     return JSON.parse(script.textContent);
   } catch (e) {
-    console.error("html++: Invalid JSON config", e);
+    console.error("htmlstar: Invalid JSON config", e);
     return null;
   }
 }
 function loadMetaConfig() {
   const config = {};
-  const metas = document.querySelectorAll('meta[name^="html++:"]');
+  const metas = document.querySelectorAll('meta[name^="htmlstar:"]');
   for (const meta of metas) {
-    const name = meta.getAttribute("name").replace("html++:", "");
+    const name = meta.getAttribute("name").replace("htmlstar:", "");
     const content = meta.getAttribute("content");
     config[name] = content;
   }
@@ -119,8 +117,78 @@ function getConfig(refresh = false) {
 function clearConfigCache() {
   cachedConfig = null;
 }
-
-// src/request.js
+const hasNavigationAPI = typeof window !== "undefined" && "navigation" in window;
+let initCallback = null;
+function updateHistory(el, url, state) {
+  const historyState = {
+    ...state,
+    scrollY: window.scrollY,
+    timestamp: Date.now(),
+    htmlStar: true
+    // Mark as html-star navigation for traverse detection
+  };
+  if (hasAttr(el, "push")) {
+    history.pushState(historyState, "", url);
+  } else if (hasAttr(el, "replace")) {
+    history.replaceState(historyState, "", url);
+  }
+}
+async function handleTraverse(url, state) {
+  if (!(state == null ? void 0 : state.htmlStar) || !(state == null ? void 0 : state.target)) {
+    location.reload();
+    return;
+  }
+  try {
+    const response = await fetch(url, {
+      headers: { "X-Requested-With": "htmlstar" }
+    });
+    if (!response.ok) {
+      throw new Error(response.statusText);
+    }
+    const html = await response.text();
+    const target = document.querySelector(state.target);
+    if (target) {
+      await swap(target, html, state.swap || "inner");
+      if (typeof state.scrollY === "number") {
+        window.scrollTo(0, state.scrollY);
+      }
+      if (initCallback) {
+        initCallback(target);
+      }
+    }
+  } catch (err) {
+    console.error("htmlstar: navigation error", err);
+    location.reload();
+  }
+}
+function initModern() {
+  navigation.addEventListener("navigate", (event) => {
+    if (event.navigationType !== "traverse") return;
+    if (!event.canIntercept) return;
+    const state = event.destination.getState();
+    if (!(state == null ? void 0 : state.htmlStar) || !(state == null ? void 0 : state.target)) return;
+    event.intercept({
+      scroll: "after-transition",
+      focusReset: "after-transition",
+      async handler() {
+        await handleTraverse(event.destination.url, state);
+      }
+    });
+  });
+}
+function initLegacy() {
+  window.addEventListener("popstate", async (event) => {
+    await handleTraverse(location.href, event.state);
+  });
+}
+function initNavigation(onInit) {
+  initCallback = onInit;
+  if (hasNavigationAPI) {
+    initModern();
+  } else {
+    initLegacy();
+  }
+}
 function getURL(el) {
   return el.dataset.href || el.href || el.action || el.formAction || null;
 }
@@ -181,9 +249,9 @@ function swap(target, html, strategy = "inner") {
 function extractFragment(html, selector) {
   if (!selector) return html;
   const doc = new DOMParser().parseFromString(html, "text/html");
-  const fragment = doc.querySelector(selector);
-  if (fragment) {
-    return fragment.innerHTML;
+  const fragments = doc.querySelectorAll(selector);
+  if (fragments.length > 0) {
+    return Array.from(fragments).map((f) => f.innerHTML).join("");
   }
   return html;
 }
@@ -206,14 +274,14 @@ function processOOB(html) {
 async function handleRequest(el, e, onInit) {
   const url = getURL(el);
   if (shouldSkip(el, url)) return;
-  e?.preventDefault();
+  e == null ? void 0 : e.preventDefault();
   const confirmMsg = resolve(el, "confirm");
   if (confirmMsg && !confirm(confirmMsg)) return;
   const targetSelector = resolve(el, "target");
   if (!targetSelector) return;
   const target = targetSelector === "self" ? el : document.querySelector(targetSelector);
   if (!target) {
-    console.warn(`html++: target "${targetSelector}" not found`);
+    console.warn(`htmlstar: target "${targetSelector}" not found`);
     return;
   }
   const method = getMethod(el);
@@ -226,7 +294,7 @@ async function handleRequest(el, e, onInit) {
     const opts = {
       method,
       headers: {
-        "X-Requested-With": "html++"
+        "X-Requested-With": "htmlstar"
       }
     };
     const customHeaders = el.dataset.headers;
@@ -234,7 +302,7 @@ async function handleRequest(el, e, onInit) {
       try {
         Object.assign(opts.headers, JSON.parse(customHeaders));
       } catch (e2) {
-        console.warn("html++: Invalid headers JSON", e2);
+        console.warn("htmlstar: Invalid headers JSON", e2);
       }
     }
     if (method !== "GET") {
@@ -269,31 +337,35 @@ async function handleRequest(el, e, onInit) {
     if (hasAttr(el, "oob")) {
       html = processOOB(html);
     }
-    const selectSelector = el.dataset.select;
+    const selectSelector = resolve(el, "select");
     if (selectSelector) {
       html = extractFragment(html, selectSelector);
     }
+    const initTarget = swapStrategy === "outer" ? target.parentElement : target;
     target.dataset.swapping = "";
     await swap(target, html, swapStrategy);
-    delete target.dataset.swapping;
+    if (swapStrategy !== "outer") {
+      delete target.dataset.swapping;
+    }
     if (target.tagName === "DIALOG" && !target.open) {
       target.showModal();
     }
-    if (hasAttr(el, "push")) {
-      history.pushState({}, "", finalURL);
-    } else if (hasAttr(el, "replace")) {
-      history.replaceState({}, "", finalURL);
+    updateHistory(el, finalURL, {
+      target: targetSelector,
+      swap: swapStrategy
+    });
+    if (swapStrategy !== "outer") {
+      target.dataset.success = "";
+      setTimeout(() => delete target.dataset.success, 2e3);
     }
-    target.dataset.success = "";
-    setTimeout(() => delete target.dataset.success, 2e3);
-    if (onInit) {
-      onInit(target);
+    if (onInit && initTarget) {
+      onInit(initTarget);
     }
   } catch (err) {
     el.dataset.error = "";
     el.dataset.errorMessage = err.message;
     target.dataset.error = "";
-    console.error("html++:", err);
+    console.error("htmlstar:", err);
   } finally {
     delete el.dataset.loading;
     if (hasAttr(el, "disable")) {
@@ -301,9 +373,7 @@ async function handleRequest(el, e, onInit) {
     }
   }
 }
-
-// src/triggers.js
-var INIT_KEY = "_hpp";
+const INIT_KEY$2 = "_htmlstar";
 function debounce(fn, ms) {
   let timeout;
   return (...args) => {
@@ -312,10 +382,10 @@ function debounce(fn, ms) {
   };
 }
 function initClickTriggers(root, onInit) {
-  const elements = root.querySelectorAll("a[href], button[formaction]");
+  const elements = root.querySelectorAll("a[href], button[formaction], [data-href]:not([data-trigger])");
   for (const el of elements) {
-    if (el[INIT_KEY]) continue;
-    el[INIT_KEY] = true;
+    if (el[INIT_KEY$2]) continue;
+    el[INIT_KEY$2] = true;
     const target = resolve(el, "target");
     if (!target) continue;
     el.addEventListener("click", (e) => handleRequest(el, e, onInit));
@@ -324,8 +394,8 @@ function initClickTriggers(root, onInit) {
 function initSubmitTriggers(root, onInit) {
   const forms = root.querySelectorAll("form[action]");
   for (const form of forms) {
-    if (form[INIT_KEY]) continue;
-    form[INIT_KEY] = true;
+    if (form[INIT_KEY$2]) continue;
+    form[INIT_KEY$2] = true;
     const target = resolve(form, "target");
     if (!target) continue;
     form.addEventListener("submit", (e) => handleRequest(form, e, onInit));
@@ -334,8 +404,8 @@ function initSubmitTriggers(root, onInit) {
 function initInputTriggers(root, onInit) {
   const elements = root.querySelectorAll('[data-trigger="input"]');
   for (const el of elements) {
-    if (el[INIT_KEY]) continue;
-    el[INIT_KEY] = true;
+    if (el[INIT_KEY$2]) continue;
+    el[INIT_KEY$2] = true;
     const debounceMs = parseInt(resolve(el, "debounce"), 10) || DEFAULTS.debounce;
     const handler = debounce((e) => handleRequest(el, e, onInit), debounceMs);
     el.addEventListener("input", handler);
@@ -344,8 +414,8 @@ function initInputTriggers(root, onInit) {
 function initChangeTriggers(root, onInit) {
   const elements = root.querySelectorAll('[data-trigger="change"]');
   for (const el of elements) {
-    if (el[INIT_KEY]) continue;
-    el[INIT_KEY] = true;
+    if (el[INIT_KEY$2]) continue;
+    el[INIT_KEY$2] = true;
     el.addEventListener("change", (e) => handleRequest(el, e, onInit));
   }
 }
@@ -364,16 +434,16 @@ function initVisibleTriggers(root, onInit) {
     // Trigger slightly before visible
   });
   for (const el of elements) {
-    if (el[INIT_KEY]) continue;
-    el[INIT_KEY] = true;
+    if (el[INIT_KEY$2]) continue;
+    el[INIT_KEY$2] = true;
     observer.observe(el);
   }
 }
 function initLoadTriggers(root, onInit) {
   const elements = root.querySelectorAll('[data-trigger="load"]');
   for (const el of elements) {
-    if (el[INIT_KEY]) continue;
-    el[INIT_KEY] = true;
+    if (el[INIT_KEY$2]) continue;
+    el[INIT_KEY$2] = true;
     handleRequest(el, null, onInit);
   }
 }
@@ -385,10 +455,8 @@ function initTriggers(root, onInit) {
   initVisibleTriggers(root, onInit);
   initLoadTriggers(root, onInit);
 }
-
-// src/state.js
-var PREFIX = "hpp:";
-var INIT_KEY2 = "_hppPersist";
+const PREFIX = "htmlstar:";
+const INIT_KEY$1 = "_htmlstarPersist";
 function getStorage(el) {
   const scope = el.dataset.persistScope;
   return scope === "session" ? sessionStorage : localStorage;
@@ -444,16 +512,16 @@ function clearPersistedByPrefix(prefix, scope = "local") {
 function initPersistence(root) {
   const elements = root.querySelectorAll("[data-persist]");
   for (const el of elements) {
-    if (el[INIT_KEY2]) continue;
-    el[INIT_KEY2] = true;
+    if (el[INIT_KEY$1]) continue;
+    el[INIT_KEY$1] = true;
     restoreValue(el);
     const event = el.type === "checkbox" || el.type === "radio" ? "change" : "input";
     el.addEventListener(event, () => saveValue(el));
   }
   const forms = root.querySelectorAll("form");
   for (const form of forms) {
-    if (form._hppPersistReset) continue;
-    form._hppPersistReset = true;
+    if (form._htmlstarPersistReset) continue;
+    form._htmlstarPersistReset = true;
     form.addEventListener("reset", () => {
       const persistedInputs = form.querySelectorAll("[data-persist]");
       for (const input of persistedInputs) {
@@ -462,10 +530,8 @@ function initPersistence(root) {
     });
   }
 }
-
-// src/sse.js
-var INIT_KEY3 = "_hppSSE";
-var connections = /* @__PURE__ */ new Map();
+const INIT_KEY = "_htmlstarSSE";
+const connections = /* @__PURE__ */ new Map();
 function initSSEConnection(el) {
   const url = el.dataset.sse;
   if (!url) return;
@@ -485,7 +551,7 @@ function initSSEConnection(el) {
     }
   }
   source.onerror = (err) => {
-    console.error("html++ SSE error:", err);
+    console.error("htmlstar SSE error:", err);
     el.dataset.sseError = "";
   };
   source.onopen = () => {
@@ -493,21 +559,21 @@ function initSSEConnection(el) {
     el.dataset.sseConnected = "";
   };
   connections.set(el, source);
-  el[INIT_KEY3] = source;
+  el[INIT_KEY] = source;
 }
 function closeSSE(el) {
   const source = connections.get(el);
   if (source) {
     source.close();
     connections.delete(el);
-    delete el[INIT_KEY3];
+    delete el[INIT_KEY];
     delete el.dataset.sseConnected;
   }
 }
 function closeAllSSE() {
   for (const [el, source] of connections) {
     source.close();
-    delete el[INIT_KEY3];
+    delete el[INIT_KEY];
     delete el.dataset.sseConnected;
   }
   connections.clear();
@@ -515,14 +581,14 @@ function closeAllSSE() {
 function initSSE(root) {
   const elements = root.querySelectorAll("[data-sse]");
   for (const el of elements) {
-    if (el[INIT_KEY3]) continue;
+    if (el[INIT_KEY]) continue;
     initSSEConnection(el);
   }
 }
 function initPolling(root, onInit) {
   const elements = root.querySelectorAll("[data-poll]");
   for (const el of elements) {
-    if (el._hppPoll) continue;
+    if (el._htmlstarPoll) continue;
     const interval = parseInterval(el.dataset.poll);
     if (!interval) continue;
     const url = el.dataset.href || el.dataset.poll;
@@ -534,7 +600,7 @@ function initPolling(root, onInit) {
       try {
         const targetUrl = el.dataset.href || url;
         const res = await fetch(targetUrl, {
-          headers: { "X-Requested-With": "html++" }
+          headers: { "X-Requested-With": "htmlstar" }
         });
         if (!res.ok) throw new Error(res.statusText);
         const html = await res.text();
@@ -542,11 +608,11 @@ function initPolling(root, onInit) {
         await swap(el, html, swapStrategy);
         if (onInit) onInit(el);
       } catch (err) {
-        console.error("html++ polling error:", err);
+        console.error("htmlstar polling error:", err);
         el.dataset.pollError = "";
       }
     };
-    el._hppPoll = setInterval(poll, interval);
+    el._htmlstarPoll = setInterval(poll, interval);
   }
 }
 function parseInterval(str) {
@@ -565,21 +631,23 @@ function parseInterval(str) {
   }
 }
 function stopPolling(el) {
-  if (el._hppPoll) {
-    clearInterval(el._hppPoll);
-    delete el._hppPoll;
+  if (el._htmlstarPoll) {
+    clearInterval(el._htmlstarPoll);
+    delete el._htmlstarPoll;
   }
 }
-
-// src/index.js
+/**
+ * html★ (htmlstar)
+ * A platform-native hypermedia framework for modern browsers
+ *
+ * @version 0.2.0
+ * @license MIT
+ */
 function init(root = document) {
   initTriggers(root, init);
   initPersistence(root);
   initSSE(root);
   initPolling(root, init);
-}
-function handlePopState() {
-  location.reload();
 }
 function autoInit() {
   if (document.readyState === "loading") {
@@ -587,10 +655,10 @@ function autoInit() {
   } else {
     init();
   }
-  window.addEventListener("popstate", handlePopState);
+  initNavigation(init);
 }
 autoInit();
-var HPP = {
+const htmlstar = {
   // Core
   init,
   resolve,
@@ -614,15 +682,17 @@ var HPP = {
   closeSSE,
   closeAllSSE,
   stopPolling,
+  // Navigation
+  hasNavigationAPI,
+  updateHistory,
   // Version
   version: "0.2.0",
   // Defaults (read-only reference)
   DEFAULTS: Object.freeze({ ...DEFAULTS })
 };
 if (typeof window !== "undefined") {
-  window.HPP = HPP;
+  window.htmlstar = htmlstar;
 }
-var index_default = HPP;
 export {
   DEFAULTS,
   clearConfigCache,
@@ -631,24 +701,19 @@ export {
   closeAllSSE,
   closeSSE,
   debounce,
-  index_default as default,
+  htmlstar as default,
   getConfig,
   getMethod,
   getURL,
   handleRequest,
   hasAttr,
+  hasNavigationAPI,
   init,
   resolve,
   resolveAll,
   shouldSkip,
   stopPolling,
-  swap
+  swap,
+  updateHistory
 };
-/**
- * html++ v2
- * A platform-native hypermedia framework for modern browsers
- *
- * @version 0.2.0
- * @license MIT
- */
-//# sourceMappingURL=html++.esm.js.map
+//# sourceMappingURL=html-star.js.map

@@ -2,8 +2,8 @@
  * config.js - Configuration loading from multiple sources
  *
  * Loads configuration from:
- * 1. <meta name="html++:*"> tags
- * 2. <script type="html++/config"> JSON blocks
+ * 1. <meta name="htmlstar:*"> tags
+ * 2. <script type="htmlstar/config"> JSON blocks
  * 3. <html data-*> and <body data-*> attributes
  */
 
@@ -14,13 +14,13 @@ let cachedConfig = null;
  * @returns {Object|null}
  */
 function loadJSONConfig() {
-  const script = document.querySelector('script[type="html++/config"]');
+  const script = document.querySelector('script[type="htmlstar/config"]');
   if (!script) return null;
 
   try {
     return JSON.parse(script.textContent);
   } catch (e) {
-    console.error('html++: Invalid JSON config', e);
+    console.error('htmlstar: Invalid JSON config', e);
     return null;
   }
 }
@@ -31,10 +31,10 @@ function loadJSONConfig() {
  */
 function loadMetaConfig() {
   const config = {};
-  const metas = document.querySelectorAll('meta[name^="html++:"]');
+  const metas = document.querySelectorAll('meta[name^="htmlstar:"]');
 
   for (const meta of metas) {
-    const name = meta.getAttribute('name').replace('html++:', '');
+    const name = meta.getAttribute('name').replace('htmlstar:', '');
     const content = meta.getAttribute('content');
     config[name] = content;
   }

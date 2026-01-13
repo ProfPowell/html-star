@@ -6,7 +6,7 @@ test.describe('SPA Navigation Example', () => {
   });
 
   test('should load the initial page', async ({ page }) => {
-    await expect(page.locator('h1')).toContainText('html++');
+    await expect(page.locator('h1')).toContainText('html★');
     await expect(page.locator('#main')).toBeVisible();
   });
 

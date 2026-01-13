@@ -10,6 +10,7 @@
  */
 
 import { resolve, hasAttr } from './cascade.js';
+import { updateHistory } from './navigation.js';
 
 /**
  * Get URL from an element
@@ -141,16 +142,17 @@ export function swap(target, html, strategy = 'inner') {
  *
  * @param {string} html - Full HTML response
  * @param {string} selector - CSS selector for fragment
- * @returns {string} - Extracted HTML or original if not found
+ * @returns {string} - Extracted innerHTML or original if not found
  */
 export function extractFragment(html, selector) {
   if (!selector) return html;
 
   const doc = new DOMParser().parseFromString(html, 'text/html');
-  const fragment = doc.querySelector(selector);
+  const fragments = doc.querySelectorAll(selector);
 
-  if (fragment) {
-    return fragment.innerHTML;
+  if (fragments.length > 0) {
+    // Return innerHTML to avoid nesting when target matches selector
+    return Array.from(fragments).map(f => f.innerHTML).join('');
   }
 
   return html;
@@ -209,7 +211,7 @@ export async function handleRequest(el, e, onInit) {
     : document.querySelector(targetSelector);
 
   if (!target) {
-    console.warn(`html++: target "${targetSelector}" not found`);
+    console.warn(`htmlstar: target "${targetSelector}" not found`);
     return;
   }
 
@@ -227,7 +229,7 @@ export async function handleRequest(el, e, onInit) {
     const opts = {
       method,
       headers: {
-        'X-Requested-With': 'html++'
+        'X-Requested-With': 'htmlstar'
       }
     };
 
@@ -237,7 +239,7 @@ export async function handleRequest(el, e, onInit) {
       try {
         Object.assign(opts.headers, JSON.parse(customHeaders));
       } catch (e) {
-        console.warn('html++: Invalid headers JSON', e);
+        console.warn('htmlstar: Invalid headers JSON', e);
       }
     }
 
@@ -288,43 +290,49 @@ export async function handleRequest(el, e, onInit) {
       html = processOOB(html);
     }
 
-    // Extract fragment if specified
-    const selectSelector = el.dataset.select;
+    // Extract fragment if specified (uses cascade)
+    const selectSelector = resolve(el, 'select');
     if (selectSelector) {
       html = extractFragment(html, selectSelector);
     }
 
+    // Save parent for outer swap (target will be detached)
+    const initTarget = swapStrategy === 'outer' ? target.parentElement : target;
+
     // Perform swap
     target.dataset.swapping = '';
     await swap(target, html, swapStrategy);
-    delete target.dataset.swapping;
+    if (swapStrategy !== 'outer') {
+      delete target.dataset.swapping;
+    }
 
     // Auto-open dialog
     if (target.tagName === 'DIALOG' && !target.open) {
       target.showModal();
     }
 
-    // Update history
-    if (hasAttr(el, 'push')) {
-      history.pushState({}, '', finalURL);
-    } else if (hasAttr(el, 'replace')) {
-      history.replaceState({}, '', finalURL);
+    // Update history with state for back/forward navigation
+    updateHistory(el, finalURL, {
+      target: targetSelector,
+      swap: swapStrategy
+    });
+
+    // Success state (skip for outer swap as target is detached)
+    if (swapStrategy !== 'outer') {
+      target.dataset.success = '';
+      setTimeout(() => delete target.dataset.success, 2000);
     }
 
-    // Success state
-    target.dataset.success = '';
-    setTimeout(() => delete target.dataset.success, 2000);
-
     // Reinitialize new content
-    if (onInit) {
-      onInit(target);
+    if (onInit && initTarget) {
+      onInit(initTarget);
     }
 
   } catch (err) {
     el.dataset.error = '';
     el.dataset.errorMessage = err.message;
     target.dataset.error = '';
-    console.error('html++:', err);
+    console.error('htmlstar:', err);
   } finally {
     delete el.dataset.loading;
     if (hasAttr(el, 'disable')) {

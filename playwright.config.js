@@ -8,14 +8,15 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: 'http://localhost:3030',
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'npm run serve',
-    url: 'http://localhost:3000',
+    command: 'npx vite --port 3000',
+    url: 'http://localhost:3030/examples/',
     reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000,
+    timeout: 30 * 1000,
+    stdout: 'pipe',
   },
   projects: [
     {
