@@ -38,6 +38,13 @@
 | `data-persist` | key | Persist value to storage |
 | `data-persist-scope` | local, session | Storage type |
 
+### Performance Attributes
+
+| Attribute | Values | Inherits | Description |
+|-----------|--------|----------|-------------|
+| `data-prefetch` | (boolean) | ✅ | Prefetch on hover |
+| `data-cache` | duration (e.g., "5m", "1h") | ✅ | Cache responses for duration |
+
 ### Streaming Attributes
 
 | Attribute | Values | Description |
@@ -92,6 +99,24 @@ htmlstar.clearPersistedByPrefix(prefix, scope) // Clear by prefix
 htmlstar.closeSSE(el)      // Close SSE connection
 htmlstar.closeAllSSE()     // Close all SSE connections
 htmlstar.stopPolling(el)   // Stop polling for element
+```
+
+### Prefetch
+
+```javascript
+htmlstar.prefetch(url, ttl)  // Manually prefetch a URL
+```
+
+### Cache
+
+```javascript
+htmlstar.getFromCache(url, method)           // Get cached response
+htmlstar.setInCache(url, method, html, ttl)  // Store in cache
+htmlstar.invalidateCache(url, method)        // Invalidate specific entry
+htmlstar.invalidateCacheByPattern(pattern)   // Invalidate by URL pattern
+htmlstar.clearCache()                        // Clear entire cache
+htmlstar.getCacheStats()                     // Get cache statistics
+htmlstar.parseDuration(str)                  // Parse duration string to ms
 ```
 
 ### Utilities

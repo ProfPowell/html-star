@@ -20,7 +20,9 @@ const INHERITABLE = new Set([
   'push',
   'replace',
   'confirm',
-  'transitions'
+  'transitions',
+  'prefetch',
+  'cache'
 ]);
 
 /**
@@ -112,7 +114,8 @@ export function resolveAll(el) {
     'target', 'swap', 'push', 'replace', 'confirm', 'transitions',
     'trigger', 'select', 'persist', 'persistScope',
     'href', 'method', 'headers', 'include',
-    'sse', 'poll', 'oob', 'disable'
+    'sse', 'poll', 'oob', 'disable',
+    'prefetch', 'cache'
   ];
 
   const result = {};

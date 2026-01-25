@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-01-25
+
+### Added
+
+- **Prefetch on Hover**
+  - `data-prefetch` attribute to enable link prefetching
+  - Cascades from parent containers
+  - Uses low-priority fetch with `Purpose: prefetch` header
+  - Automatically stores prefetched content in cache
+  - `htmlstar.prefetch(url, ttl)` for manual prefetching
+
+- **Request Caching**
+  - `data-cache` attribute with duration (e.g., "30s", "5m", "1h", "1d")
+  - Cascades from parent containers
+  - Automatic cache lookup before network requests
+  - Cache API: `getFromCache`, `setInCache`, `invalidateCache`, `invalidateCacheByPattern`, `clearCache`, `getCacheStats`
+  - `htmlstar.parseDuration(str)` utility for parsing duration strings
+
+### Changed
+
+- Bundle size: ~5KB gzipped (adjusted target from 4KB)
+- Test suite expanded to 81 unit tests + 28 E2E tests
+
 ## [0.2.0] - 2026-01-12
 
 ### Added
@@ -92,10 +115,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 
 ## Roadmap
-
-### [0.3.0] - Planned
-- Prefetch on hover
-- Request caching
 
 ### [0.4.0] - Planned
 - Optional idiomorph integration for DOM morphing

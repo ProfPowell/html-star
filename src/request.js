@@ -11,6 +11,7 @@
 
 import { resolve, hasAttr } from './cascade.js';
 import { updateHistory } from './navigation.js';
+import { getFromCache, setInCache, parseDuration } from './cache.js';
 
 /**
  * Get URL from an element
@@ -277,13 +278,34 @@ export async function handleRequest(el, e, onInit) {
 
     // Make request
     const finalURL = opts.url || url;
-    const res = await fetch(finalURL, opts);
 
-    if (!res.ok) {
-      throw new Error(res.statusText);
+    // Check cache for GET requests
+    const cacheConfig = resolve(el, 'cache');
+    const cacheTTL = cacheConfig ? parseDuration(cacheConfig) : 0;
+    let html;
+
+    if (method === 'GET' && cacheTTL > 0) {
+      const cached = getFromCache(finalURL, method);
+      if (cached) {
+        html = cached;
+      }
     }
 
-    let html = await res.text();
+    // Fetch if not cached
+    if (!html) {
+      const res = await fetch(finalURL, opts);
+
+      if (!res.ok) {
+        throw new Error(res.statusText);
+      }
+
+      html = await res.text();
+
+      // Cache GET responses
+      if (method === 'GET' && cacheTTL > 0) {
+        setInCache(finalURL, method, html, cacheTTL);
+      }
+    }
 
     // Process out-of-band swaps
     if (hasAttr(el, 'oob')) {

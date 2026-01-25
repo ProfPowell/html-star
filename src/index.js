@@ -2,7 +2,7 @@
  * html★ (htmlstar)
  * A platform-native hypermedia framework for modern browsers
  *
- * @version 0.2.0
+ * @version 0.3.0
  * @license MIT
  */
 
@@ -13,6 +13,8 @@ import { initTriggers, debounce } from './triggers.js';
 import { initPersistence, clearPersisted, clearPersistedByPrefix } from './state.js';
 import { initSSE, initPolling, closeSSE, closeAllSSE, stopPolling } from './sse.js';
 import { initNavigation, updateHistory, hasNavigationAPI } from './navigation.js';
+import { initPrefetch, prefetch } from './prefetch.js';
+import { getFromCache, setInCache, invalidateCache, invalidateCacheByPattern, clearCache, getCacheStats, parseDuration } from './cache.js';
 
 /**
  * Initialize htmlstar on a root element
@@ -30,6 +32,9 @@ function init(root = document) {
   // Initialize SSE and polling
   initSSE(root);
   initPolling(root, init);
+
+  // Initialize prefetch on hover
+  initPrefetch(root);
 }
 
 /**
@@ -84,8 +89,20 @@ const htmlstar = {
   hasNavigationAPI,
   updateHistory,
 
+  // Prefetch
+  prefetch,
+
+  // Cache
+  getFromCache,
+  setInCache,
+  invalidateCache,
+  invalidateCacheByPattern,
+  clearCache,
+  getCacheStats,
+  parseDuration,
+
   // Version
-  version: '0.2.0',
+  version: '0.3.0',
 
   // Defaults (read-only reference)
   DEFAULTS: Object.freeze({ ...DEFAULTS })
@@ -117,5 +134,13 @@ export {
   stopPolling,
   hasNavigationAPI,
   updateHistory,
+  prefetch,
+  getFromCache,
+  setInCache,
+  invalidateCache,
+  invalidateCacheByPattern,
+  clearCache,
+  getCacheStats,
+  parseDuration,
   DEFAULTS
 };

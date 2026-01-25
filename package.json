@@ -1,6 +1,6 @@
 {
   "name": "html-star",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A platform-native hypermedia framework for modern browsers",
   "type": "module",
   "main": "dist/html-star.umd.cjs",
