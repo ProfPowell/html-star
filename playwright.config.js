@@ -12,7 +12,7 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'npx vite --port 3000',
+    command: 'npx vite',
     url: 'http://localhost:3030/examples/',
     reuseExistingServer: !process.env.CI,
     timeout: 30 * 1000,

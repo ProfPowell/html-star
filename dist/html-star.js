@@ -1,9 +1,8 @@
-const DEFAULTS = {
+const p = {
   swap: "inner",
   transitions: "true",
   debounce: 300
-};
-const INHERITABLE = /* @__PURE__ */ new Set([
+}, x = /* @__PURE__ */ new Set([
   "target",
   "swap",
   "select",
@@ -12,44 +11,31 @@ const INHERITABLE = /* @__PURE__ */ new Set([
   "confirm",
   "transitions"
 ]);
-function toCamelCase(str) {
-  return str.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+function $(t) {
+  return t.replace(/-([a-z])/g, (e, r) => r.toUpperCase());
 }
-function resolve(el, attr) {
-  const camelAttr = toCamelCase(attr);
-  const isInheritable = INHERITABLE.has(attr) || INHERITABLE.has(camelAttr);
-  if (!isInheritable) {
-    if (el.dataset && el.dataset[camelAttr] !== void 0) {
-      return el.dataset[camelAttr];
-    }
-    return DEFAULTS[camelAttr] ?? DEFAULTS[attr] ?? null;
+function i(t, e) {
+  const r = $(e);
+  if (!(x.has(e) || x.has(r)))
+    return t.dataset && t.dataset[r] !== void 0 ? t.dataset[r] : p[r] ?? p[e] ?? null;
+  let o = t;
+  for (; o && o !== document; ) {
+    if (o.dataset && o.dataset[r] !== void 0)
+      return o.dataset[r];
+    o = o.parentElement;
   }
-  let node = el;
-  while (node && node !== document) {
-    if (node.dataset && node.dataset[camelAttr] !== void 0) {
-      return node.dataset[camelAttr];
-    }
-    node = node.parentElement;
-  }
-  const html = document.documentElement;
-  if (html && html.dataset && html.dataset[camelAttr] !== void 0) {
-    return html.dataset[camelAttr];
-  }
-  const meta = document.querySelector(`meta[name="htmlstar:${attr}"]`);
-  if (meta) {
-    return meta.getAttribute("content");
-  }
-  return DEFAULTS[camelAttr] ?? DEFAULTS[attr] ?? null;
+  const s = document.documentElement;
+  if (s && s.dataset && s.dataset[r] !== void 0)
+    return s.dataset[r];
+  const a = document.querySelector(`meta[name="htmlstar:${e}"]`);
+  return a ? a.getAttribute("content") : p[r] ?? p[e] ?? null;
 }
-function hasAttr(el, attr) {
-  const value = resolve(el, attr);
-  if (value === null) return false;
-  if (value === "") return true;
-  if (value === "false") return false;
-  return true;
+function h(t, e) {
+  const r = i(t, e);
+  return r === null ? !1 : r === "" ? !0 : r !== "false";
 }
-function resolveAll(el) {
-  const attrs = [
+function B(t) {
+  const e = [
     "target",
     "swap",
     "push",
@@ -68,573 +54,399 @@ function resolveAll(el) {
     "poll",
     "oob",
     "disable"
-  ];
-  const result = {};
-  for (const attr of attrs) {
-    const value = resolve(el, attr);
-    if (value !== null) {
-      result[attr] = value;
-    }
+  ], r = {};
+  for (const n of e) {
+    const o = i(t, n);
+    o !== null && (r[n] = o);
   }
-  return result;
+  return r;
 }
-let cachedConfig = null;
-function loadJSONConfig() {
-  const script = document.querySelector('script[type="htmlstar/config"]');
-  if (!script) return null;
+let b = null;
+function G() {
+  const t = document.querySelector('script[type="htmlstar/config"]');
+  if (!t) return null;
   try {
-    return JSON.parse(script.textContent);
+    return JSON.parse(t.textContent);
   } catch (e) {
-    console.error("htmlstar: Invalid JSON config", e);
-    return null;
+    return console.error("htmlstar: Invalid JSON config", e), null;
   }
 }
-function loadMetaConfig() {
-  const config = {};
-  const metas = document.querySelectorAll('meta[name^="htmlstar:"]');
-  for (const meta of metas) {
-    const name = meta.getAttribute("name").replace("htmlstar:", "");
-    const content = meta.getAttribute("content");
-    config[name] = content;
+function K() {
+  const t = {}, e = document.querySelectorAll('meta[name^="htmlstar:"]');
+  for (const r of e) {
+    const n = r.getAttribute("name").replace("htmlstar:", ""), o = r.getAttribute("content");
+    t[n] = o;
   }
-  return config;
+  return t;
 }
-function getConfig(refresh = false) {
-  if (cachedConfig && !refresh) {
-    return cachedConfig;
-  }
-  const jsonConfig = loadJSONConfig() || {};
-  const metaConfig = loadMetaConfig();
-  cachedConfig = {
+function W(t = !1) {
+  if (b && !t)
+    return b;
+  const e = G() || {};
+  return b = {
     defaults: {
-      ...metaConfig,
-      ...jsonConfig.defaults || {}
+      ...K(),
+      ...e.defaults || {}
     },
-    selectors: jsonConfig.selectors || {}
-  };
-  return cachedConfig;
+    selectors: e.selectors || {}
+  }, b;
 }
-function clearConfigCache() {
-  cachedConfig = null;
+function X() {
+  b = null;
 }
-const hasNavigationAPI = typeof window !== "undefined" && "navigation" in window;
-let initCallback = null;
-function updateHistory(el, url, state) {
-  const historyState = {
-    ...state,
+const O = typeof window < "u" && "navigation" in window;
+let k = null;
+function R(t, e, r) {
+  const n = {
+    ...r,
     scrollY: window.scrollY,
     timestamp: Date.now(),
-    htmlStar: true
+    htmlStar: !0
     // Mark as html-star navigation for traverse detection
   };
-  if (hasAttr(el, "push")) {
-    history.pushState(historyState, "", url);
-  } else if (hasAttr(el, "replace")) {
-    history.replaceState(historyState, "", url);
-  }
+  h(t, "push") ? history.pushState(n, "", e) : h(t, "replace") && history.replaceState(n, "", e);
 }
-async function handleTraverse(url, state) {
-  if (!(state == null ? void 0 : state.htmlStar) || !(state == null ? void 0 : state.target)) {
+async function H(t, e) {
+  if (!(e != null && e.htmlStar) || !(e != null && e.target)) {
     location.reload();
     return;
   }
   try {
-    const response = await fetch(url, {
+    const r = await fetch(t, {
       headers: { "X-Requested-With": "htmlstar" }
     });
-    if (!response.ok) {
-      throw new Error(response.statusText);
-    }
-    const html = await response.text();
-    const target = document.querySelector(state.target);
-    if (target) {
-      await swap(target, html, state.swap || "inner");
-      if (typeof state.scrollY === "number") {
-        window.scrollTo(0, state.scrollY);
-      }
-      if (initCallback) {
-        initCallback(target);
-      }
-    }
-  } catch (err) {
-    console.error("htmlstar: navigation error", err);
-    location.reload();
+    if (!r.ok)
+      throw new Error(r.statusText);
+    const n = await r.text(), o = document.querySelector(e.target);
+    o && (await m(o, n, e.swap || "inner"), typeof e.scrollY == "number" && window.scrollTo(0, e.scrollY), k && k(o));
+  } catch (r) {
+    console.error("htmlstar: navigation error", r), location.reload();
   }
 }
-function initModern() {
-  navigation.addEventListener("navigate", (event) => {
-    if (event.navigationType !== "traverse") return;
-    if (!event.canIntercept) return;
-    const state = event.destination.getState();
-    if (!(state == null ? void 0 : state.htmlStar) || !(state == null ? void 0 : state.target)) return;
-    event.intercept({
+function z() {
+  navigation.addEventListener("navigate", (t) => {
+    if (t.navigationType !== "traverse" || !t.canIntercept) return;
+    const e = t.destination.getState();
+    !(e != null && e.htmlStar) || !(e != null && e.target) || t.intercept({
       scroll: "after-transition",
       focusReset: "after-transition",
       async handler() {
-        await handleTraverse(event.destination.url, state);
+        await H(t.destination.url, e);
       }
     });
   });
 }
-function initLegacy() {
-  window.addEventListener("popstate", async (event) => {
-    await handleTraverse(location.href, event.state);
+function Q() {
+  window.addEventListener("popstate", async (t) => {
+    await H(location.href, t.state);
   });
 }
-function initNavigation(onInit) {
-  initCallback = onInit;
-  if (hasNavigationAPI) {
-    initModern();
-  } else {
-    initLegacy();
-  }
+function Z(t) {
+  k = t, O ? z() : Q();
 }
-function getURL(el) {
-  return el.dataset.href || el.href || el.action || el.formAction || null;
+function N(t) {
+  return t.dataset.href || t.href || t.action || t.formAction || null;
 }
-function getMethod(el) {
-  return (el.dataset.method || el.method || el.formMethod || "GET").toUpperCase();
+function D(t) {
+  return (t.dataset.method || t.method || t.formMethod || "GET").toUpperCase();
 }
-function shouldSkip(el, url) {
-  if (resolve(el, "target") === "") return true;
-  if (!url) return true;
+function U(t, e) {
+  if (i(t, "target") === "" || !e) return !0;
   try {
-    const u = new URL(url, location.href);
-    if (u.origin !== location.origin) return true;
-    if (u.hash && u.pathname === location.pathname) return true;
+    const r = new URL(e, location.href);
+    if (r.origin !== location.origin || r.hash && r.pathname === location.pathname) return !0;
   } catch {
-    return true;
+    return !0;
   }
-  if (el.hasAttribute("download")) return true;
-  if (el.target === "_blank") return true;
-  return false;
+  return !!(t.hasAttribute("download") || t.target === "_blank");
 }
-function swap(target, html, strategy = "inner") {
-  const doSwap = () => {
-    switch (strategy) {
+function m(t, e, r = "inner") {
+  const n = () => {
+    switch (r) {
       case "outer":
-        target.outerHTML = html;
+        t.outerHTML = e;
         break;
       case "prepend":
-        target.insertAdjacentHTML("afterbegin", html);
+        t.insertAdjacentHTML("afterbegin", e);
         break;
       case "append":
       case "beforeend":
-        target.insertAdjacentHTML("beforeend", html);
+        t.insertAdjacentHTML("beforeend", e);
         break;
       case "before":
       case "beforebegin":
-        target.insertAdjacentHTML("beforebegin", html);
+        t.insertAdjacentHTML("beforebegin", e);
         break;
       case "after":
       case "afterend":
-        target.insertAdjacentHTML("afterend", html);
+        t.insertAdjacentHTML("afterend", e);
         break;
       case "delete":
-        target.remove();
+        t.remove();
         break;
       case "none":
         break;
       default:
-        target.innerHTML = html;
+        t.innerHTML = e;
     }
   };
-  const useTransitions = resolve(target, "transitions") !== "false" && typeof document.startViewTransition === "function";
-  if (useTransitions) {
-    return document.startViewTransition(doSwap).finished;
-  }
-  doSwap();
-  return Promise.resolve();
+  return i(t, "transitions") !== "false" && typeof document.startViewTransition == "function" ? document.startViewTransition(n).finished : (n(), Promise.resolve());
 }
-function extractFragment(html, selector) {
-  if (!selector) return html;
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  const fragments = doc.querySelectorAll(selector);
-  if (fragments.length > 0) {
-    return Array.from(fragments).map((f) => f.innerHTML).join("");
-  }
-  return html;
+function tt(t, e) {
+  if (!e) return t;
+  const n = new DOMParser().parseFromString(t, "text/html").querySelectorAll(e);
+  return n.length > 0 ? Array.from(n).map((o) => o.innerHTML).join("") : t;
 }
-function processOOB(html) {
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  const oobElements = doc.querySelectorAll("[data-oob]");
-  for (const el of oobElements) {
-    const id = el.id;
-    if (id) {
-      const target = document.getElementById(id);
-      if (target) {
-        const strategy = el.dataset.swap || "outer";
-        swap(target, el.outerHTML, strategy);
+function et(t) {
+  const e = new DOMParser().parseFromString(t, "text/html"), r = e.querySelectorAll("[data-oob]");
+  for (const n of r) {
+    const o = n.id;
+    if (o) {
+      const s = document.getElementById(o);
+      if (s) {
+        const a = n.dataset.swap || "outer";
+        m(s, n.outerHTML, a);
       }
     }
-    el.remove();
+    n.remove();
   }
-  return doc.body.innerHTML;
+  return e.body.innerHTML;
 }
-async function handleRequest(el, e, onInit) {
-  const url = getURL(el);
-  if (shouldSkip(el, url)) return;
-  e == null ? void 0 : e.preventDefault();
-  const confirmMsg = resolve(el, "confirm");
-  if (confirmMsg && !confirm(confirmMsg)) return;
-  const targetSelector = resolve(el, "target");
-  if (!targetSelector) return;
-  const target = targetSelector === "self" ? el : document.querySelector(targetSelector);
-  if (!target) {
-    console.warn(`htmlstar: target "${targetSelector}" not found`);
+async function g(t, e, r) {
+  const n = N(t);
+  if (U(t, n)) return;
+  e == null || e.preventDefault();
+  const o = i(t, "confirm");
+  if (o && !confirm(o)) return;
+  const s = i(t, "target");
+  if (!s) return;
+  const a = s === "self" ? t : document.querySelector(s);
+  if (!a) {
+    console.warn(`htmlstar: target "${s}" not found`);
     return;
   }
-  const method = getMethod(el);
-  const swapStrategy = resolve(el, "swap") || "inner";
-  el.dataset.loading = "";
-  if (hasAttr(el, "disable")) {
-    el.disabled = true;
-  }
+  const l = D(t), f = i(t, "swap") || "inner";
+  t.dataset.loading = "", h(t, "disable") && (t.disabled = !0);
   try {
-    const opts = {
-      method,
+    const c = {
+      method: l,
       headers: {
         "X-Requested-With": "htmlstar"
       }
-    };
-    const customHeaders = el.dataset.headers;
-    if (customHeaders) {
+    }, T = t.dataset.headers;
+    if (T)
       try {
-        Object.assign(opts.headers, JSON.parse(customHeaders));
-      } catch (e2) {
-        console.warn("htmlstar: Invalid headers JSON", e2);
+        Object.assign(c.headers, JSON.parse(T));
+      } catch (d) {
+        console.warn("htmlstar: Invalid headers JSON", d);
       }
+    if (l !== "GET") {
+      const d = t.closest("form");
+      d && (c.body = new FormData(d));
     }
-    if (method !== "GET") {
-      const form = el.closest("form");
-      if (form) {
-        opts.body = new FormData(form);
-      }
+    const A = t.dataset.include;
+    if (A) {
+      const d = c.body || new FormData(), J = A === "self" ? [t] : document.querySelectorAll(A);
+      for (const S of J)
+        S.name && d.append(S.name, S.value);
+      if (l === "GET") {
+        const S = new URLSearchParams(d), V = n.includes("?") ? "&" : "?";
+        c.url = n + V + S.toString();
+      } else
+        c.body = d;
     }
-    const includeSelector = el.dataset.include;
-    if (includeSelector) {
-      const formData = opts.body || new FormData();
-      const inputs = includeSelector === "self" ? [el] : document.querySelectorAll(includeSelector);
-      for (const input of inputs) {
-        if (input.name) {
-          formData.append(input.name, input.value);
-        }
-      }
-      if (method === "GET") {
-        const params = new URLSearchParams(formData);
-        const separator = url.includes("?") ? "&" : "?";
-        opts.url = url + separator + params.toString();
-      } else {
-        opts.body = formData;
-      }
-    }
-    const finalURL = opts.url || url;
-    const res = await fetch(finalURL, opts);
-    if (!res.ok) {
-      throw new Error(res.statusText);
-    }
-    let html = await res.text();
-    if (hasAttr(el, "oob")) {
-      html = processOOB(html);
-    }
-    const selectSelector = resolve(el, "select");
-    if (selectSelector) {
-      html = extractFragment(html, selectSelector);
-    }
-    const initTarget = swapStrategy === "outer" ? target.parentElement : target;
-    target.dataset.swapping = "";
-    await swap(target, html, swapStrategy);
-    if (swapStrategy !== "outer") {
-      delete target.dataset.swapping;
-    }
-    if (target.tagName === "DIALOG" && !target.open) {
-      target.showModal();
-    }
-    updateHistory(el, finalURL, {
-      target: targetSelector,
-      swap: swapStrategy
-    });
-    if (swapStrategy !== "outer") {
-      target.dataset.success = "";
-      setTimeout(() => delete target.dataset.success, 2e3);
-    }
-    if (onInit && initTarget) {
-      onInit(initTarget);
-    }
-  } catch (err) {
-    el.dataset.error = "";
-    el.dataset.errorMessage = err.message;
-    target.dataset.error = "";
-    console.error("htmlstar:", err);
+    const C = c.url || n, L = await fetch(C, c);
+    if (!L.ok)
+      throw new Error(L.statusText);
+    let w = await L.text();
+    h(t, "oob") && (w = et(w));
+    const M = i(t, "select");
+    M && (w = tt(w, M));
+    const P = f === "outer" ? a.parentElement : a;
+    a.dataset.swapping = "", await m(a, w, f), f !== "outer" && delete a.dataset.swapping, a.tagName === "DIALOG" && !a.open && a.showModal(), R(t, C, {
+      target: s,
+      swap: f
+    }), f !== "outer" && (a.dataset.success = "", setTimeout(() => delete a.dataset.success, 2e3)), r && P && r(P);
+  } catch (c) {
+    t.dataset.error = "", t.dataset.errorMessage = c.message, a.dataset.error = "", console.error("htmlstar:", c);
   } finally {
-    delete el.dataset.loading;
-    if (hasAttr(el, "disable")) {
-      el.disabled = false;
-    }
+    delete t.dataset.loading, h(t, "disable") && (t.disabled = !1);
   }
 }
-const INIT_KEY$2 = "_htmlstar";
-function debounce(fn, ms) {
-  let timeout;
-  return (...args) => {
-    clearTimeout(timeout);
-    timeout = setTimeout(() => fn(...args), ms);
+const u = "_htmlstar";
+function j(t, e) {
+  let r;
+  return (...n) => {
+    clearTimeout(r), r = setTimeout(() => t(...n), e);
   };
 }
-function initClickTriggers(root, onInit) {
-  const elements = root.querySelectorAll("a[href], button[formaction], [data-href]:not([data-trigger])");
-  for (const el of elements) {
-    if (el[INIT_KEY$2]) continue;
-    el[INIT_KEY$2] = true;
-    const target = resolve(el, "target");
-    if (!target) continue;
-    el.addEventListener("click", (e) => handleRequest(el, e, onInit));
+function nt(t, e) {
+  const r = t.querySelectorAll("a[href], button[formaction], [data-href]:not([data-trigger])");
+  for (const n of r)
+    n[u] || (n[u] = !0, !i(n, "target")) || n.addEventListener("click", (s) => g(n, s, e));
+}
+function rt(t, e) {
+  const r = t.querySelectorAll("form[action]");
+  for (const n of r)
+    n[u] || (n[u] = !0, !i(n, "target")) || n.addEventListener("submit", (s) => g(n, s, e));
+}
+function ot(t, e) {
+  const r = t.querySelectorAll('[data-trigger="input"]');
+  for (const n of r) {
+    if (n[u]) continue;
+    n[u] = !0;
+    const o = parseInt(i(n, "debounce"), 10) || p.debounce, s = j((a) => g(n, a, e), o);
+    n.addEventListener("input", s);
   }
 }
-function initSubmitTriggers(root, onInit) {
-  const forms = root.querySelectorAll("form[action]");
-  for (const form of forms) {
-    if (form[INIT_KEY$2]) continue;
-    form[INIT_KEY$2] = true;
-    const target = resolve(form, "target");
-    if (!target) continue;
-    form.addEventListener("submit", (e) => handleRequest(form, e, onInit));
-  }
+function st(t, e) {
+  const r = t.querySelectorAll('[data-trigger="change"]');
+  for (const n of r)
+    n[u] || (n[u] = !0, n.addEventListener("change", (o) => g(n, o, e)));
 }
-function initInputTriggers(root, onInit) {
-  const elements = root.querySelectorAll('[data-trigger="input"]');
-  for (const el of elements) {
-    if (el[INIT_KEY$2]) continue;
-    el[INIT_KEY$2] = true;
-    const debounceMs = parseInt(resolve(el, "debounce"), 10) || DEFAULTS.debounce;
-    const handler = debounce((e) => handleRequest(el, e, onInit), debounceMs);
-    el.addEventListener("input", handler);
-  }
-}
-function initChangeTriggers(root, onInit) {
-  const elements = root.querySelectorAll('[data-trigger="change"]');
-  for (const el of elements) {
-    if (el[INIT_KEY$2]) continue;
-    el[INIT_KEY$2] = true;
-    el.addEventListener("change", (e) => handleRequest(el, e, onInit));
-  }
-}
-function initVisibleTriggers(root, onInit) {
-  const elements = root.querySelectorAll('[data-trigger="visible"]');
-  if (elements.length === 0) return;
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        handleRequest(entry.target, null, onInit);
-        observer.unobserve(entry.target);
-      }
-    }
+function at(t, e) {
+  const r = t.querySelectorAll('[data-trigger="visible"]');
+  if (r.length === 0) return;
+  const n = new IntersectionObserver((o) => {
+    for (const s of o)
+      s.isIntersecting && (g(s.target, null, e), n.unobserve(s.target));
   }, {
     rootMargin: "100px"
     // Trigger slightly before visible
   });
-  for (const el of elements) {
-    if (el[INIT_KEY$2]) continue;
-    el[INIT_KEY$2] = true;
-    observer.observe(el);
+  for (const o of r)
+    o[u] || (o[u] = !0, n.observe(o));
+}
+function it(t, e) {
+  const r = t.querySelectorAll('[data-trigger="load"]');
+  for (const n of r)
+    n[u] || (n[u] = !0, g(n, null, e));
+}
+function ct(t, e) {
+  nt(t, e), rt(t, e), ot(t, e), st(t, e), at(t, e), it(t, e);
+}
+const F = "htmlstar:", _ = "_htmlstarPersist";
+function I(t) {
+  return t.dataset.persistScope === "session" ? sessionStorage : localStorage;
+}
+function q(t) {
+  return F + t.dataset.persist;
+}
+function ut(t) {
+  const e = I(t), r = q(t);
+  t.type === "checkbox" ? e.setItem(r, t.checked ? "true" : "false") : t.type === "radio" ? t.checked && e.setItem(r, t.value) : e.setItem(r, t.value);
+}
+function lt(t) {
+  const e = I(t), r = q(t), n = e.getItem(r);
+  n !== null && (t.type === "checkbox" ? t.checked = n === "true" : t.type === "radio" ? t.checked = t.value === n : t.value = n);
+}
+function Y(t) {
+  const e = I(t), r = q(t);
+  e.removeItem(r);
+}
+function ft(t, e = "local") {
+  const r = e === "session" ? sessionStorage : localStorage, n = F + t, o = [];
+  for (let s = 0; s < r.length; s++) {
+    const a = r.key(s);
+    a.startsWith(n) && o.push(a);
   }
+  for (const s of o)
+    r.removeItem(s);
 }
-function initLoadTriggers(root, onInit) {
-  const elements = root.querySelectorAll('[data-trigger="load"]');
-  for (const el of elements) {
-    if (el[INIT_KEY$2]) continue;
-    el[INIT_KEY$2] = true;
-    handleRequest(el, null, onInit);
+function dt(t) {
+  const e = t.querySelectorAll("[data-persist]");
+  for (const n of e) {
+    if (n[_]) continue;
+    n[_] = !0, lt(n);
+    const o = n.type === "checkbox" || n.type === "radio" ? "change" : "input";
+    n.addEventListener(o, () => ut(n));
   }
+  const r = t.querySelectorAll("form");
+  for (const n of r)
+    n._htmlstarPersistReset || (n._htmlstarPersistReset = !0, n.addEventListener("reset", () => {
+      const o = n.querySelectorAll("[data-persist]");
+      for (const s of o)
+        Y(s);
+    }));
 }
-function initTriggers(root, onInit) {
-  initClickTriggers(root, onInit);
-  initSubmitTriggers(root, onInit);
-  initInputTriggers(root, onInit);
-  initChangeTriggers(root, onInit);
-  initVisibleTriggers(root, onInit);
-  initLoadTriggers(root, onInit);
-}
-const PREFIX = "htmlstar:";
-const INIT_KEY$1 = "_htmlstarPersist";
-function getStorage(el) {
-  const scope = el.dataset.persistScope;
-  return scope === "session" ? sessionStorage : localStorage;
-}
-function getKey(el) {
-  return PREFIX + el.dataset.persist;
-}
-function saveValue(el) {
-  const storage = getStorage(el);
-  const key = getKey(el);
-  if (el.type === "checkbox") {
-    storage.setItem(key, el.checked ? "true" : "false");
-  } else if (el.type === "radio") {
-    if (el.checked) {
-      storage.setItem(key, el.value);
-    }
-  } else {
-    storage.setItem(key, el.value);
-  }
-}
-function restoreValue(el) {
-  const storage = getStorage(el);
-  const key = getKey(el);
-  const saved = storage.getItem(key);
-  if (saved === null) return;
-  if (el.type === "checkbox") {
-    el.checked = saved === "true";
-  } else if (el.type === "radio") {
-    el.checked = el.value === saved;
-  } else {
-    el.value = saved;
-  }
-}
-function clearPersisted(el) {
-  const storage = getStorage(el);
-  const key = getKey(el);
-  storage.removeItem(key);
-}
-function clearPersistedByPrefix(prefix, scope = "local") {
-  const storage = scope === "session" ? sessionStorage : localStorage;
-  const fullPrefix = PREFIX + prefix;
-  const keysToRemove = [];
-  for (let i = 0; i < storage.length; i++) {
-    const key = storage.key(i);
-    if (key.startsWith(fullPrefix)) {
-      keysToRemove.push(key);
-    }
-  }
-  for (const key of keysToRemove) {
-    storage.removeItem(key);
-  }
-}
-function initPersistence(root) {
-  const elements = root.querySelectorAll("[data-persist]");
-  for (const el of elements) {
-    if (el[INIT_KEY$1]) continue;
-    el[INIT_KEY$1] = true;
-    restoreValue(el);
-    const event = el.type === "checkbox" || el.type === "radio" ? "change" : "input";
-    el.addEventListener(event, () => saveValue(el));
-  }
-  const forms = root.querySelectorAll("form");
-  for (const form of forms) {
-    if (form._htmlstarPersistReset) continue;
-    form._htmlstarPersistReset = true;
-    form.addEventListener("reset", () => {
-      const persistedInputs = form.querySelectorAll("[data-persist]");
-      for (const input of persistedInputs) {
-        clearPersisted(input);
-      }
-    });
-  }
-}
-const INIT_KEY = "_htmlstarSSE";
-const connections = /* @__PURE__ */ new Map();
-function initSSEConnection(el) {
-  const url = el.dataset.sse;
-  if (!url) return;
-  const source = new EventSource(url);
-  source.onmessage = (event) => {
-    const swapStrategy = resolve(el, "swap") || "prepend";
-    swap(el, event.data, swapStrategy);
+const E = "_htmlstarSSE", v = /* @__PURE__ */ new Map();
+function mt(t) {
+  const e = t.dataset.sse;
+  if (!e) return;
+  const r = new EventSource(e);
+  r.onmessage = (o) => {
+    const s = i(t, "swap") || "prepend";
+    m(t, o.data, s);
   };
-  const eventTypes = el.dataset.sseEvents;
-  if (eventTypes) {
-    const types = eventTypes.split(",").map((t) => t.trim());
-    for (const type of types) {
-      source.addEventListener(type, (event) => {
-        const swapStrategy = resolve(el, "swap") || "prepend";
-        swap(el, event.data, swapStrategy);
+  const n = t.dataset.sseEvents;
+  if (n) {
+    const o = n.split(",").map((s) => s.trim());
+    for (const s of o)
+      r.addEventListener(s, (a) => {
+        const l = i(t, "swap") || "prepend";
+        m(t, a.data, l);
       });
-    }
   }
-  source.onerror = (err) => {
-    console.error("htmlstar SSE error:", err);
-    el.dataset.sseError = "";
-  };
-  source.onopen = () => {
-    delete el.dataset.sseError;
-    el.dataset.sseConnected = "";
-  };
-  connections.set(el, source);
-  el[INIT_KEY] = source;
+  r.onerror = (o) => {
+    console.error("htmlstar SSE error:", o), t.dataset.sseError = "";
+  }, r.onopen = () => {
+    delete t.dataset.sseError, t.dataset.sseConnected = "";
+  }, v.set(t, r), t[E] = r;
 }
-function closeSSE(el) {
-  const source = connections.get(el);
-  if (source) {
-    source.close();
-    connections.delete(el);
-    delete el[INIT_KEY];
-    delete el.dataset.sseConnected;
-  }
+function gt(t) {
+  const e = v.get(t);
+  e && (e.close(), v.delete(t), delete t[E], delete t.dataset.sseConnected);
 }
-function closeAllSSE() {
-  for (const [el, source] of connections) {
-    source.close();
-    delete el[INIT_KEY];
-    delete el.dataset.sseConnected;
-  }
-  connections.clear();
+function pt() {
+  for (const [t, e] of v)
+    e.close(), delete t[E], delete t.dataset.sseConnected;
+  v.clear();
 }
-function initSSE(root) {
-  const elements = root.querySelectorAll("[data-sse]");
-  for (const el of elements) {
-    if (el[INIT_KEY]) continue;
-    initSSEConnection(el);
-  }
+function ht(t) {
+  const e = t.querySelectorAll("[data-sse]");
+  for (const r of e)
+    r[E] || mt(r);
 }
-function initPolling(root, onInit) {
-  const elements = root.querySelectorAll("[data-poll]");
-  for (const el of elements) {
-    if (el._htmlstarPoll) continue;
-    const interval = parseInterval(el.dataset.poll);
-    if (!interval) continue;
-    const url = el.dataset.href || el.dataset.poll;
-    if (!url || url === el.dataset.poll) {
-      const href = el.dataset.href;
-      if (!href) continue;
-    }
-    const poll = async () => {
+function yt(t, e) {
+  const r = t.querySelectorAll("[data-poll]");
+  for (const n of r) {
+    if (n._htmlstarPoll) continue;
+    const o = wt(n.dataset.poll);
+    if (!o) continue;
+    const s = n.dataset.href || n.dataset.poll;
+    if ((!s || s === n.dataset.poll) && !n.dataset.href)
+      continue;
+    const a = async () => {
       try {
-        const targetUrl = el.dataset.href || url;
-        const res = await fetch(targetUrl, {
+        const l = n.dataset.href || s, f = await fetch(l, {
           headers: { "X-Requested-With": "htmlstar" }
         });
-        if (!res.ok) throw new Error(res.statusText);
-        const html = await res.text();
-        const swapStrategy = resolve(el, "swap") || "inner";
-        await swap(el, html, swapStrategy);
-        if (onInit) onInit(el);
-      } catch (err) {
-        console.error("htmlstar polling error:", err);
-        el.dataset.pollError = "";
+        if (!f.ok) throw new Error(f.statusText);
+        const c = await f.text(), T = i(n, "swap") || "inner";
+        await m(n, c, T), e && e(n);
+      } catch (l) {
+        console.error("htmlstar polling error:", l), n.dataset.pollError = "";
       }
     };
-    el._htmlstarPoll = setInterval(poll, interval);
+    n._htmlstarPoll = setInterval(a, o);
   }
 }
-function parseInterval(str) {
-  if (!str) return null;
-  const match = str.match(/^(\d+)(ms|s|m)?$/);
-  if (!match) return null;
-  const value = parseInt(match[1], 10);
-  const unit = match[2] || "ms";
-  switch (unit) {
+function wt(t) {
+  if (!t) return null;
+  const e = t.match(/^(\d+)(ms|s|m)?$/);
+  if (!e) return null;
+  const r = parseInt(e[1], 10);
+  switch (e[2] || "ms") {
     case "s":
-      return value * 1e3;
+      return r * 1e3;
     case "m":
-      return value * 60 * 1e3;
+      return r * 60 * 1e3;
     default:
-      return value;
+      return r;
   }
 }
-function stopPolling(el) {
-  if (el._htmlstarPoll) {
-    clearInterval(el._htmlstarPoll);
-    delete el._htmlstarPoll;
-  }
+function St(t) {
+  t._htmlstarPoll && (clearInterval(t._htmlstarPoll), delete t._htmlstarPoll);
 }
 /**
  * html★ (htmlstar)
@@ -643,77 +455,67 @@ function stopPolling(el) {
  * @version 0.2.0
  * @license MIT
  */
-function init(root = document) {
-  initTriggers(root, init);
-  initPersistence(root);
-  initSSE(root);
-  initPolling(root, init);
+function y(t = document) {
+  ct(t, y), dt(t), ht(t), yt(t, y);
 }
-function autoInit() {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => init());
-  } else {
-    init();
-  }
-  initNavigation(init);
+function bt() {
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => y()) : y(), Z(y);
 }
-autoInit();
-const htmlstar = {
+bt();
+const vt = {
   // Core
-  init,
-  resolve,
-  hasAttr,
-  resolveAll,
-  swap,
+  init: y,
+  resolve: i,
+  hasAttr: h,
+  resolveAll: B,
+  swap: m,
   // Config
-  getConfig,
-  clearConfigCache,
+  getConfig: W,
+  clearConfigCache: X,
   // Request helpers
-  getURL,
-  getMethod,
-  shouldSkip,
-  handleRequest,
+  getURL: N,
+  getMethod: D,
+  shouldSkip: U,
+  handleRequest: g,
   // Utilities
-  debounce,
+  debounce: j,
   // State
-  clearPersisted,
-  clearPersistedByPrefix,
+  clearPersisted: Y,
+  clearPersistedByPrefix: ft,
   // SSE
-  closeSSE,
-  closeAllSSE,
-  stopPolling,
+  closeSSE: gt,
+  closeAllSSE: pt,
+  stopPolling: St,
   // Navigation
-  hasNavigationAPI,
-  updateHistory,
+  hasNavigationAPI: O,
+  updateHistory: R,
   // Version
   version: "0.2.0",
   // Defaults (read-only reference)
-  DEFAULTS: Object.freeze({ ...DEFAULTS })
+  DEFAULTS: Object.freeze({ ...p })
 };
-if (typeof window !== "undefined") {
-  window.htmlstar = htmlstar;
-}
+typeof window < "u" && (window.htmlstar = vt);
 export {
-  DEFAULTS,
-  clearConfigCache,
-  clearPersisted,
-  clearPersistedByPrefix,
-  closeAllSSE,
-  closeSSE,
-  debounce,
-  htmlstar as default,
-  getConfig,
-  getMethod,
-  getURL,
-  handleRequest,
-  hasAttr,
-  hasNavigationAPI,
-  init,
-  resolve,
-  resolveAll,
-  shouldSkip,
-  stopPolling,
-  swap,
-  updateHistory
+  p as DEFAULTS,
+  X as clearConfigCache,
+  Y as clearPersisted,
+  ft as clearPersistedByPrefix,
+  pt as closeAllSSE,
+  gt as closeSSE,
+  j as debounce,
+  vt as default,
+  W as getConfig,
+  D as getMethod,
+  N as getURL,
+  g as handleRequest,
+  h as hasAttr,
+  O as hasNavigationAPI,
+  y as init,
+  i as resolve,
+  B as resolveAll,
+  U as shouldSkip,
+  St as stopPolling,
+  m as swap,
+  R as updateHistory
 };
 //# sourceMappingURL=html-star.js.map

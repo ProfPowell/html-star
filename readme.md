@@ -4,7 +4,7 @@
 
 Version: 0.2.0
 Status: Specification
-Target Size: < 4KB gzipped
+Target Size: < 5KB gzipped
 
 -----
 

@@ -307,7 +307,7 @@ export default defineConfig({
     outDir: 'dist',
     emptyDirBeforeWrite: true,
     sourcemap: true,
-    minify: false,
+    minify: true,
   },
 
   test: {

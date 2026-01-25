@@ -1,4 +1,4 @@
-# html++ API Reference
+# htmlstar API Reference
 
 ## Attributes
 
@@ -45,7 +45,7 @@
 | `data-sse` | URL | Server-sent events source |
 | `data-poll` | interval | Polling interval (e.g., "5s") |
 
-## State Attributes (Set by html++)
+## State Attributes (Set by htmlstar)
 
 | Attribute | When Set |
 |-----------|----------|
@@ -59,54 +59,54 @@
 ### Core
 
 ```javascript
-HPP.init(root)           // Initialize html++ on a subtree
-HPP.resolve(el, attr)    // Resolve attribute walking up DOM
-HPP.hasAttr(el, attr)    // Check if attribute is truthy
-HPP.resolveAll(el)       // Get all resolved attributes
+htmlstar.init(root)           // Initialize htmlstar on a subtree
+htmlstar.resolve(el, attr)    // Resolve attribute walking up DOM
+htmlstar.hasAttr(el, attr)    // Check if attribute is truthy
+htmlstar.resolveAll(el)       // Get all resolved attributes
 ```
 
 ### Swapping
 
 ```javascript
-HPP.swap(target, html, strategy)  // Swap content (returns Promise)
+htmlstar.swap(target, html, strategy)  // Swap content (returns Promise)
 ```
 
 ### Request Helpers
 
 ```javascript
-HPP.getURL(el)           // Get URL from element
-HPP.getMethod(el)        // Get HTTP method
-HPP.shouldSkip(el, url)  // Check if should skip processing
+htmlstar.getURL(el)           // Get URL from element
+htmlstar.getMethod(el)        // Get HTTP method
+htmlstar.shouldSkip(el, url)  // Check if should skip processing
 ```
 
 ### Persistence
 
 ```javascript
-HPP.clearPersisted(el)                    // Clear element's persisted value
-HPP.clearPersistedByPrefix(prefix, scope) // Clear by prefix
+htmlstar.clearPersisted(el)                    // Clear element's persisted value
+htmlstar.clearPersistedByPrefix(prefix, scope) // Clear by prefix
 ```
 
 ### SSE/Polling
 
 ```javascript
-HPP.closeSSE(el)      // Close SSE connection
-HPP.closeAllSSE()     // Close all SSE connections
-HPP.stopPolling(el)   // Stop polling for element
+htmlstar.closeSSE(el)      // Close SSE connection
+htmlstar.closeAllSSE()     // Close all SSE connections
+htmlstar.stopPolling(el)   // Stop polling for element
 ```
 
 ### Utilities
 
 ```javascript
-HPP.debounce(fn, ms)  // Create debounced function
-HPP.getConfig()       // Get current config
-HPP.clearConfigCache() // Clear config cache
+htmlstar.debounce(fn, ms)  // Create debounced function
+htmlstar.getConfig()       // Get current config
+htmlstar.clearConfigCache() // Clear config cache
 ```
 
 ### Constants
 
 ```javascript
-HPP.version   // Library version ("0.2.0")
-HPP.DEFAULTS  // Built-in defaults (read-only)
+htmlstar.version   // Library version ("0.2.0")
+htmlstar.DEFAULTS  // Built-in defaults (read-only)
 ```
 
 ## Configuration
@@ -114,15 +114,15 @@ HPP.DEFAULTS  // Built-in defaults (read-only)
 ### Meta Tags
 
 ```html
-<meta name="html++:target" content="#main">
-<meta name="html++:swap" content="inner">
-<meta name="html++:transitions" content="true">
+<meta name="htmlstar:target" content="#main">
+<meta name="htmlstar:swap" content="inner">
+<meta name="htmlstar:transitions" content="true">
 ```
 
 ### JSON Config Block
 
 ```html
-<script type="html++/config">
+<script type="htmlstar/config">
 {
   "defaults": {
     "target": "#main",
