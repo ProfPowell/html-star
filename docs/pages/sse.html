@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en" data-transitions>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="htmlstar:target" content="#content"/>
+  <meta name="htmlstar:swap" content="inner"/>
+  <title>html★ Documentation</title>
+  <meta name="description" content="Documentation for html★, a platform-native hypermedia framework for modern browsers"/>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --bg: #f8fafc;
+      --bg-white: #ffffff;
+      --border: #e2e8f0;
+      --code-bg: #f1f5f9;
+      --sidebar-width: 260px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      min-height: 100vh;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary);
+      color: white;
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+      border-radius: 0 0 4px 0;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-white);
+      border-right: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 15px;
+    }
+
+    .sidebar-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: block;
+    }
+
+    .sidebar-version {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 5px;
+    }
+
+    .sidebar-nav {
+      padding: 0 10px;
+    }
+
+    .nav-section {
+      margin-bottom: 20px;
+    }
+
+    .nav-section-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      padding: 10px 10px 5px;
+      margin: 0;
+    }
+
+    .sidebar-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar-nav a {
+      display: block;
+      padding: 8px 10px;
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+
+    .sidebar-nav a:hover {
+      background: var(--bg);
+      color: var(--primary);
+    }
+
+    .sidebar-nav a.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .sidebar-nav a[data-loading] {
+      opacity: 0.6;
+    }
+
+    /* Main content */
+    .main {
+      padding: 40px 60px;
+      max-width: 900px;
+    }
+
+    #content {
+      view-transition-name: docs-content;
+    }
+
+    ::view-transition-old(docs-content) {
+      animation: fade-out 0.12s ease-out;
+    }
+
+    ::view-transition-new(docs-content) {
+      animation: fade-in 0.12s ease-in;
+    }
+
+    @keyframes fade-out {
+      to { opacity: 0; transform: translateY(-5px); }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(5px); }
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--text);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-top: 40px;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 15px;
+      color: var(--text);
+    }
+
+    .lead {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 30px;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    /* Code */
+    code {
+      font-family: 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: var(--text);
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    td code {
+      font-size: 0.85rem;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+
+    .callout-info {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+    }
+
+    .callout-tip {
+      background: #f0fdf4;
+      border-left: 4px solid #22c55e;
+    }
+
+    .callout-warning {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+    }
+
+    .callout-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    /* Lists */
+    ul, ol {
+      margin: 15px 0 15px 25px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .badge-green {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    /* Hero section */
+    .hero {
+      text-align: center;
+      padding: 40px 0 50px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+      font-size: 1.3rem;
+      color: var(--text-light);
+      margin-bottom: 30px;
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .quick-start h2 {
+      margin-top: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+      font-size: 1.2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    /* Features grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+      list-style: none;
+      padding: 0;
+    }
+
+    .feature-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .feature-icon {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 0;
+    }
+
+    /* Quick start */
+    .quick-start {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 25px;
+      margin: 30px 0;
+    }
+
+    .quick-start h3 {
+      margin-top: 0;
+    }
+
+    /* Examples grid */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+      list-style: none;
+      padding: 0;
+    }
+
+    .example-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .example-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+
+    .example-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .example-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .example-card p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin: 0 0 12px;
+    }
+
+    .example-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .feature-tag {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .main {
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <header class="sidebar-header">
+      <a href="/docs/" class="sidebar-logo" data-target="">html★</a>
+      <p class="sidebar-version">v0.2.0</p>
+    </header>
+
+    <nav class="sidebar-nav" aria-label="Documentation" data-push data-select="#content">
+      <section class="nav-section">
+        <h2 class="nav-section-title">Getting Started</h2>
+        <ul>
+          <li><a href="/docs/pages/introduction.html" class="active">Introduction</a></li>
+          <li><a href="/docs/pages/installation.html">Installation</a></li>
+          <li><a href="/docs/pages/quick-start.html">Quick Start</a></li>
+        </ul>
+      </section>
+
+      <section class="nav-section">
+        <h2 class="nav-section-title">Core Concepts</h2>
+        <ul>
+          <li><a href="/docs/pages/how-it-works.html">How It Works</a></li>
+          <li><a href="/docs/pages/cascade.html">Attribute Cascade</a></li>
+          <li><a href="/docs/pages/inference.html">URL &amp; Method Inference</a></li>
+        </ul>
+      </section>
+
+      <section class="nav-section">
+        <h2 class="nav-section-title">Features</h2>
+        <ul>
+          <li><a href="/docs/pages/swapping.html">Content Swapping</a></li>
+          <li><a href="/docs/pages/triggers.html">Triggers</a></li>
+          <li><a href="/docs/pages/history.html">History &amp; URLs</a></li>
+          <li><a href="/docs/pages/transitions.html">View Transitions</a></li>
+          <li><a href="/docs/pages/persistence.html">Persistence</a></li>
+          <li><a href="/docs/pages/sse.html">SSE &amp; Polling</a></li>
+        </ul>
+      </section>
+
+      <section class="nav-section">
+        <h2 class="nav-section-title">Reference</h2>
+        <ul>
+          <li><a href="/docs/pages/attributes.html">All Attributes</a></li>
+          <li><a href="/docs/pages/api.html">JavaScript API</a></li>
+          <li><a href="/docs/pages/css.html">CSS Integration</a></li>
+        </ul>
+      </section>
+
+      <section class="nav-section">
+        <h2 class="nav-section-title">Examples</h2>
+        <ul>
+          <li><a href="/examples/spa-nav/" data-target="">SPA Navigation</a></li>
+          <li><a href="/examples/forms/" data-target="">Forms</a></li>
+          <li><a href="/examples/live-search/" data-target="">Live Search</a></li>
+          <li><a href="/examples/infinite-scroll/" data-target="">Infinite Scroll</a></li>
+          <li><a href="/examples/dashboard/" data-target="">Dashboard</a></li>
+        </ul>
+      </section>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main" class="main">
+    <article id="content">
+      <h1>SSE & Polling</h1>
+      <p class="lead">Real-time updates with Server-Sent Events and polling.</p>
+      
+      <h2>Server-Sent Events (SSE)</h2>
+      
+      <p>Use <code>data-sse</code> to connect to an SSE endpoint:</p>
+      
+      <pre><code>&lt;ul id="notifications"
+          data-sse="/events"
+          data-swap="prepend"&gt;
+        &lt;!-- New notifications appear here --&gt;
+      &lt;/ul&gt;</code></pre>
+      
+      <p>When messages arrive, they're swapped into the element using the specified strategy.</p>
+      
+      <h2>SSE Server Example</h2>
+      
+      <p>Your server should send events in this format:</p>
+      
+      <pre><code>// Node.js example
+      app.get('/events', (req, res) => {
+        res.setHeader('Content-Type', 'text/event-stream');
+        res.setHeader('Cache-Control', 'no-cache');
+        res.setHeader('Connection', 'keep-alive');
+      
+        // Send a message
+        res.write('data: &lt;li&gt;New notification!&lt;/li&gt;\n\n');
+      
+        // Send periodically
+        setInterval(() => {
+          res.write('data: &lt;li&gt;Update at ' + Date.now() + '&lt;/li&gt;\n\n');
+        }, 5000);
+      });</code></pre>
+      
+      <h2>Named Events</h2>
+      
+      <p>Handle specific event types with <code>data-sse-events</code>:</p>
+      
+      <pre><code>&lt;div data-sse="/events"
+           data-sse-events="message,notification,alert"
+           data-swap="prepend"&gt;
+      &lt;/div&gt;</code></pre>
+      
+      <p>Server sends:</p>
+      <pre><code>event: notification
+      data: &lt;div class="notification"&gt;You have a new message&lt;/div&gt;
+      
+      event: alert
+      data: &lt;div class="alert"&gt;System maintenance in 5 minutes&lt;/div&gt;</code></pre>
+      
+      <h2>SSE State Attributes</h2>
+      
+      <p>html★ sets these attributes for CSS targeting:</p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>When Set</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>[data-sse-connected]</code></td>
+            <td>Connection established</td>
+          </tr>
+          <tr>
+            <td><code>[data-sse-error]</code></td>
+            <td>Connection error</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <pre><code>[data-sse-connected]::before {
+        content: "● ";
+        color: green;
+      }
+      
+      [data-sse-error]::before {
+        content: "● ";
+        color: red;
+      }</code></pre>
+      
+      <h2>Polling</h2>
+      
+      <p>For servers that don't support SSE, use polling:</p>
+      
+      <pre><code>&lt;div data-href="/api/status"
+           data-poll="5s"
+           data-target="self"&gt;
+        Loading status...
+      &lt;/div&gt;</code></pre>
+      
+      <p>Supported intervals:</p>
+      <ul>
+        <li><code>500ms</code> - milliseconds</li>
+        <li><code>5s</code> - seconds</li>
+        <li><code>1m</code> - minutes</li>
+      </ul>
+      
+      <h2>Closing Connections</h2>
+      
+      <p>SSE connections are automatically cleaned up when elements are removed. You can also close them programmatically:</p>
+      
+      <pre><code>// Close specific connection
+      const el = document.querySelector('[data-sse]');
+      htmlstar.closeSSE(el);
+      
+      // Close all SSE connections
+      htmlstar.closeAllSSE();
+      
+      // Stop polling
+      htmlstar.stopPolling(element);</code></pre>
+      
+      <h2>Live Dashboard Example</h2>
+      
+      <pre><code>&lt;div class="dashboard"&gt;
+        &lt;!-- Live stats via polling --&gt;
+        &lt;div class="stats"
+             data-href="/api/stats"
+             data-poll="30s"
+             data-target="self"&gt;
+          Loading stats...
+        &lt;/div&gt;
+      
+        &lt;!-- Live activity feed via SSE --&gt;
+        &lt;div class="activity"&gt;
+          &lt;h3&gt;Live Activity&lt;/h3&gt;
+          &lt;ul data-sse="/activity/stream" data-swap="prepend"&gt;
+            &lt;!-- Events appear here --&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+      
+      <aside class="callout callout-tip" aria-labelledby="sse-vs-polling">
+        <p class="callout-title" id="sse-vs-polling">SSE vs Polling</p>
+        <p><strong>SSE</strong> is more efficient for real-time updates—the connection stays open. <strong>Polling</strong> is simpler and works with any server, but uses more bandwidth.</p>
+      </aside>
+      
+      <aside class="callout callout-warning" aria-labelledby="no-websocket-support">
+        <p class="callout-title" id="no-websocket-support">No WebSocket Support</p>
+        <p>html★ intentionally doesn't support WebSockets. WebSocket requires a different programming model. If you need WebSocket, use a dedicated library alongside html★.</p>
+      </aside>
+    </article>
+  </main>
+
+  <script type="module" src="/dist/html-star.js"></script>
+</body>
+</html>
