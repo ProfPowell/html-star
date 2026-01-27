@@ -12,6 +12,7 @@
 import { resolve, hasAttr } from './cascade.js';
 import { updateHistory } from './navigation.js';
 import { getFromCache, setInCache, parseDuration } from './cache.js';
+import { swapWithTransition, hasViewTransitions } from './transitions.js';
 
 /**
  * Get URL from an element
@@ -126,16 +127,18 @@ export function swap(target, html, strategy = 'inner') {
     }
   };
 
-  // Use View Transitions if available and not disabled
-  const useTransitions = resolve(target, 'transitions') !== 'false' &&
-    typeof document.startViewTransition === 'function';
+  // Check if transitions are disabled
+  const transitionsDisabled = resolve(target, 'transitions') === 'false';
 
-  if (useTransitions) {
-    return document.startViewTransition(doSwap).finished;
+  if (transitionsDisabled) {
+    doSwap();
+    return Promise.resolve();
   }
 
-  doSwap();
-  return Promise.resolve();
+  // Use swapWithTransition which handles View Transitions API with CSS fallback
+  return swapWithTransition(target, doSwap, {
+    skipFallback: strategy === 'outer' || strategy === 'delete' // Skip fallback for element replacement
+  });
 }
 
 /**

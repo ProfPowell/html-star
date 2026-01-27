@@ -15,6 +15,7 @@ import { initSSE, initPolling, closeSSE, closeAllSSE, stopPolling } from './sse.
 import { initNavigation, updateHistory, hasNavigationAPI } from './navigation.js';
 import { initPrefetch, prefetch } from './prefetch.js';
 import { getFromCache, setInCache, invalidateCache, invalidateCacheByPattern, clearCache, getCacheStats, parseDuration } from './cache.js';
+import { hasViewTransitions, swapWithTransition, setTransitionName, clearTransitionName, injectDefaultStyles } from './transitions.js';
 
 /**
  * Initialize htmlstar on a root element
@@ -101,6 +102,13 @@ const htmlstar = {
   getCacheStats,
   parseDuration,
 
+  // Transitions
+  hasViewTransitions,
+  swapWithTransition,
+  setTransitionName,
+  clearTransitionName,
+  injectDefaultStyles,
+
   // Version
   version: '0.3.0',
 
@@ -142,5 +150,10 @@ export {
   clearCache,
   getCacheStats,
   parseDuration,
+  hasViewTransitions,
+  swapWithTransition,
+  setTransitionName,
+  clearTransitionName,
+  injectDefaultStyles,
   DEFAULTS
 };
