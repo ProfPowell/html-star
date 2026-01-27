@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en" data-transitions>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="htmlstar:target" content="#content"/>
+  <meta name="htmlstar:swap" content="inner"/>
+  <title>html★ Documentation</title>
+  <meta name="description" content="Documentation for html★, a platform-native hypermedia framework for modern browsers"/>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --bg: #f8fafc;
+      --bg-white: #ffffff;
+      --border: #e2e8f0;
+      --code-bg: #f1f5f9;
+      --sidebar-width: 260px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      min-height: 100vh;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary);
+      color: white;
+      padding: 8px 16px;
+      z-index: 100;
+      text-decoration: none;
+      border-radius: 0 0 4px 0;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-white);
+      border-right: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 15px;
+    }
+
+    .sidebar-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      display: block;
+    }
+
+    .sidebar-version {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 5px;
+    }
+
+    .sidebar-nav {
+      padding: 0 10px;
+    }
+
+    .nav-section {
+      margin-bottom: 20px;
+    }
+
+    .nav-section-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-light);
+      padding: 10px 10px 5px;
+      margin: 0;
+    }
+
+    .sidebar-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar-nav a {
+      display: block;
+      padding: 8px 10px;
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+
+    .sidebar-nav a:hover {
+      background: var(--bg);
+      color: var(--primary);
+    }
+
+    .sidebar-nav a.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .sidebar-nav a[data-loading] {
+      opacity: 0.6;
+    }
+
+    /* Main content */
+    .main {
+      padding: 40px 60px;
+      max-width: 900px;
+    }
+
+    #content {
+      view-transition-name: docs-content;
+    }
+
+    ::view-transition-old(docs-content) {
+      animation: fade-out 0.12s ease-out;
+    }
+
+    ::view-transition-new(docs-content) {
+      animation: fade-in 0.12s ease-in;
+    }
+
+    @keyframes fade-out {
+      to { opacity: 0; transform: translateY(-5px); }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(5px); }
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--text);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-top: 40px;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 30px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 15px;
+      color: var(--text);
+    }
+
+    .lead {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 30px;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    /* Code */
+    code {
+      font-family: 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: var(--text);
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    td code {
+      font-size: 0.85rem;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+
+    .callout-info {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+    }
+
+    .callout-tip {
+      background: #f0fdf4;
+      border-left: 4px solid #22c55e;
+    }
+
+    .callout-warning {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+    }
+
+    .callout-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    /* Lists */
+    ul, ol {
+      margin: 15px 0 15px 25px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .badge-green {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .badge-blue {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    /* Hero section */
+    .hero {
+      text-align: center;
+      padding: 40px 0 50px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+      font-size: 1.3rem;
+      color: var(--text-light);
+      margin-bottom: 30px;
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .quick-start h2 {
+      margin-top: 0;
+      border-bottom: none;
+      padding-bottom: 0;
+      font-size: 1.2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    /* Features grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+      list-style: none;
+      padding: 0;
+    }
+
+    .feature-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .feature-icon {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 0;
+    }
+
+    /* Quick start */
+    .quick-start {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 25px;
+      margin: 30px 0;
+    }
+
+    .quick-start h3 {
+      margin-top: 0;
+    }
+
+    /* Examples grid */
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+      list-style: none;
+      padding: 0;
+    }
+
+    .example-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .example-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+
+    .example-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .example-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .example-card p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin: 0 0 12px;
+    }
+
+    .example-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .feature-tag {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .main {
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <header class="sidebar-header">
+      <a href="/docs/" class="sidebar-logo" data-target="">html★</a>
+      <p class="sidebar-version">v0.2.0</p>
+    </header>
+
+    <nav class="sidebar-nav" aria-label="Documentation" data-push data-select="#content">
+      <section class="nav-section">
+        <h2 class="nav-section-title">Getting Started</h2>
+        <ul>
+          <li><a href="/docs/pages/introduction.html">Introduction</a></li>
+          <li><a href="/docs/pages/installation.html">Installation</a></li>
+          <li><a href="/docs/pages/quick-start.html">Quick Start</a></li>
+        </ul>
+      </section>
+
+      <section class="nav-section">
+        <h2 class="nav-section-title">Core Concepts</h2>
+        <ul>
+          <li><a href="/docs/pages/how-it-works.html">How It Works</a></li>
+          <li><a href="/docs/pages/cascade.html">Attribute Cascade</a></li>
+          <li><a href="/docs/pages/inference.html">URL &amp; Method Inference</a></li>
+          <li><a href="/docs/pages/islands.html" class="active">Islands Architecture</a></li>
+        </ul>
+      </section>
+
+      <section class="nav-section">
+        <h2 class="nav-section-title">Features</h2>
+        <ul>
+          <li><a href="/docs/pages/swapping.html">Content Swapping</a></li>
+          <li><a href="/docs/pages/triggers.html">Triggers</a></li>
+          <li><a href="/docs/pages/history.html">History &amp; URLs</a></li>
+          <li><a href="/docs/pages/transitions.html">View Transitions</a></li>
+          <li><a href="/docs/pages/persistence.html">Persistence</a></li>
+          <li><a href="/docs/pages/sse.html">SSE &amp; Polling</a></li>
+        </ul>
+      </section>
+
+      <section class="nav-section">
+        <h2 class="nav-section-title">Reference</h2>
+        <ul>
+          <li><a href="/docs/pages/attributes.html">All Attributes</a></li>
+          <li><a href="/docs/pages/api.html">JavaScript API</a></li>
+          <li><a href="/docs/pages/css.html">CSS Integration</a></li>
+        </ul>
+      </section>
+
+      <section class="nav-section">
+        <h2 class="nav-section-title">Examples</h2>
+        <ul>
+          <li><a href="/examples/spa-nav/" data-target="">SPA Navigation</a></li>
+          <li><a href="/examples/forms/" data-target="">Forms</a></li>
+          <li><a href="/examples/live-search/" data-target="">Live Search</a></li>
+          <li><a href="/examples/infinite-scroll/" data-target="">Infinite Scroll</a></li>
+          <li><a href="/examples/dashboard/" data-target="">Dashboard</a></li>
+        </ul>
+      </section>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main" class="main">
+    <article id="content">
+      <h1>Islands Architecture</h1>
+      <p class="lead">html★ naturally supports islands architecture by enhancing only the elements you choose, leaving static content untouched.</p>
+
+      <h2>What is Islands Architecture?</h2>
+
+      <p>Islands architecture is a pattern where most of your page is static HTML, with small "islands" of interactivity scattered throughout. Instead of hydrating the entire page with JavaScript, only specific components become interactive.</p>
+
+      <p>This approach was popularized by frameworks like Astro, but html★ achieves the same result with a simpler mental model: <strong>add data-* attributes only where you need interactivity</strong>.</p>
+
+      <aside class="callout callout-info" aria-labelledby="key-difference">
+        <p class="callout-title" id="key-difference">The Key Difference</p>
+        <p>Unlike component-based islands frameworks, html★ doesn't require you to think about "components" at all. You just write HTML and add attributes where you want dynamic behavior.</p>
+      </aside>
+
+      <h2>Natural Island Boundaries</h2>
+
+      <p>With html★, islands are defined by where you place your <code>data-*</code> attributes. Static content stays static:</p>
+
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title&gt;My Blog&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Static: renders immediately, no JS needed --&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My Blog&lt;/h1&gt;
+    &lt;p&gt;Thoughts on web development&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;!-- Static: main article content --&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Understanding Islands Architecture&lt;/h2&gt;
+    &lt;p&gt;Long article content here...&lt;/p&gt;
+    &lt;p&gt;More content...&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;!-- ISLAND: Interactive comments section --&gt;
+  &lt;section id="comments" data-target="#comments" data-swap="inner"&gt;
+    &lt;h3&gt;Comments&lt;/h3&gt;
+    &lt;form action="/api/comments" method="post"&gt;
+      &lt;textarea name="comment"&gt;&lt;/textarea&gt;
+      &lt;button&gt;Post Comment&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;div id="comment-list"&gt;
+      &lt;!-- Comments load here --&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Static: footer --&gt;
+  &lt;footer&gt;
+    &lt;p&gt;Copyright 2024&lt;/p&gt;
+  &lt;/footer&gt;
+
+  &lt;script src="https://unpkg.com/html-star"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+      <p>In this example, the header, article, and footer are completely static. Only the comments section has html★ attributes, making it the only "island" of interactivity.</p>
+
+      <h2>Multiple Islands Example</h2>
+
+      <p>A typical e-commerce product page might have several independent islands:</p>
+
+      <pre><code>&lt;body&gt;
+  &lt;!-- Static: Product info --&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Premium Widget&lt;/h1&gt;
+    &lt;p&gt;The finest widget money can buy.&lt;/p&gt;
+    &lt;p class="price"&gt;$99.99&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;!-- ISLAND 1: Add to cart --&gt;
+  &lt;form action="/cart/add" method="post"
+        data-target="#cart-status" data-swap="inner"&gt;
+    &lt;input type="hidden" name="product_id" value="123"&gt;
+    &lt;button&gt;Add to Cart&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;div id="cart-status"&gt;&lt;/div&gt;
+
+  &lt;!-- Static: Product description --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Description&lt;/h2&gt;
+    &lt;p&gt;Detailed product description...&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ISLAND 2: Live inventory --&gt;
+  &lt;div data-sse="/api/inventory/123" data-target="#stock"&gt;
+    &lt;p id="stock"&gt;Checking availability...&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ISLAND 3: Reviews with load more --&gt;
+  &lt;section id="reviews"&gt;
+    &lt;h2&gt;Reviews&lt;/h2&gt;
+    &lt;div id="review-list"&gt;
+      &lt;!-- Initial reviews --&gt;
+    &lt;/div&gt;
+    &lt;button data-get="/api/reviews?page=2"
+            data-target="#review-list"
+            data-swap="append"&gt;
+      Load More
+    &lt;/button&gt;
+  &lt;/section&gt;
+
+  &lt;script src="https://unpkg.com/html-star"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+
+      <h2>Benefits</h2>
+
+      <p>Using html★ for islands architecture provides several key advantages:</p>
+
+      <h3>Smaller JavaScript Footprint</h3>
+      <p>html★ is only ~3.5KB gzipped. Compare this to component-based frameworks that often require 50KB+ just for the runtime, plus the component code itself.</p>
+
+      <h3>Faster Initial Render</h3>
+      <p>Static content renders immediately. There's no JavaScript execution blocking the first paint. Interactive islands enhance progressively after the page loads.</p>
+
+      <h3>SEO-Friendly</h3>
+      <p>Your content is real HTML that search engines can index. No client-side rendering means crawlers see exactly what users see.</p>
+
+      <h3>Progressive Enhancement</h3>
+      <p>Islands work without JavaScript too. Forms submit normally, links navigate normally. html★ just makes them better when JS is available.</p>
+
+      <h3>No Build Step Required</h3>
+      <p>Unlike component-based islands frameworks, html★ doesn't require compilation. Just add the script tag and start adding attributes.</p>
+
+      <h2>Islands vs Full-Page Enhancement</h2>
+
+      <p>You can choose your level of enhancement:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Approach</th>
+            <th>Use Case</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Minimal islands</strong></td>
+            <td>Content-heavy sites (blogs, docs)</td>
+            <td>Only forms and search are enhanced</td>
+          </tr>
+          <tr>
+            <td><strong>Section-based islands</strong></td>
+            <td>Mixed content (e-commerce, dashboards)</td>
+            <td>Specific sections get interactivity</td>
+          </tr>
+          <tr>
+            <td><strong>Full SPA-style</strong></td>
+            <td>Highly interactive apps</td>
+            <td>Global <code>data-target</code> on body</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Comparison: Traditional vs html★ Islands</h2>
+
+      <pre><code>&lt;!-- Traditional islands framework --&gt;
+&lt;ArticleContent /&gt;          &lt;!-- Static component --&gt;
+&lt;CommentSection client:load /&gt;  &lt;!-- Interactive island --&gt;
+&lt;Newsletter client:idle /&gt;   &lt;!-- Lazy island --&gt;
+
+&lt;!-- html★ islands --&gt;
+&lt;article&gt;...&lt;/article&gt;      &lt;!-- Just HTML --&gt;
+&lt;section data-target="..."&gt;  &lt;!-- Add attribute = island --&gt;
+&lt;form data-target="..."&gt;     &lt;!-- Another island --&gt;</code></pre>
+
+      <aside class="callout callout-tip" aria-labelledby="islands-tip">
+        <p class="callout-title" id="islands-tip">No Configuration Needed</p>
+        <p>html★ doesn't have an "islands mode" to enable. The architecture emerges naturally from how you use attributes. Place them sparingly for islands, or broadly for SPA-style behavior.</p>
+      </aside>
+
+      <h2>Best Practices</h2>
+
+      <ol>
+        <li><strong>Start static</strong> - Write your page as plain HTML first</li>
+        <li><strong>Identify interactions</strong> - Mark which parts need to be dynamic</li>
+        <li><strong>Add attributes selectively</strong> - Only enhance what needs it</li>
+        <li><strong>Keep islands independent</strong> - Each island should work on its own</li>
+        <li><strong>Use cascade wisely</strong> - Set attributes on containers, not every element</li>
+      </ol>
+
+      <h2>Next Steps</h2>
+
+      <ul>
+        <li><a href="/docs/pages/cascade.html" data-push>Learn how attribute cascade</a> can define island boundaries</li>
+        <li><a href="/docs/pages/triggers.html" data-push>Explore triggers</a> for lazy-loading islands</li>
+        <li><a href="/docs/pages/sse.html" data-push>Use SSE</a> for real-time island updates</li>
+      </ul>
+    </article>
+  </main>
+
+  <script type="module" src="/dist/html-star.js"></script>
+</body>
+</html>
