@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <section id="main-content" data-layout="stack" data-gap="l">
+    <header data-layout="stack" data-gap="2xs">
+      <h2>Products</h2>
+      <p>Sample product cards demonstrating html★ interactions with Vanilla Breeze styling.</p>
+    </header>
+
+    <section data-layout="grid" data-min="250px" data-gap="l">
+      <semantic-card>
+        <header><h3>Product A</h3></header>
+        <section data-layout="stack" data-gap="m">
+          <p>A fantastic product that solves real problems.</p>
+          <p style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--color-primary);">$29.99</p>
+          <button
+            data-variant="primary"
+            data-trigger="click"
+            data-method="POST"
+            data-href="api/cart/add?product=a"
+            data-confirm="Add Product A to cart?"
+          >
+            Add to Cart
+          </button>
+        </section>
+      </semantic-card>
+
+      <semantic-card>
+        <header><h3>Product B</h3></header>
+        <section data-layout="stack" data-gap="m">
+          <p>Another great product with premium features.</p>
+          <p style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--color-primary);">$49.99</p>
+          <button
+            data-variant="primary"
+            data-trigger="click"
+            data-method="POST"
+            data-href="api/cart/add?product=b"
+            data-confirm="Add Product B to cart?"
+          >
+            Add to Cart
+          </button>
+        </section>
+      </semantic-card>
+
+      <semantic-card>
+        <header><h3>Product C</h3></header>
+        <section data-layout="stack" data-gap="m">
+          <p>Our premium selection for discerning customers.</p>
+          <p style="font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); color: var(--color-primary);">$99.99</p>
+          <button
+            data-variant="primary"
+            data-trigger="click"
+            data-method="POST"
+            data-href="api/cart/add?product=c"
+            data-confirm="Add Product C to cart?"
+          >
+            Add to Cart
+          </button>
+        </section>
+      </semantic-card>
+    </section>
+
+    <semantic-card>
+      <header><h3>html★ Features Used</h3></header>
+      <section>
+        <ul data-layout="stack" data-gap="xs">
+          <li><code>data-trigger="click"</code> - Triggers on button click</li>
+          <li><code>data-method="POST"</code> - Sends a POST request</li>
+          <li><code>data-confirm</code> - Shows confirmation dialog before action</li>
+        </ul>
+      </section>
+    </semantic-card>
+  </section>
+</body>
+</html>

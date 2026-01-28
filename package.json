@@ -37,6 +37,7 @@
   "devDependencies": {
     "@playwright/test": "^1.57.0",
     "jsdom": "^27.4.0",
+    "vanilla-breeze": "github:ProfPowell/vanilla-breeze",
     "vite": "^6.0.0",
     "vitest": "^4.0.16"
   }

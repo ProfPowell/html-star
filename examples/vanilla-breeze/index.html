@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-icon-path="./icons">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>html★ + Vanilla Breeze Demo</title>
+
+  <!-- Vanilla Breeze CSS -->
+  <link rel="stylesheet" href="/node_modules/vanilla-breeze/dist/cdn/vanilla-breeze.css">
+
+  <style>
+    /* App layout */
+    body {
+      max-inline-size: 1200px;
+      margin-inline: auto;
+      padding: var(--size-xl) var(--size-l);
+      display: flex;
+      flex-direction: column;
+      gap: var(--size-2xl);
+      min-block-size: 100vh;
+    }
+
+    /* Content area */
+    #content {
+      min-block-size: 400px;
+    }
+
+    /* Sidebar nav links */
+    aside nav a {
+      display: flex;
+      align-items: center;
+      gap: var(--size-s);
+      padding: var(--size-s) var(--size-m);
+      border-radius: var(--radius-m);
+      text-decoration: none;
+      color: var(--color-text);
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    aside nav a:hover {
+      background: var(--color-surface-raised);
+    }
+
+    aside nav a[aria-current="page"] {
+      background: var(--color-primary);
+      color: var(--color-on-primary, white);
+    }
+
+    /* Loading indicator */
+    [data-loading] {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    /* Nav links styled as buttons */
+    nav[data-layout="cluster"] a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--size-xs);
+      padding: var(--size-s) var(--size-m);
+      border-radius: var(--radius-m);
+      text-decoration: none;
+      background: var(--color-surface-raised);
+      color: var(--color-text);
+      transition: all 0.15s;
+    }
+
+    nav[data-layout="cluster"] a:hover {
+      background: var(--color-primary);
+      color: var(--color-on-primary, white);
+    }
+
+    nav[data-layout="cluster"] a[aria-current="page"] {
+      background: var(--color-primary);
+      color: var(--color-on-primary, white);
+    }
+
+    /* Search input */
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    /* Item cards for infinite scroll */
+    .item-card {
+      padding: var(--size-m);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-m);
+    }
+
+    /* Modal styling */
+    dialog {
+      padding: 0;
+      border: none;
+      border-radius: var(--radius-l);
+      box-shadow: var(--shadow-xl);
+      max-width: min(500px, 90vw);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Theme picker */
+    theme-wc [data-trigger] {
+      padding: var(--size-s);
+      border-radius: var(--radius-m);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with theme picker -->
+  <header data-layout="cluster" data-justify="space-between" data-align="center">
+    <div data-layout="stack" data-gap="2xs">
+      <h1>html★ + Vanilla Breeze</h1>
+      <p>A hypermedia-driven site using Vanilla Breeze components</p>
+    </div>
+    <theme-wc>
+      <button data-trigger data-variant="ghost" aria-label="Change theme">
+        <icon-wc name="palette" size="md"></icon-wc>
+      </button>
+    </theme-wc>
+  </header>
+
+  <!-- Main layout -->
+  <layout-sidebar data-gap="xl" data-sidebar-width="narrow">
+    <!-- Navigation sidebar -->
+    <aside>
+      <nav data-layout="stack" data-gap="s" data-push data-target="#content" data-select="#main-content">
+        <a href="/examples/vanilla-breeze-htmlstar/pages/home.html" data-trigger="click" aria-current="page">
+          <icon-wc name="home" size="sm"></icon-wc> Home
+        </a>
+        <a href="/examples/vanilla-breeze-htmlstar/pages/about.html" data-trigger="click">
+          <icon-wc name="user" size="sm"></icon-wc> About
+        </a>
+        <a href="/examples/vanilla-breeze-htmlstar/pages/products.html" data-trigger="click">
+          <icon-wc name="package" size="sm"></icon-wc> Products
+        </a>
+        <a href="/examples/vanilla-breeze-htmlstar/pages/contact.html" data-trigger="click">
+          <icon-wc name="mail" size="sm"></icon-wc> Contact
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main content area -->
+    <main id="content">
+      <section id="main-content" data-layout="stack" data-gap="xl">
+        <header data-layout="stack" data-gap="xs">
+          <h2>Welcome</h2>
+          <p>Click a navigation link to load content via html★.</p>
+        </header>
+
+        <p>This demo shows how html★'s hypermedia approach works seamlessly with Vanilla Breeze's native HTML components.</p>
+
+        <semantic-card>
+          <header><h3>How it works</h3></header>
+          <section>
+            <ul data-layout="stack" data-gap="xs">
+              <li>Links use <code>data-push</code> to update browser history</li>
+              <li>Content is swapped into <code>#content</code></li>
+              <li>Only <code>#main-content</code> is extracted from responses</li>
+              <li>Vanilla Breeze provides styling, html★ handles interactions</li>
+            </ul>
+          </section>
+        </semantic-card>
+
+        <semantic-card>
+          <header><h3>html★ Features Demonstrated</h3></header>
+          <section data-layout="grid" data-min="200px" data-gap="m">
+            <div data-layout="stack" data-gap="2xs">
+              <strong>Navigation</strong>
+              <p>SPA-style navigation with history</p>
+            </div>
+            <div data-layout="stack" data-gap="2xs">
+              <strong>Live Search</strong>
+              <p>Debounced input with results</p>
+            </div>
+            <div data-layout="stack" data-gap="2xs">
+              <strong>Modal Dialogs</strong>
+              <p>Dynamic modal content loading</p>
+            </div>
+            <div data-layout="stack" data-gap="2xs">
+              <strong>Infinite Scroll</strong>
+              <p>Load more on visibility trigger</p>
+            </div>
+          </section>
+        </semantic-card>
+      </section>
+    </main>
+  </layout-sidebar>
+
+  <!-- Interactive demos section -->
+  <section data-layout="stack" data-gap="2xl">
+    <!-- Live Search -->
+    <article data-layout="stack" data-gap="l">
+      <header data-layout="stack" data-gap="xs">
+        <h2>Live Search</h2>
+        <p>Type to search - results load automatically with debouncing.</p>
+      </header>
+
+      <form data-layout="cluster" data-gap="s" data-trigger="input delay:300ms" data-target="#search-results" data-swap="inner">
+        <icon-wc name="search" size="md"></icon-wc>
+        <input
+          type="search"
+          name="q"
+          placeholder="Search products..."
+          class="search-input"
+          data-href="/examples/vanilla-breeze-htmlstar/api/search.html"
+          autocomplete="off"
+        >
+      </form>
+
+      <div id="search-results">
+        <p style="color: var(--color-muted);">Search results will appear here...</p>
+      </div>
+    </article>
+
+    <!-- Modal Dialog -->
+    <article data-layout="stack" data-gap="l">
+      <header data-layout="stack" data-gap="xs">
+        <h2>Modal Dialog</h2>
+        <p>Click to open a modal with dynamically loaded content.</p>
+      </header>
+
+      <div>
+        <button
+          data-variant="primary"
+          data-trigger="click"
+          data-target="dialog#modal"
+          data-href="/examples/vanilla-breeze-htmlstar/modals/example.html"
+          data-swap="inner"
+          onclick="document.getElementById('modal').showModal()"
+        >
+          <icon-wc name="plus" size="sm"></icon-wc>
+          Open Modal
+        </button>
+      </div>
+
+      <dialog id="modal">
+        <div data-layout="stack" data-gap="m" style="padding: var(--size-l);">
+          <p style="color: var(--color-muted);">Loading...</p>
+        </div>
+      </dialog>
+    </article>
+
+    <!-- Infinite Scroll -->
+    <article data-layout="stack" data-gap="l">
+      <header data-layout="stack" data-gap="xs">
+        <h2>Infinite Scroll</h2>
+        <p>Scroll down to load more items automatically.</p>
+      </header>
+
+      <div id="items-list" data-layout="stack" data-gap="s">
+        <div class="item-card">
+          <strong>Item 1</strong>
+          <p>First item in the list</p>
+        </div>
+        <div class="item-card">
+          <strong>Item 2</strong>
+          <p>Second item in the list</p>
+        </div>
+        <div class="item-card">
+          <strong>Item 3</strong>
+          <p>Third item in the list</p>
+        </div>
+      </div>
+
+      <div
+        data-trigger="visible"
+        data-target="#items-list"
+        data-swap="beforeend"
+        data-href="/examples/vanilla-breeze-htmlstar/api/more-items.html"
+        style="text-align: center; padding: var(--size-m); color: var(--color-muted);"
+      >
+        <icon-wc name="loader" size="md"></icon-wc>
+        Loading more items...
+      </div>
+    </article>
+  </section>
+
+  <!-- html★ library -->
+  <script type="module" src="/dist/html-star.js"></script>
+
+  <!-- Vanilla Breeze JS (for web components) -->
+  <script type="module" src="/node_modules/vanilla-breeze/dist/cdn/vanilla-breeze.js"></script>
+</body>
+</html>

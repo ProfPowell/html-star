@@ -1,0 +1,27 @@
+<header data-layout="cluster" data-justify="space-between" data-align="center" style="padding: var(--size-l); border-bottom: 1px solid var(--color-border);">
+  <h3 style="margin: 0;">Modal Title</h3>
+  <button data-variant="ghost" onclick="document.getElementById('modal').close()" aria-label="Close modal">
+    <icon-wc name="x" size="sm"></icon-wc>
+  </button>
+</header>
+
+<section data-layout="stack" data-gap="m" style="padding: var(--size-l);">
+  <p>This modal content was loaded dynamically via html★.</p>
+  <p>The modal uses native HTML <code>&lt;dialog&gt;</code> element with Vanilla Breeze styling.</p>
+
+  <semantic-card>
+    <section>
+      <p>You can put any content here - forms, images, or complex layouts.</p>
+    </section>
+  </semantic-card>
+</section>
+
+<footer data-layout="cluster" data-justify="end" data-gap="s" style="padding: var(--size-l); border-top: 1px solid var(--color-border);">
+  <button data-variant="ghost" onclick="document.getElementById('modal').close()">
+    Cancel
+  </button>
+  <button data-variant="primary" onclick="document.getElementById('modal').close()">
+    <icon-wc name="check" size="sm"></icon-wc>
+    Confirm
+  </button>
+</footer>
