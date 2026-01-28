@@ -385,7 +385,7 @@
     <p class="logo">html★ Dashboard</p>
     <menu class="header-actions">
       <li>
-        <button type="button" class="notification-bell" data-href="/api/notifications" data-target="#modal-content" aria-label="Notifications">
+        <button type="button" class="notification-bell" data-href="/packages/html-star/examples/dashboard/api/notifications.html" data-target="#modal-content" aria-label="Notifications">
           🔔
           <span class="notification-count" aria-label="3 unread">3</span>
         </button>
@@ -443,7 +443,7 @@
           <header class="card-header">
             <h2>Recent Activity</h2>
             <button type="button" class="btn-refresh"
-                    data-href="/api/activity/refresh"
+                    data-href="/packages/html-star/examples/dashboard/api/activity.html"
                     data-target="#activity-feed"
                     data-swap="inner">
               Refresh
@@ -488,9 +488,12 @@
             <output class="status-connected">● Connected</output>
           </header>
           <section class="card-body">
-            <ul id="notifications" data-sse="/api/notifications/stream" data-swap="prepend" aria-live="polite">
+            <ul id="notifications" aria-live="polite">
               <li class="notification">
-                Welcome to the dashboard! Live updates will appear here.
+                Welcome to the dashboard! (SSE live updates require a backend server)
+              </li>
+              <li class="notification">
+                Try clicking the notification bell or refresh button to see html★ in action.
               </li>
             </ul>
           </section>
@@ -516,7 +519,7 @@
             </button>
           </li>
           <li>
-            <button type="button" data-href="/api/export"
+            <button type="button" data-href="/packages/html-star/examples/dashboard/api/export.html"
                     data-target="">
               📥 Export Data
             </button>
