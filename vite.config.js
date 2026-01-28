@@ -294,7 +294,8 @@ export default defineConfig({
   publicDir: false,
 
   server: {
-    port: 3030,
+    port: 3000,
+    open: '/docs/',
   },
 
   build: {
