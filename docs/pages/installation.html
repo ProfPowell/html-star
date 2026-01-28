@@ -574,25 +574,33 @@
       
       <p>The fastest way to get started is via CDN. Just add this script tag:</p>
       
-      <pre><code>&lt;script src="https://unpkg.com/html-star"&gt;&lt;/script&gt;</code></pre>
+<code-block language="html">
+<script src="https://unpkg.com/html-star"></script>
+</code-block>
       
       <p>Or use jsDelivr:</p>
       
-      <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/html-star"&gt;&lt;/script&gt;</code></pre>
+<code-block language="html">
+<script src="https://cdn.jsdelivr.net/npm/html-star"></script>
+</code-block>
       
       <h2>npm</h2>
       
       <p>If you prefer npm:</p>
       
-      <pre><code>npm install html-star</code></pre>
+<code-block language="bash">
+npm install html-star
+</code-block>
       
       <p>Then import it in your JavaScript:</p>
       
-      <pre><code>// ES Modules
-      import htmlstar from 'html-star';
+<code-block language="javascript">
+// ES Modules
+import htmlstar from 'html-star';
 
-      // Or CommonJS
-      const htmlstar = require('html-star');</code></pre>
+// Or CommonJS
+const htmlstar = require('html-star');
+</code-block>
       
       <h2>Download</h2>
       
@@ -608,7 +616,9 @@
       
       <p>To verify html★ is loaded correctly, open your browser console and type:</p>
       
-      <pre><code>console.log(htmlstar.version); // Should print "0.2.0"</code></pre>
+<code-block language="javascript">
+console.log(htmlstar.version); // Should print "0.2.0"
+</code-block>
       
       <h2>Browser Support</h2>
       
@@ -661,5 +671,6 @@
   </main>
 
   <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/packages/code-block/dist/code-block.js"></script>
 </body>
 </html>

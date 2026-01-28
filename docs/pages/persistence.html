@@ -574,9 +574,11 @@
       
       <p>Add <code>data-persist</code> to any input to save its value:</p>
       
-      <pre><code>&lt;input type="text"
-             name="draft-title"
-             data-persist="article-title"&gt;</code></pre>
+      <code-block language="html">
+<input type="text"
+       name="draft-title"
+       data-persist="article-title">
+</code-block>
       
       <p>The value is automatically:</p>
       <ul>
@@ -588,29 +590,33 @@
       
       <p>By default, values are saved to <code>localStorage</code> (persists across sessions). Use <code>data-persist-scope</code> for session-only storage:</p>
       
-      <pre><code>&lt;!-- Persists across browser sessions --&gt;
-      &lt;input data-persist="username"&gt;
-      
-      &lt;!-- Cleared when browser closes --&gt;
-      &lt;input data-persist="temp-search"
-             data-persist-scope="session"&gt;</code></pre>
+      <code-block language="html">
+<!-- Persists across browser sessions -->
+<input data-persist="username">
+
+<!-- Cleared when browser closes -->
+<input data-persist="temp-search"
+       data-persist-scope="session">
+</code-block>
       
       <h2>Form Draft Example</h2>
       
       <p>Save an entire form as a draft:</p>
       
-      <pre><code>&lt;form action="/posts" method="post"&gt;
-        &lt;input name="title"
-               data-persist="post-draft-title"
-               placeholder="Title"&gt;
-      
-        &lt;textarea name="body"
-                  data-persist="post-draft-body"
-                  placeholder="Write your post..."&gt;&lt;/textarea&gt;
-      
-        &lt;button type="submit"&gt;Publish&lt;/button&gt;
-        &lt;button type="reset"&gt;Clear Draft&lt;/button&gt;
-      &lt;/form&gt;</code></pre>
+      <code-block language="html">
+<form action="/posts" method="post">
+  <input name="title"
+         data-persist="post-draft-title"
+         placeholder="Title">
+
+  <textarea name="body"
+            data-persist="post-draft-body"
+            placeholder="Write your post..."></textarea>
+
+  <button type="submit">Publish</button>
+  <button type="reset">Clear Draft</button>
+</form>
+</code-block>
       
       <aside class="callout callout-info" aria-labelledby="form-reset">
         <p class="callout-title" id="form-reset">Form Reset</p>
@@ -654,36 +660,42 @@
       
       <p>Values are stored with a <code>htmlstar:</code> prefix to avoid conflicts:</p>
       
-      <pre><code>&lt;input data-persist="my-key"&gt;
-      &lt;!-- Stored as: localStorage["htmlstar:my-key"] --&gt;</code></pre>
+      <code-block language="html">
+<input data-persist="my-key">
+<!-- Stored as: localStorage["htmlstar:my-key"] -->
+</code-block>
       
       <h2>JavaScript API</h2>
       
       <p>Clear persisted values programmatically:</p>
       
-      <pre><code>// Clear a specific element's persisted value
-      htmlstar.clearPersisted(document.querySelector('[data-persist="draft"]'));
-      
-      // Clear all values with a prefix
-      htmlstar.clearPersistedByPrefix('post-draft');
-      
-      // Clear all (session storage)
-      htmlstar.clearPersistedByPrefix('', 'session');</code></pre>
+      <code-block language="javascript">
+// Clear a specific element's persisted value
+htmlstar.clearPersisted(document.querySelector('[data-persist="draft"]'));
+
+// Clear all values with a prefix
+htmlstar.clearPersistedByPrefix('post-draft');
+
+// Clear all (session storage)
+htmlstar.clearPersistedByPrefix('', 'session');
+</code-block>
       
       <h2>User Preferences Example</h2>
       
-      <pre><code>&lt;!-- Theme preference --&gt;
-      &lt;select data-persist="theme-preference"
-              onchange="applyTheme(this.value)"&gt;
-        &lt;option value="light"&gt;Light&lt;/option&gt;
-        &lt;option value="dark"&gt;Dark&lt;/option&gt;
-        &lt;option value="system"&gt;System&lt;/option&gt;
-      &lt;/select&gt;
-      
-      &lt;!-- Sidebar collapsed state --&gt;
-      &lt;input type="checkbox"
-             data-persist="sidebar-collapsed"
-             onchange="toggleSidebar(this.checked)"&gt;</code></pre>
+      <code-block language="html">
+<!-- Theme preference -->
+<select data-persist="theme-preference"
+        onchange="applyTheme(this.value)">
+  <option value="light">Light</option>
+  <option value="dark">Dark</option>
+  <option value="system">System</option>
+</select>
+
+<!-- Sidebar collapsed state -->
+<input type="checkbox"
+       data-persist="sidebar-collapsed"
+       onchange="toggleSidebar(this.checked)">
+</code-block>
       
       <aside class="callout callout-warning" aria-labelledby="privacy-consideration">
         <p class="callout-title" id="privacy-consideration">Privacy Consideration</p>
@@ -693,5 +705,6 @@
   </main>
 
   <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/packages/code-block/dist/code-block.js"></script>
 </body>
 </html>

@@ -605,28 +605,34 @@
       
       <h3>data-push (Navigation)</h3>
       <p>Use for navigation between pages:</p>
-      <pre><code>&lt;nav data-target="#main" data-push&gt;
-        &lt;a href="/home"&gt;Home&lt;/a&gt;
-        &lt;a href="/about"&gt;About&lt;/a&gt;
-        &lt;a href="/contact"&gt;Contact&lt;/a&gt;
-      &lt;/nav&gt;</code></pre>
+      <code-block language="html">
+<nav data-target="#main" data-push>
+  <a href="/home">Home</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+</nav>
+</code-block>
       
       <h3>data-replace (Filters/Pagination)</h3>
       <p>Use when you don't want cluttered history:</p>
-      <pre><code>&lt;!-- Pagination shouldn't add history for each page --&gt;
-      &lt;div class="pagination" data-target="#results" data-replace&gt;
-        &lt;a href="/search?page=1"&gt;1&lt;/a&gt;
-        &lt;a href="/search?page=2"&gt;2&lt;/a&gt;
-        &lt;a href="/search?page=3"&gt;3&lt;/a&gt;
-      &lt;/div&gt;</code></pre>
+      <code-block language="html">
+<!-- Pagination shouldn't add history for each page -->
+<div class="pagination" data-target="#results" data-replace>
+  <a href="/search?page=1">1</a>
+  <a href="/search?page=2">2</a>
+  <a href="/search?page=3">3</a>
+</div>
+</code-block>
       
       <h3>No URL Change (Inline Updates)</h3>
       <p>Use when the update doesn't represent a new "page":</p>
-      <pre><code>&lt;!-- Inline edit doesn't need a URL --&gt;
-      &lt;button data-href="/users/123/edit"
-              data-target="#user-form"&gt;
-        Edit
-      &lt;/button&gt;</code></pre>
+      <code-block language="html">
+<!-- Inline edit doesn't need a URL -->
+<button data-href="/users/123/edit"
+        data-target="#user-form">
+  Edit
+</button>
+</code-block>
       
       <h2>Back/Forward Navigation</h2>
       
@@ -643,20 +649,22 @@
       
       <h2>Example: SPA Navigation</h2>
       
-      <pre><code>&lt;!DOCTYPE html&gt;
-      &lt;html lang="en" data-transitions&gt;
-      &lt;body data-target="#main"&gt;
-        &lt;nav data-push&gt;
-          &lt;a href="/"&gt;Home&lt;/a&gt;
-          &lt;a href="/dashboard"&gt;Dashboard&lt;/a&gt;
-          &lt;a href="/settings"&gt;Settings&lt;/a&gt;
-        &lt;/nav&gt;
-      
-        &lt;main id="main"&gt;
-          &lt;!-- Content here --&gt;
-        &lt;/main&gt;
-      &lt;/body&gt;
-      &lt;/html&gt;</code></pre>
+      <code-block language="html">
+<!DOCTYPE html>
+<html lang="en" data-transitions>
+<body data-target="#main">
+  <nav data-push>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/settings">Settings</a>
+  </nav>
+
+  <main id="main">
+    <!-- Content here -->
+  </main>
+</body>
+</html>
+</code-block>
       
       <p>This gives you:</p>
       <ul>
@@ -670,19 +678,22 @@
       
       <p>Both <code>data-push</code> and <code>data-replace</code> inherit from ancestors:</p>
       
-      <pre><code>&lt;nav data-target="#main" data-push&gt;
-        &lt;!-- All links here will push --&gt;
-        &lt;a href="/home"&gt;Home&lt;/a&gt;
-        &lt;a href="/about"&gt;About&lt;/a&gt;
-      &lt;/nav&gt;
-      
-      &lt;aside data-target="#sidebar"&gt;
-        &lt;!-- These won't push (no data-push inherited) --&gt;
-        &lt;a href="/help"&gt;Help&lt;/a&gt;
-      &lt;/aside&gt;</code></pre>
+      <code-block language="html">
+<nav data-target="#main" data-push>
+  <!-- All links here will push -->
+  <a href="/home">Home</a>
+  <a href="/about">About</a>
+</nav>
+
+<aside data-target="#sidebar">
+  <!-- These won't push (no data-push inherited) -->
+  <a href="/help">Help</a>
+</aside>
+</code-block>
     </article>
   </main>
 
   <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/packages/code-block/dist/code-block.js"></script>
 </body>
 </html>

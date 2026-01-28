@@ -574,21 +574,25 @@
       
       <p>Instead of repeating attributes on every element:</p>
       
-      <pre><code>&lt;!-- Without cascade (verbose) --&gt;
-      &lt;nav&gt;
-        &lt;a href="/" data-target="#main" data-push&gt;Home&lt;/a&gt;
-        &lt;a href="/users" data-target="#main" data-push&gt;Users&lt;/a&gt;
-        &lt;a href="/settings" data-target="#main" data-push&gt;Settings&lt;/a&gt;
-      &lt;/nav&gt;</code></pre>
+<code-block language="html">
+<!-- Without cascade (verbose) -->
+<nav>
+  <a href="/" data-target="#main" data-push>Home</a>
+  <a href="/users" data-target="#main" data-push>Users</a>
+  <a href="/settings" data-target="#main" data-push>Settings</a>
+</nav>
+</code-block>
       
       <p>Set them once on the parent:</p>
       
-      <pre><code>&lt;!-- With cascade (clean) --&gt;
-      &lt;nav data-target="#main" data-push&gt;
-        &lt;a href="/"&gt;Home&lt;/a&gt;
-        &lt;a href="/users"&gt;Users&lt;/a&gt;
-        &lt;a href="/settings"&gt;Settings&lt;/a&gt;
-      &lt;/nav&gt;</code></pre>
+<code-block language="html">
+<!-- With cascade (clean) -->
+<nav data-target="#main" data-push>
+  <a href="/">Home</a>
+  <a href="/users">Users</a>
+  <a href="/settings">Settings</a>
+</nav>
+</code-block>
       
       <h2>How It Works</h2>
       
@@ -606,22 +610,24 @@
       
       <h2>Inheritance Example</h2>
       
-      <pre><code>&lt;html data-swap="inner"&gt;           &lt;!-- Global default --&gt;
-        &lt;body data-target="#main"&gt;       &lt;!-- All descendants target #main --&gt;
-          &lt;nav data-push&gt;                &lt;!-- Nav links push history --&gt;
-            &lt;a href="/"&gt;Home&lt;/a&gt;         &lt;!-- → #main, pushes --&gt;
-            &lt;a href="/users"&gt;Users&lt;/a&gt;   &lt;!-- → #main, pushes --&gt;
-            &lt;a href="/login"
-               data-target="#modal"&gt;     &lt;!-- → #modal (override) --&gt;
-              Login
-            &lt;/a&gt;
-          &lt;/nav&gt;
-      
-          &lt;aside data-target="#sidebar"&gt; &lt;!-- Override for this section --&gt;
-            &lt;a href="/help"&gt;Help&lt;/a&gt;     &lt;!-- → #sidebar --&gt;
-          &lt;/aside&gt;
-        &lt;/body&gt;
-      &lt;/html&gt;</code></pre>
+<code-block language="html">
+<html data-swap="inner">           <!-- Global default -->
+  <body data-target="#main">       <!-- All descendants target #main -->
+    <nav data-push>                <!-- Nav links push history -->
+      <a href="/">Home</a>         <!-- → #main, pushes -->
+      <a href="/users">Users</a>   <!-- → #main, pushes -->
+      <a href="/login"
+         data-target="#modal">     <!-- → #modal (override) -->
+        Login
+      </a>
+    </nav>
+
+    <aside data-target="#sidebar"> <!-- Override for this section -->
+      <a href="/help">Help</a>     <!-- → #sidebar -->
+    </aside>
+  </body>
+</html>
+</code-block>
       
       <h2>Inheritable Attributes</h2>
       
@@ -683,10 +689,12 @@
       
       <p>Use an empty string to break inheritance:</p>
       
-      <pre><code>&lt;nav data-target="#main" data-push&gt;
-        &lt;a href="/dashboard"&gt;Dashboard&lt;/a&gt;  &lt;!-- AJAX --&gt;
-        &lt;a href="/logout" data-target=""&gt;Logout&lt;/a&gt;  &lt;!-- Full page --&gt;
-      &lt;/nav&gt;</code></pre>
+<code-block language="html">
+<nav data-target="#main" data-push>
+  <a href="/dashboard">Dashboard</a>  <!-- AJAX -->
+  <a href="/logout" data-target="">Logout</a>  <!-- Full page -->
+</nav>
+</code-block>
       
       <p>The <code>data-target=""</code> explicitly opts out, making that link behave like a normal link.</p>
       
@@ -711,5 +719,6 @@
   </main>
 
   <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/packages/code-block/dist/code-block.js"></script>
 </body>
 </html>

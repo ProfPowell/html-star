@@ -574,32 +574,36 @@
       
       <p>Include html★ in your HTML file:</p>
       
-      <pre><code>&lt;!DOCTYPE html&gt;
-      &lt;html lang="en"&gt;
-      &lt;head&gt;
-        &lt;title&gt;My html★ App&lt;/title&gt;
-      &lt;/head&gt;
-      &lt;body&gt;
-        &lt;!-- Your content here --&gt;
-      
-        &lt;script src="https://unpkg.com/html-star"&gt;&lt;/script&gt;
-      &lt;/body&gt;
-      &lt;/html&gt;</code></pre>
+<code-block language="html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>My html★ App</title>
+</head>
+<body>
+  <!-- Your content here -->
+
+  <script src="https://unpkg.com/html-star"></script>
+</body>
+</html>
+</code-block>
       
       <h2>Step 2: Create Navigation</h2>
       
       <p>Add a navigation with <code>data-target</code> to specify where content loads:</p>
       
-      <pre><code>&lt;nav data-target="#main" data-push&gt;
-        &lt;a href="/pages/home.html"&gt;Home&lt;/a&gt;
-        &lt;a href="/pages/about.html"&gt;About&lt;/a&gt;
-        &lt;a href="/pages/contact.html"&gt;Contact&lt;/a&gt;
-      &lt;/nav&gt;
-      
-      &lt;main id="main"&gt;
-        &lt;h1&gt;Welcome!&lt;/h1&gt;
-        &lt;p&gt;Click a link above to load content.&lt;/p&gt;
-      &lt;/main&gt;</code></pre>
+<code-block language="html">
+<nav data-target="#main" data-push>
+  <a href="/pages/home.html">Home</a>
+  <a href="/pages/about.html">About</a>
+  <a href="/pages/contact.html">Contact</a>
+</nav>
+
+<main id="main">
+  <h1>Welcome!</h1>
+  <p>Click a link above to load content.</p>
+</main>
+</code-block>
       
       <aside class="callout callout-info" aria-labelledby="whats-happening">
         <p class="callout-title" id="whats-happening">What's happening?</p>
@@ -615,64 +619,74 @@
       <p>Create simple HTML files for each page. No <code>&lt;html&gt;</code> or <code>&lt;head&gt;</code> needed—just the content:</p>
       
       <p><strong>pages/home.html:</strong></p>
-      <pre><code>&lt;h1&gt;Home&lt;/h1&gt;
-      &lt;p&gt;Welcome to our website!&lt;/p&gt;</code></pre>
+<code-block language="html">
+<h1>Home</h1>
+<p>Welcome to our website!</p>
+</code-block>
       
       <p><strong>pages/about.html:</strong></p>
-      <pre><code>&lt;h1&gt;About&lt;/h1&gt;
-      &lt;p&gt;Learn more about us.&lt;/p&gt;</code></pre>
+<code-block language="html">
+<h1>About</h1>
+<p>Learn more about us.</p>
+</code-block>
       
       <h2>Step 4: Add View Transitions (Optional)</h2>
       
       <p>Enable smooth animations by adding <code>data-transitions</code> to your html element:</p>
       
-      <pre><code>&lt;html lang="en" data-transitions&gt;</code></pre>
+<code-block language="html">
+<html lang="en" data-transitions>
+</code-block>
       
       <p>Add some CSS for the transition:</p>
       
-      <pre><code>#main {
-        view-transition-name: main-content;
-      }
-      
-      ::view-transition-old(main-content) {
-        animation: fade-out 0.15s ease-out;
-      }
-      
-      ::view-transition-new(main-content) {
-        animation: fade-in 0.15s ease-in;
-      }
-      
-      @keyframes fade-out {
-        to { opacity: 0; }
-      }
-      
-      @keyframes fade-in {
-        from { opacity: 0; }
-      }</code></pre>
+<code-block language="css">
+#main {
+  view-transition-name: main-content;
+}
+
+::view-transition-old(main-content) {
+  animation: fade-out 0.15s ease-out;
+}
+
+::view-transition-new(main-content) {
+  animation: fade-in 0.15s ease-in;
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+</code-block>
       
       <h2>Complete Example</h2>
       
-      <pre><code>&lt;!DOCTYPE html&gt;
-      &lt;html lang="en" data-transitions&gt;
-      &lt;head&gt;
-        &lt;title&gt;My html★ App&lt;/title&gt;
-        &lt;style&gt;
-          #main { view-transition-name: main; }
-        &lt;/style&gt;
-      &lt;/head&gt;
-      &lt;body&gt;
-        &lt;nav data-target="#main" data-push&gt;
-          &lt;a href="/pages/home.html"&gt;Home&lt;/a&gt;
-          &lt;a href="/pages/about.html"&gt;About&lt;/a&gt;
-        &lt;/nav&gt;
-      
-        &lt;main id="main"&gt;
-          &lt;h1&gt;Welcome&lt;/h1&gt;
-        &lt;/main&gt;
-      
-        &lt;script src="https://unpkg.com/html-star"&gt;&lt;/script&gt;
-      &lt;/body&gt;
-      &lt;/html&gt;</code></pre>
+<code-block language="html">
+<!DOCTYPE html>
+<html lang="en" data-transitions>
+<head>
+  <title>My html★ App</title>
+  <style>
+    #main { view-transition-name: main; }
+  </style>
+</head>
+<body>
+  <nav data-target="#main" data-push>
+    <a href="/pages/home.html">Home</a>
+    <a href="/pages/about.html">About</a>
+  </nav>
+
+  <main id="main">
+    <h1>Welcome</h1>
+  </main>
+
+  <script src="https://unpkg.com/html-star"></script>
+</body>
+</html>
+</code-block>
       
       <h2>Try It Out</h2>
       
@@ -696,5 +710,6 @@
   </main>
 
   <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/packages/code-block/dist/code-block.js"></script>
 </body>
 </html>

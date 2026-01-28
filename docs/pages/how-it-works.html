@@ -620,32 +620,34 @@
       
       <h2>Visual Flow</h2>
       
-      <pre><code>User Click
-          │
-          ▼
-      ┌─────────────────────┐
-      │ 1. Check activation │ ─── Skip if external/download/opt-out
-      └─────────────────────┘
-          │
-          ▼
-      ┌─────────────────────┐
-      │ 2. Resolve attrs    │ ─── Walk up DOM, check meta tags
-      └─────────────────────┘
-          │
-          ▼
-      ┌─────────────────────┐
-      │ 3. Fetch request    │ ─── Set [data-loading]
-      └─────────────────────┘
-          │
-          ▼
-      ┌─────────────────────┐
-      │ 4. Swap content     │ ─── View Transitions if enabled
-      └─────────────────────┘
-          │
-          ▼
-      ┌─────────────────────┐
-      │ 5. Post-swap        │ ─── History, dialog, re-init
-      └─────────────────────┘</code></pre>
+<code-block language="text">
+User Click
+    │
+    ▼
+┌─────────────────────┐
+│ 1. Check activation │ ─── Skip if external/download/opt-out
+└─────────────────────┘
+    │
+    ▼
+┌─────────────────────┐
+│ 2. Resolve attrs    │ ─── Walk up DOM, check meta tags
+└─────────────────────┘
+    │
+    ▼
+┌─────────────────────┐
+│ 3. Fetch request    │ ─── Set [data-loading]
+└─────────────────────┘
+    │
+    ▼
+┌─────────────────────┐
+│ 4. Swap content     │ ─── View Transitions if enabled
+└─────────────────────┘
+    │
+    ▼
+┌─────────────────────┐
+│ 5. Post-swap        │ ─── History, dialog, re-init
+└─────────────────────┘
+</code-block>
       
       <h2>Auto-Initialization</h2>
       
@@ -654,11 +656,14 @@
       <aside class="callout callout-tip" aria-labelledby="manual-initialization">
         <p class="callout-title" id="manual-initialization">Manual Initialization</p>
         <p>If you dynamically add content without html★, you can manually initialize it:</p>
-        <pre><code>htmlstar.init(document.getElementById('new-content'));</code></pre>
+<code-block language="javascript">
+htmlstar.init(document.getElementById('new-content'));
+</code-block>
       </aside>
     </article>
   </main>
 
   <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/packages/code-block/dist/code-block.js"></script>
 </body>
 </html>

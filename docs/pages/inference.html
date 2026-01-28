@@ -647,32 +647,40 @@
       <h2>Examples</h2>
       
       <h3>Links (GET by default)</h3>
-      <pre><code>&lt;!-- Uses href, method is GET --&gt;
-      &lt;a href="/users" data-target="#main"&gt;View Users&lt;/a&gt;</code></pre>
+      <code-block language="html">
+<!-- Uses href, method is GET -->
+<a href="/users" data-target="#main">View Users</a>
+</code-block>
       
       <h3>Forms</h3>
-      <pre><code>&lt;!-- Uses action and method --&gt;
-      &lt;form action="/users" method="post" data-target="#result"&gt;
-        &lt;input name="email" type="email"&gt;
-        &lt;button&gt;Submit&lt;/button&gt;
-      &lt;/form&gt;</code></pre>
+      <code-block language="html">
+<!-- Uses action and method -->
+<form action="/users" method="post" data-target="#result">
+  <input name="email" type="email">
+  <button>Submit</button>
+</form>
+</code-block>
       
       <h3>Custom Methods</h3>
-      <pre><code>&lt;!-- DELETE request --&gt;
-      &lt;button data-href="/users/123"
-              data-method="delete"
-              data-target="#user-row"
-              data-swap="delete"&gt;
-        Delete User
-      &lt;/button&gt;</code></pre>
+      <code-block language="html">
+<!-- DELETE request -->
+<button data-href="/users/123"
+        data-method="delete"
+        data-target="#user-row"
+        data-swap="delete">
+  Delete User
+</button>
+</code-block>
       
       <h3>Non-Link Elements</h3>
-      <pre><code>&lt;!-- Any element can make requests --&gt;
-      &lt;div data-href="/api/status"
-           data-trigger="load"
-           data-target="self"&gt;
-        Loading status...
-      &lt;/div&gt;</code></pre>
+      <code-block language="html">
+<!-- Any element can make requests -->
+<div data-href="/api/status"
+     data-trigger="load"
+     data-target="self">
+  Loading status...
+</div>
+</code-block>
       
       <h2>Skip Rules</h2>
       
@@ -723,5 +731,6 @@
   </main>
 
   <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/packages/code-block/dist/code-block.js"></script>
 </body>
 </html>

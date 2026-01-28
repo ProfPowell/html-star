@@ -629,76 +629,92 @@
       <h2>Examples</h2>
       
       <h3>Inner (Default)</h3>
-      <pre><code>&lt;a href="/page" data-target="#content"&gt;Load&lt;/a&gt;
-      &lt;div id="content"&gt;Old content replaced&lt;/div&gt;</code></pre>
+<code-block language="html">
+<a href="/page" data-target="#content">Load</a>
+<div id="content">Old content replaced</div>
+</code-block>
       
       <h3>Append (Infinite Scroll)</h3>
-      <pre><code>&lt;ul id="feed"&gt;
-        &lt;li&gt;Post 1&lt;/li&gt;
-        &lt;li&gt;Post 2&lt;/li&gt;
-      &lt;/ul&gt;
-      &lt;button data-href="/posts?page=2"
-              data-target="#feed"
-              data-swap="append"&gt;
-        Load More
-      &lt;/button&gt;</code></pre>
+<code-block language="html">
+<ul id="feed">
+  <li>Post 1</li>
+  <li>Post 2</li>
+</ul>
+<button data-href="/posts?page=2"
+        data-target="#feed"
+        data-swap="append">
+  Load More
+</button>
+</code-block>
       
       <h3>Prepend (Notifications)</h3>
-      <pre><code>&lt;ul id="notifications" data-sse="/events" data-swap="prepend"&gt;
-        &lt;!-- New items appear at top --&gt;
-      &lt;/ul&gt;</code></pre>
+<code-block language="html">
+<ul id="notifications" data-sse="/events" data-swap="prepend">
+  <!-- New items appear at top -->
+</ul>
+</code-block>
       
       <h3>Delete</h3>
-      <pre><code>&lt;tr id="user-123"&gt;
-        &lt;td&gt;John Doe&lt;/td&gt;
-        &lt;td&gt;
-          &lt;button data-href="/users/123"
-                  data-method="delete"
-                  data-target="#user-123"
-                  data-swap="delete"&gt;
-            Remove
-          &lt;/button&gt;
-        &lt;/td&gt;
-      &lt;/tr&gt;</code></pre>
+<code-block language="html">
+<tr id="user-123">
+  <td>John Doe</td>
+  <td>
+    <button data-href="/users/123"
+            data-method="delete"
+            data-target="#user-123"
+            data-swap="delete">
+      Remove
+    </button>
+  </td>
+</tr>
+</code-block>
       
       <h2>Fragment Selection</h2>
       
       <p>Use <code>data-select</code> to extract a portion of the response:</p>
       
-      <pre><code>&lt;a href="/full-page"
-         data-target="#sidebar"
-         data-select="#sidebar-content"&gt;
-        Load Sidebar
-      &lt;/a&gt;</code></pre>
+<code-block language="html">
+<a href="/full-page"
+   data-target="#sidebar"
+   data-select="#sidebar-content">
+  Load Sidebar
+</a>
+</code-block>
       
       <p>This fetches <code>/full-page</code> but only inserts the <code>#sidebar-content</code> element from the response.</p>
       
       <h2>Target Options</h2>
       
       <h3>CSS Selector</h3>
-      <pre><code>data-target="#main"
-      data-target=".content-area"
-      data-target="[data-content]"</code></pre>
+<code-block language="html">
+data-target="#main"
+data-target=".content-area"
+data-target="[data-content]"
+</code-block>
       
       <h3>Self</h3>
-      <pre><code>&lt;div data-href="/api/status"
-           data-target="self"
-           data-trigger="load"&gt;
-        Loading...
-      &lt;/div&gt;</code></pre>
+<code-block language="html">
+<div data-href="/api/status"
+     data-target="self"
+     data-trigger="load">
+  Loading...
+</div>
+</code-block>
       
       <h2>Out-of-Band Swaps</h2>
       
       <p>Update multiple elements from a single response using <code>data-oob</code>:</p>
       
-      <pre><code>&lt;!-- In your response HTML --&gt;
-      &lt;div id="notification-count" data-oob data-swap="outer"&gt;
-        &lt;span class="badge"&gt;5&lt;/span&gt;
-      &lt;/div&gt;
-      
-      &lt;div id="main-content"&gt;
-        Main response content here
-      &lt;/div&gt;</code></pre>
+<code-block language="html">
+<!-- In your response HTML -->
+<div id="notification-count" data-oob data-swap="outer">
+  <span class="badge">5</span>
+</div>
+
+<div id="main-content">
+  Main response content here
+</div>
+</code-block>
       
       <p>Elements with <code>data-oob</code> are swapped into matching elements by ID, regardless of the main target.</p>
       
@@ -710,5 +726,6 @@
   </main>
 
   <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/packages/code-block/dist/code-block.js"></script>
 </body>
 </html>

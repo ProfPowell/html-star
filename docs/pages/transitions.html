@@ -574,16 +574,18 @@
       
       <p>View Transitions are enabled by default. To explicitly control them:</p>
       
-      <pre><code>&lt;!-- Enable globally --&gt;
-      &lt;html data-transitions&gt;
-      
-      &lt;!-- Disable for specific section --&gt;
-      &lt;div data-transitions="false"&gt;
-        ...
-      &lt;/div&gt;
-      
-      &lt;!-- Via meta tag --&gt;
-      &lt;meta name="html★:transitions" content="true"&gt;</code></pre>
+      <code-block language="html">
+<!-- Enable globally -->
+<html data-transitions>
+
+<!-- Disable for specific section -->
+<div data-transitions="false">
+  ...
+</div>
+
+<!-- Via meta tag -->
+<meta name="html★:transitions" content="true">
+</code-block>
       
       <h2>How It Works</h2>
       
@@ -601,111 +603,117 @@
       
       <p>Use <code>view-transition-name</code> to identify elements that should animate:</p>
       
-      <pre><code>&lt;style&gt;
-        /* Give the element a transition name */
-        #main {
-          view-transition-name: main-content;
-        }
-      
-        /* Animate the old state (exiting) */
-        ::view-transition-old(main-content) {
-          animation: fade-out 0.2s ease-out;
-        }
-      
-        /* Animate the new state (entering) */
-        ::view-transition-new(main-content) {
-          animation: fade-in 0.2s ease-in;
-        }
-      
-        @keyframes fade-out {
-          to { opacity: 0; }
-        }
-      
-        @keyframes fade-in {
-          from { opacity: 0; }
-        }
-      &lt;/style&gt;</code></pre>
+      <code-block language="css">
+/* Give the element a transition name */
+#main {
+  view-transition-name: main-content;
+}
+
+/* Animate the old state (exiting) */
+::view-transition-old(main-content) {
+  animation: fade-out 0.2s ease-out;
+}
+
+/* Animate the new state (entering) */
+::view-transition-new(main-content) {
+  animation: fade-in 0.2s ease-in;
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+</code-block>
       
       <h2>Animation Examples</h2>
       
       <h3>Slide</h3>
-      <pre><code>::view-transition-old(content) {
-        animation: slide-out 0.2s ease-out;
-      }
-      
-      ::view-transition-new(content) {
-        animation: slide-in 0.2s ease-in;
-      }
-      
-      @keyframes slide-out {
-        to {
-          opacity: 0;
-          transform: translateX(-20px);
-        }
-      }
-      
-      @keyframes slide-in {
-        from {
-          opacity: 0;
-          transform: translateX(20px);
-        }
-      }</code></pre>
+      <code-block language="css">
+::view-transition-old(content) {
+  animation: slide-out 0.2s ease-out;
+}
+
+::view-transition-new(content) {
+  animation: slide-in 0.2s ease-in;
+}
+
+@keyframes slide-out {
+  to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+</code-block>
       
       <h3>Scale</h3>
-      <pre><code>::view-transition-old(content) {
-        animation: scale-out 0.15s ease-out;
-      }
-      
-      ::view-transition-new(content) {
-        animation: scale-in 0.15s ease-in;
-      }
-      
-      @keyframes scale-out {
-        to {
-          opacity: 0;
-          transform: scale(0.95);
-        }
-      }
-      
-      @keyframes scale-in {
-        from {
-          opacity: 0;
-          transform: scale(1.05);
-        }
-      }</code></pre>
+      <code-block language="css">
+::view-transition-old(content) {
+  animation: scale-out 0.15s ease-out;
+}
+
+::view-transition-new(content) {
+  animation: scale-in 0.15s ease-in;
+}
+
+@keyframes scale-out {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+</code-block>
       
       <h3>Crossfade (Simple)</h3>
-      <pre><code>::view-transition-old(content),
-      ::view-transition-new(content) {
-        animation-duration: 0.2s;
-      }
-      
-      /* Default crossfade is built-in! */</code></pre>
+      <code-block language="css">
+::view-transition-old(content),
+::view-transition-new(content) {
+  animation-duration: 0.2s;
+}
+
+/* Default crossfade is built-in! */
+</code-block>
       
       <h2>Multiple Elements</h2>
       
       <p>Different elements can have different transitions:</p>
       
-      <pre><code>&lt;style&gt;
-        header { view-transition-name: header; }
-        main { view-transition-name: main; }
-        aside { view-transition-name: sidebar; }
-      
-        /* Header stays put */
-        ::view-transition-old(header),
-        ::view-transition-new(header) {
-          animation: none;
-        }
-      
-        /* Main content slides */
-        ::view-transition-old(main) {
-          animation: slide-left-out 0.2s;
-        }
-      
-        ::view-transition-new(main) {
-          animation: slide-left-in 0.2s;
-        }
-      &lt;/style&gt;</code></pre>
+      <code-block language="css">
+header { view-transition-name: header; }
+main { view-transition-name: main; }
+aside { view-transition-name: sidebar; }
+
+/* Header stays put */
+::view-transition-old(header),
+::view-transition-new(header) {
+  animation: none;
+}
+
+/* Main content slides */
+::view-transition-old(main) {
+  animation: slide-left-out 0.2s;
+}
+
+::view-transition-new(main) {
+  animation: slide-left-in 0.2s;
+}
+</code-block>
       
       <h2>Browser Support</h2>
       
@@ -745,15 +753,18 @@
       
       <h2>Disabling for Specific Swaps</h2>
       
-      <pre><code>&lt;!-- This swap won't animate --&gt;
-      &lt;button data-href="/api/save"
-              data-target="#status"
-              data-transitions="false"&gt;
-        Save
-      &lt;/button&gt;</code></pre>
+      <code-block language="html">
+<!-- This swap won't animate -->
+<button data-href="/api/save"
+        data-target="#status"
+        data-transitions="false">
+  Save
+</button>
+</code-block>
     </article>
   </main>
 
   <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/packages/code-block/dist/code-block.js"></script>
 </body>
 </html>
