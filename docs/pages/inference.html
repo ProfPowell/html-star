@@ -648,38 +648,38 @@
       
       <h3>Links (GET by default)</h3>
       <code-block language="html">
-<!-- Uses href, method is GET -->
-<a href="/users" data-target="#main">View Users</a>
+&lt;!-- Uses href, method is GET --&gt;
+&lt;a href="/users" data-target="#main"&gt;View Users&lt;/a&gt;
 </code-block>
       
       <h3>Forms</h3>
       <code-block language="html">
-<!-- Uses action and method -->
-<form action="/users" method="post" data-target="#result">
-  <input name="email" type="email">
-  <button>Submit</button>
-</form>
+&lt;!-- Uses action and method --&gt;
+&lt;form action="/users" method="post" data-target="#result"&gt;
+  &lt;input name="email" type="email"&gt;
+  &lt;button&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
 </code-block>
       
       <h3>Custom Methods</h3>
       <code-block language="html">
-<!-- DELETE request -->
-<button data-href="/users/123"
+&lt;!-- DELETE request --&gt;
+&lt;button data-href="/users/123"
         data-method="delete"
         data-target="#user-row"
-        data-swap="delete">
+        data-swap="delete"&gt;
   Delete User
-</button>
+&lt;/button&gt;
 </code-block>
       
       <h3>Non-Link Elements</h3>
       <code-block language="html">
-<!-- Any element can make requests -->
-<div data-href="/api/status"
+&lt;!-- Any element can make requests --&gt;
+&lt;div data-href="/api/status"
      data-trigger="load"
-     data-target="self">
+     data-target="self"&gt;
   Loading status...
-</div>
+&lt;/div&gt;
 </code-block>
       
       <h2>Skip Rules</h2>

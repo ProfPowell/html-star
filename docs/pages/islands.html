@@ -586,45 +586,45 @@
       <p>With html★, islands are defined by where you place your <code>data-*</code> attributes. Static content stays static:</p>
 
 <code-block language="html">
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <title>My Blog</title>
-</head>
-<body>
-  <!-- Static: renders immediately, no JS needed -->
-  <header>
-    <h1>My Blog</h1>
-    <p>Thoughts on web development</p>
-  </header>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;title&gt;My Blog&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Static: renders immediately, no JS needed --&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My Blog&lt;/h1&gt;
+    &lt;p&gt;Thoughts on web development&lt;/p&gt;
+  &lt;/header&gt;
 
-  <!-- Static: main article content -->
-  <article>
-    <h2>Understanding Islands Architecture</h2>
-    <p>Long article content here...</p>
-    <p>More content...</p>
-  </article>
+  &lt;!-- Static: main article content --&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Understanding Islands Architecture&lt;/h2&gt;
+    &lt;p&gt;Long article content here...&lt;/p&gt;
+    &lt;p&gt;More content...&lt;/p&gt;
+  &lt;/article&gt;
 
-  <!-- ISLAND: Interactive comments section -->
-  <section id="comments" data-target="#comments" data-swap="inner">
-    <h3>Comments</h3>
-    <form action="/api/comments" method="post">
-      <textarea name="comment"></textarea>
-      <button>Post Comment</button>
-    </form>
-    <div id="comment-list">
-      <!-- Comments load here -->
-    </div>
-  </section>
+  &lt;!-- ISLAND: Interactive comments section --&gt;
+  &lt;section id="comments" data-target="#comments" data-swap="inner"&gt;
+    &lt;h3&gt;Comments&lt;/h3&gt;
+    &lt;form action="/api/comments" method="post"&gt;
+      &lt;textarea name="comment"&gt;&lt;/textarea&gt;
+      &lt;button&gt;Post Comment&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;div id="comment-list"&gt;
+      &lt;!-- Comments load here --&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
 
-  <!-- Static: footer -->
-  <footer>
-    <p>Copyright 2024</p>
-  </footer>
+  &lt;!-- Static: footer --&gt;
+  &lt;footer&gt;
+    &lt;p&gt;Copyright 2024&lt;/p&gt;
+  &lt;/footer&gt;
 
-  <script src="https://unpkg.com/html-star"></script>
-</body>
-</html>
+  &lt;script src="https://unpkg.com/html-star"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
 </code-block>
 
       <p>In this example, the header, article, and footer are completely static. Only the comments section has html★ attributes, making it the only "island" of interactivity.</p>
@@ -634,48 +634,48 @@
       <p>A typical e-commerce product page might have several independent islands:</p>
 
 <code-block language="html">
-<body>
-  <!-- Static: Product info -->
-  <main>
-    <h1>Premium Widget</h1>
-    <p>The finest widget money can buy.</p>
-    <p class="price">$99.99</p>
-  </main>
+&lt;body&gt;
+  &lt;!-- Static: Product info --&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Premium Widget&lt;/h1&gt;
+    &lt;p&gt;The finest widget money can buy.&lt;/p&gt;
+    &lt;p class="price"&gt;$99.99&lt;/p&gt;
+  &lt;/main&gt;
 
-  <!-- ISLAND 1: Add to cart -->
-  <form action="/cart/add" method="post"
-        data-target="#cart-status" data-swap="inner">
-    <input type="hidden" name="product_id" value="123">
-    <button>Add to Cart</button>
-  </form>
-  <div id="cart-status"></div>
+  &lt;!-- ISLAND 1: Add to cart --&gt;
+  &lt;form action="/cart/add" method="post"
+        data-target="#cart-status" data-swap="inner"&gt;
+    &lt;input type="hidden" name="product_id" value="123"&gt;
+    &lt;button&gt;Add to Cart&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;div id="cart-status"&gt;&lt;/div&gt;
 
-  <!-- Static: Product description -->
-  <section>
-    <h2>Description</h2>
-    <p>Detailed product description...</p>
-  </section>
+  &lt;!-- Static: Product description --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Description&lt;/h2&gt;
+    &lt;p&gt;Detailed product description...&lt;/p&gt;
+  &lt;/section&gt;
 
-  <!-- ISLAND 2: Live inventory -->
-  <div data-sse="/api/inventory/123" data-target="#stock">
-    <p id="stock">Checking availability...</p>
-  </div>
+  &lt;!-- ISLAND 2: Live inventory --&gt;
+  &lt;div data-sse="/api/inventory/123" data-target="#stock"&gt;
+    &lt;p id="stock"&gt;Checking availability...&lt;/p&gt;
+  &lt;/div&gt;
 
-  <!-- ISLAND 3: Reviews with load more -->
-  <section id="reviews">
-    <h2>Reviews</h2>
-    <div id="review-list">
-      <!-- Initial reviews -->
-    </div>
-    <button data-get="/api/reviews?page=2"
+  &lt;!-- ISLAND 3: Reviews with load more --&gt;
+  &lt;section id="reviews"&gt;
+    &lt;h2&gt;Reviews&lt;/h2&gt;
+    &lt;div id="review-list"&gt;
+      &lt;!-- Initial reviews --&gt;
+    &lt;/div&gt;
+    &lt;button data-get="/api/reviews?page=2"
             data-target="#review-list"
-            data-swap="append">
+            data-swap="append"&gt;
       Load More
-    </button>
-  </section>
+    &lt;/button&gt;
+  &lt;/section&gt;
 
-  <script src="https://unpkg.com/html-star"></script>
-</body>
+  &lt;script src="https://unpkg.com/html-star"&gt;&lt;/script&gt;
+&lt;/body&gt;
 </code-block>
 
       <h2>Benefits</h2>
@@ -731,15 +731,15 @@
       <h2>Comparison: Traditional vs html★ Islands</h2>
 
 <code-block language="html">
-<!-- Traditional islands framework -->
-<ArticleContent />          <!-- Static component -->
-<CommentSection client:load />  <!-- Interactive island -->
-<Newsletter client:idle />   <!-- Lazy island -->
+&lt;!-- Traditional islands framework --&gt;
+&lt;ArticleContent /&gt;          &lt;!-- Static component --&gt;
+&lt;CommentSection client:load /&gt;  &lt;!-- Interactive island --&gt;
+&lt;Newsletter client:idle /&gt;   &lt;!-- Lazy island --&gt;
 
-<!-- html★ islands -->
-<article>...</article>      <!-- Just HTML -->
-<section data-target="...">  <!-- Add attribute = island -->
-<form data-target="...">     <!-- Another island -->
+&lt;!-- html★ islands --&gt;
+&lt;article&gt;...&lt;/article&gt;      &lt;!-- Just HTML --&gt;
+&lt;section data-target="..."&gt;  &lt;!-- Add attribute = island --&gt;
+&lt;form data-target="..."&gt;     &lt;!-- Another island --&gt;
 </code-block>
 
       <aside class="callout callout-tip" aria-labelledby="islands-tip">

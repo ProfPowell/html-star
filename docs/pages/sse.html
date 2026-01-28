@@ -575,11 +575,11 @@
       <p>Use <code>data-sse</code> to connect to an SSE endpoint:</p>
       
 <code-block language="html">
-<ul id="notifications"
+&lt;ul id="notifications"
     data-sse="/events"
-    data-swap="prepend">
-  <!-- New notifications appear here -->
-</ul>
+    data-swap="prepend"&gt;
+  &lt;!-- New notifications appear here --&gt;
+&lt;/ul&gt;
 </code-block>
       
       <p>When messages arrive, they're swapped into the element using the specified strategy.</p>
@@ -610,19 +610,19 @@ app.get('/events', (req, res) => {
       <p>Handle specific event types with <code>data-sse-events</code>:</p>
       
 <code-block language="html">
-<div data-sse="/events"
+&lt;div data-sse="/events"
      data-sse-events="message,notification,alert"
-     data-swap="prepend">
-</div>
+     data-swap="prepend"&gt;
+&lt;/div&gt;
 </code-block>
       
       <p>Server sends:</p>
 <code-block language="text">
 event: notification
-data: <div class="notification">You have a new message</div>
+data: &lt;div class="notification"&gt;You have a new message&lt;/div&gt;
 
 event: alert
-data: <div class="alert">System maintenance in 5 minutes</div>
+data: &lt;div class="alert"&gt;System maintenance in 5 minutes&lt;/div&gt;
 </code-block>
       
       <h2>SSE State Attributes</h2>
@@ -665,11 +665,11 @@ data: <div class="alert">System maintenance in 5 minutes</div>
       <p>For servers that don't support SSE, use polling:</p>
       
 <code-block language="html">
-<div data-href="/api/status"
+&lt;div data-href="/api/status"
      data-poll="5s"
-     data-target="self">
+     data-target="self"&gt;
   Loading status...
-</div>
+&lt;/div&gt;
 </code-block>
       
       <p>Supported intervals:</p>
@@ -698,23 +698,23 @@ htmlstar.stopPolling(element);
       <h2>Live Dashboard Example</h2>
       
 <code-block language="html">
-<div class="dashboard">
-  <!-- Live stats via polling -->
-  <div class="stats"
+&lt;div class="dashboard"&gt;
+  &lt;!-- Live stats via polling --&gt;
+  &lt;div class="stats"
        data-href="/api/stats"
        data-poll="30s"
-       data-target="self">
+       data-target="self"&gt;
     Loading stats...
-  </div>
+  &lt;/div&gt;
 
-  <!-- Live activity feed via SSE -->
-  <div class="activity">
-    <h3>Live Activity</h3>
-    <ul data-sse="/activity/stream" data-swap="prepend">
-      <!-- Events appear here -->
-    </ul>
-  </div>
-</div>
+  &lt;!-- Live activity feed via SSE --&gt;
+  &lt;div class="activity"&gt;
+    &lt;h3&gt;Live Activity&lt;/h3&gt;
+    &lt;ul data-sse="/activity/stream" data-swap="prepend"&gt;
+      &lt;!-- Events appear here --&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 </code-block>
       
       <aside class="callout callout-tip" aria-labelledby="sse-vs-polling">

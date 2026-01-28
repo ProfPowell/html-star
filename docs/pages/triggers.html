@@ -647,49 +647,49 @@
       
       <h3>Live Search (input)</h3>
 <code-block language="html">
-<input type="search"
+&lt;input type="search"
        name="q"
        data-href="/search"
        data-target="#results"
        data-trigger="input"
-       data-include="self">
-<div id="results"></div>
+       data-include="self"&gt;
+&lt;div id="results"&gt;&lt;/div&gt;
 </code-block>
       
       <p>Fires on each keystroke, debounced by 300ms (configurable).</p>
       
       <h3>Filter Select (change)</h3>
 <code-block language="html">
-<select name="category"
+&lt;select name="category"
         data-href="/products"
         data-target="#products"
         data-trigger="change"
-        data-include="self">
-  <option value="all">All</option>
-  <option value="electronics">Electronics</option>
-  <option value="books">Books</option>
-</select>
+        data-include="self"&gt;
+  &lt;option value="all"&gt;All&lt;/option&gt;
+  &lt;option value="electronics"&gt;Electronics&lt;/option&gt;
+  &lt;option value="books"&gt;Books&lt;/option&gt;
+&lt;/select&gt;
 </code-block>
       
       <h3>Infinite Scroll (visible)</h3>
 <code-block language="html">
-<div data-href="/posts?page=2"
+&lt;div data-href="/posts?page=2"
      data-trigger="visible"
      data-target="#feed"
-     data-swap="beforeend">
+     data-swap="beforeend"&gt;
   Loading more...
-</div>
+&lt;/div&gt;
 </code-block>
       
       <p>Uses IntersectionObserver. Fires once when element becomes visible.</p>
       
       <h3>Load on Init (load)</h3>
 <code-block language="html">
-<div data-href="/api/status"
+&lt;div data-href="/api/status"
      data-trigger="load"
-     data-target="self">
+     data-target="self"&gt;
   Loading status...
-</div>
+&lt;/div&gt;
 </code-block>
       
       <p>Fires immediately when html★ initializes.</p>
@@ -699,14 +699,14 @@
       <p>Use <code>data-include</code> to include input values in the request:</p>
       
 <code-block language="html">
-<!-- Include self -->
-<input name="q" data-include="self">
+&lt;!-- Include self --&gt;
+&lt;input name="q" data-include="self"&gt;
 
-<!-- Include by selector -->
-<button data-include="#filters input">Apply</button>
+&lt;!-- Include by selector --&gt;
+&lt;button data-include="#filters input"&gt;Apply&lt;/button&gt;
 
-<!-- Include entire form -->
-<button data-include="form">Submit</button>
+&lt;!-- Include entire form --&gt;
+&lt;button data-include="form"&gt;Submit&lt;/button&gt;
 </code-block>
       
       <h2>Debounce Configuration</h2>
@@ -714,11 +714,11 @@
       <p>The default debounce for <code>input</code> trigger is 300ms. Override it:</p>
       
 <code-block language="html">
-<!-- Via data attribute (element level) -->
-<input data-trigger="input" data-debounce="500">
+&lt;!-- Via data attribute (element level) --&gt;
+&lt;input data-trigger="input" data-debounce="500"&gt;
 
-<!-- Via meta tag (global) -->
-<meta name="html★:debounce" content="200">
+&lt;!-- Via meta tag (global) --&gt;
+&lt;meta name="html★:debounce" content="200"&gt;
 </code-block>
       
       <aside class="callout callout-warning" aria-labelledby="note-on-trigger-inheritance">
