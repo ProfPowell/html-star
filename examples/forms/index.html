@@ -1,258 +1,171 @@
 <!doctype html>
-<html lang="en" data-transitions>
+<html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Forms - html★ Example</title>
+  <link rel="stylesheet" href="/node_modules/vanilla-breeze/dist/cdn/vanilla-breeze.css">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      line-height: 1.6;
-      color: #333;
-      background: #f5f5f5;
-      padding: 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: var(--size-xl);
     }
 
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
+    header {
+      margin-bottom: var(--size-2xl);
     }
 
     header h1 {
-      color: #2563eb;
-      margin-bottom: 10px;
+      color: var(--color-primary);
+      margin-bottom: var(--size-s);
     }
 
     .subtitle {
-      color: #6b7280;
-      margin-bottom: 30px;
+      color: var(--color-text-muted);
+      font-size: var(--text-lg);
     }
 
-    .card {
-      background: white;
-      border-radius: 8px;
-      padding: 25px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      margin-bottom: 20px;
+    section {
+      margin-bottom: var(--size-3xl);
     }
 
-    .card h2 {
-      font-size: 1.2rem;
-      margin-bottom: 20px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e5e7eb;
+    section h2 {
+      margin-bottom: var(--size-m);
+      color: var(--color-text);
     }
 
-    .card-description {
-      margin-bottom: 15px;
-      color: #6b7280;
-      font-size: 0.9rem;
+    section > p {
+      margin-bottom: var(--size-l);
+      color: var(--color-text-muted);
     }
 
-    .form-group {
-      margin-bottom: 20px;
+    browser-window {
+      margin-bottom: var(--size-l);
     }
 
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      border: 0;
+    .feature-list {
+      background: var(--color-surface-raised);
+      padding: var(--size-l);
+      border-radius: var(--radius-m);
+      margin-top: var(--size-l);
     }
 
-    .subscribe-form {
-      display: flex;
-      gap: 10px;
+    .feature-list h3 {
+      margin-bottom: var(--size-s);
+      font-size: var(--text-base);
     }
 
-    .subscribe-form input {
-      flex: 1;
+    .feature-list ul {
+      margin: 0;
+      padding-left: var(--size-l);
     }
 
-    output {
-      display: block;
-      margin-top: 15px;
+    .feature-list li {
+      margin-bottom: var(--size-xs);
     }
 
-    .card ul {
-      margin-left: 20px;
-      margin-bottom: 15px;
-    }
-
-    .note {
-      margin-top: 15px;
-      color: #6b7280;
-      font-size: 0.9rem;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: 500;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #d1d5db;
-      border-radius: 4px;
-      font-size: 1rem;
-    }
-
-    input:focus,
-    textarea:focus {
-      outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-    }
-
-    button {
-      background: #2563eb;
-      color: white;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-
-    button:hover {
-      background: #1d4ed8;
-    }
-
-    button:disabled,
-    button[data-loading] {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    /* Loading state */
-    form[data-loading] {
-      opacity: 0.7;
-      pointer-events: none;
-    }
-
-    /* Result messages */
-    #result {
-      margin-top: 15px;
-    }
-
-    .success {
-      background: #d1fae5;
-      color: #065f46;
-      padding: 15px;
-      border-radius: 4px;
-      border: 1px solid #6ee7b7;
-    }
-
-    .error {
-      background: #fee2e2;
-      color: #991b1b;
-      padding: 15px;
-      border-radius: 4px;
-      border: 1px solid #fca5a5;
-    }
-
-    /* Persisted indicator */
-    .persist-indicator {
-      font-size: 0.8rem;
-      color: #6b7280;
-      margin-top: 5px;
-    }
-
-    code {
-      background: #f3f4f6;
+    .feature-list code {
+      background: var(--color-surface);
       padding: 2px 6px;
-      border-radius: 3px;
+      border-radius: var(--radius-s);
       font-size: 0.9em;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: var(--size-l);
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <h1>Form Handling</h1>
-      <p class="subtitle">html★ form submission with validation feedback and draft persistence</p>
-    </header>
+  <a href="/docs/" class="back-link">&larr; Back to Documentation</a>
 
-    <!-- Contact Form with persistence -->
-    <article class="card">
-      <h2>Contact Form (with draft saving)</h2>
-      <p class="card-description">
-        Your input is automatically saved to localStorage. Try typing, then refresh the page!
+  <header>
+    <h1>Form Handling</h1>
+    <p class="subtitle">AJAX form submission with validation feedback and draft persistence</p>
+  </header>
+
+  <main>
+    <!-- Contact Form Section -->
+    <section>
+      <h2>Contact Form with Draft Saving</h2>
+      <p>
+        This form demonstrates html★'s persistence feature. As you type, your input
+        is automatically saved to localStorage. Try filling in some fields, then
+        refresh the page &mdash; your draft will still be there!
       </p>
 
-      <form action="/examples/forms/api/contact.html" method="get" data-target="#contact-result" data-disable>
-        <p class="form-group">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" required
-                 data-persist="contact-name"/>
-          <small class="persist-indicator">Auto-saved as draft</small>
-        </p>
+      <browser-window
+        src="demos/contact-form.html"
+        url="https://example.com/contact"
+        title="Contact Form"
+        style="height: 450px;">
+      </browser-window>
 
-        <p class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required
-                 data-persist="contact-email"/>
-          <small class="persist-indicator">Auto-saved as draft</small>
-        </p>
+      <div class="feature-list">
+        <h3>html★ Features Used</h3>
+        <ul>
+          <li><code>data-target="#contact-result"</code> &mdash; Specifies where to inject the server response</li>
+          <li><code>data-disable</code> &mdash; Disables the form during submission to prevent double-submit</li>
+          <li><code>data-persist="key"</code> &mdash; Auto-saves input values to localStorage under the given key</li>
+        </ul>
+      </div>
+    </section>
 
-        <p class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" required
-                    data-persist="contact-message"></textarea>
-          <small class="persist-indicator">Auto-saved as draft</small>
-        </p>
-
-        <button type="submit">Send Message</button>
-      </form>
-
-      <output id="contact-result"></output>
-    </article>
-
-    <!-- Subscribe Form -->
-    <article class="card">
+    <!-- Subscribe Form Section -->
+    <section>
       <h2>Newsletter Subscription</h2>
-      <p class="card-description">
-        Simple form with inline result display.
+      <p>
+        A minimal inline form showing how html★ handles simple form submissions.
+        The response replaces the content inside the output element.
       </p>
 
-      <form action="/examples/forms/api/subscribe.html" method="get" data-target="#subscribe-result" data-swap="inner" class="subscribe-form">
-        <label for="subscribe-email" class="visually-hidden">Email address</label>
-        <input type="email" id="subscribe-email" name="email" placeholder="your@email.com" required/>
-        <button type="submit">Subscribe</button>
-      </form>
+      <browser-window
+        src="demos/subscribe-form.html"
+        url="https://example.com/subscribe"
+        title="Subscribe Form"
+        style="height: 200px;">
+      </browser-window>
 
-      <output id="subscribe-result"></output>
-    </article>
+      <div class="feature-list">
+        <h3>html★ Features Used</h3>
+        <ul>
+          <li><code>data-target="#subscribe-result"</code> &mdash; Target element for the response</li>
+          <li><code>data-swap="inner"</code> &mdash; Replace innerHTML (default behavior)</li>
+        </ul>
+      </div>
+    </section>
 
-    <!-- Code explanation -->
-    <aside class="card">
-      <h2>How it works</h2>
-      <p>The contact form uses these html★ features:</p>
-      <ul>
-        <li><code>data-target="#contact-result"</code> — Where to show the response</li>
-        <li><code>data-disable</code> — Disable form during submission</li>
-        <li><code>data-persist="key"</code> — Auto-save input values to localStorage</li>
-      </ul>
-      <p class="note">
-        Note: This demo requires the dev server to handle form submissions.
+    <!-- How It Works -->
+    <section>
+      <h2>How Form Handling Works</h2>
+      <p>
+        html★ intercepts form submissions and converts them to AJAX requests.
+        The response HTML is injected into the target element, enabling
+        partial page updates without full reloads.
       </p>
-    </aside>
+
+      <div class="feature-list">
+        <h3>Key Concepts</h3>
+        <ul>
+          <li><strong>Progressive Enhancement</strong> &mdash; Forms work without JavaScript; html★ enhances them</li>
+          <li><strong>URL Inference</strong> &mdash; The form's <code>action</code> attribute becomes the request URL</li>
+          <li><strong>Method Inference</strong> &mdash; The form's <code>method</code> attribute sets GET or POST</li>
+          <li><strong>Loading States</strong> &mdash; The <code>[data-loading]</code> attribute is added during requests</li>
+        </ul>
+      </div>
+    </section>
   </main>
 
+  <script type="module" src="/node_modules/@profpowell/browser-window/dist/browser-window.js"></script>
+  <script type="module" src="/node_modules/vanilla-breeze/dist/cdn/vanilla-breeze.js"></script>
   <script type="module" src="/dist/html-star.js"></script>
 </body>
 </html>
