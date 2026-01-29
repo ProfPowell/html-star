@@ -295,7 +295,9 @@ export default defineConfig({
 
   server: {
     port: 3005,
+    host: true,
     open: '/docs/',
+    allowedHosts: ['html-star.test'],
   },
 
   build: {
