@@ -39,7 +39,7 @@
     "@profpowell/browser-window": "github:ProfPowell/browser-window",
     "@profpowell/code-block": "github:ProfPowell/code-block",
     "jsdom": "^27.4.0",
-    "vanilla-breeze": "github:ProfPowell/vanilla-breeze",
+    "vanilla-breeze": "file:../vanilla-breeze",
     "vite": "^6.0.0",
     "vitest": "^4.0.16"
   }
