@@ -10,8 +10,8 @@
  * - load (immediate on init)
  */
 
-import { resolve, DEFAULTS } from './cascade.js';
-import { handleRequest, getURL } from './request.js';
+import { resolve, DEFAULTS, hasAttr } from './cascade.js';
+import { handleRequest, getURL, shouldSkip } from './request.js';
 
 // Track initialized elements to avoid double-binding
 const INIT_KEY = '_htmlstar';
@@ -59,6 +59,8 @@ export function throttle(fn, ms) {
 /**
  * Initialize click handlers for implicit links and buttons
  *
+ * Supports data-instant attribute for mousedown navigation (feels ~100ms faster)
+ *
  * @param {HTMLElement|Document} root - Root element to search within
  * @param {Function} onInit - Callback for reinitializing new content
  */
@@ -74,7 +76,30 @@ export function initClickTriggers(root, onInit) {
     const target = resolve(el, 'target');
     if (!target) continue;
 
-    el.addEventListener('click', e => handleRequest(el, e, onInit));
+    // Check for instant mode (mousedown instead of click)
+    if (hasAttr(el, 'instant')) {
+      let handled = false;
+
+      el.addEventListener('mousedown', e => {
+        if (e.button !== 0) return; // Left click only
+        const url = getURL(el);
+        if (shouldSkip(el, url)) return;
+        handled = true;
+        handleRequest(el, e, onInit);
+      });
+
+      // Prevent click from firing after mousedown navigation
+      el.addEventListener('click', e => {
+        if (handled) {
+          handled = false;
+          e.preventDefault();
+          return;
+        }
+        handleRequest(el, e, onInit);
+      });
+    } else {
+      el.addEventListener('click', e => handleRequest(el, e, onInit));
+    }
   }
 }
 

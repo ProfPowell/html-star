@@ -1,0 +1,51 @@
+---
+import ExampleLayout from '../../layouts/ExampleLayout.astro';
+---
+<ExampleLayout
+  title="Infinite Scroll"
+  description="Load more content as you scroll"
+>
+  <section class="example-section">
+    <h2>Social Feed Demo</h2>
+    <p>
+      This example demonstrates infinite scrolling using the <code>visible</code> trigger.
+      When the "load more" element comes into view, html★ automatically fetches the next page.
+    </p>
+
+    <browser-window
+      src="/examples/infinite-scroll/demos/scroll-demo.html"
+      url="https://example.com/feed"
+      title="Infinite Scroll Feed"
+      style="height: 550px;">
+    </browser-window>
+
+    <div class="feature-list">
+      <h3>html★ Features Used</h3>
+      <ul>
+        <li><code>data-trigger="visible"</code> &mdash; Fires when the element scrolls into view</li>
+        <li><code>data-target="self"</code> &mdash; Replace this element with the response</li>
+        <li><code>data-swap="outer"</code> &mdash; Replace the entire element (not just innerHTML)</li>
+        <li><code>data-href="/api/posts?page=N"</code> &mdash; Paginated endpoint</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="example-section">
+    <h2>How It Works</h2>
+    <p>
+      The "load more" sentinel element uses <code>data-trigger="visible"</code> to detect
+      when it enters the viewport. The response includes new posts plus a new sentinel
+      for the next page, creating a seamless infinite scroll experience.
+    </p>
+
+    <div class="feature-list">
+      <h3>Key Concepts</h3>
+      <ul>
+        <li><strong>Intersection Observer</strong> &mdash; html★ uses native browser APIs for scroll detection</li>
+        <li><strong>Self-Replacing Pattern</strong> &mdash; The sentinel replaces itself with new content + next sentinel</li>
+        <li><strong>No JavaScript Loop</strong> &mdash; Each page response contains the trigger for the next</li>
+        <li><strong>Graceful End</strong> &mdash; When content ends, don't include a new sentinel</li>
+      </ul>
+    </div>
+  </section>
+</ExampleLayout>

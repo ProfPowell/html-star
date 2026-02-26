@@ -1,6 +1,6 @@
 {
   "name": "html-star",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A platform-native hypermedia framework for modern browsers",
   "type": "module",
   "main": "dist/html-star.umd.cjs",
@@ -16,7 +16,7 @@
     "src"
   ],
   "scripts": {
-    "dev": "vite",
+    "dev": "npm run dev --prefix site",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",

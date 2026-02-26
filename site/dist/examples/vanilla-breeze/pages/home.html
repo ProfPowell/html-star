@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <section id="main-content" data-layout="stack" data-gap="l">
+    <header data-layout="stack" data-gap="2xs">
+      <h2>Home</h2>
+      <p>Welcome to our html★ + Vanilla Breeze demo site.</p>
+    </header>
+
+    <semantic-card>
+      <header><h3>Featured Content</h3></header>
+      <section data-layout="stack" data-gap="m">
+        <p>This content was loaded dynamically via html★ without writing any JavaScript!</p>
+        <p>The navigation links cascade their attributes to handle:</p>
+        <ul data-layout="stack" data-gap="xs">
+          <li><code>data-push</code> - Updates browser history for back/forward navigation</li>
+          <li><code>data-target</code> - Specifies where to swap content</li>
+          <li><code>data-select</code> - Extracts only the needed fragment from responses</li>
+        </ul>
+      </section>
+    </semantic-card>
+
+    <semantic-card>
+      <header><h3>Why html★?</h3></header>
+      <section data-layout="stack" data-gap="m">
+        <p>html★ brings hypermedia patterns to modern web development:</p>
+        <section data-layout="grid" data-min="200px" data-gap="m">
+          <div data-layout="stack" data-gap="2xs">
+            <strong>No Build Step</strong>
+            <p>Works with plain HTML files</p>
+          </div>
+          <div data-layout="stack" data-gap="2xs">
+            <strong>Progressive Enhancement</strong>
+            <p>Works without JavaScript too</p>
+          </div>
+          <div data-layout="stack" data-gap="2xs">
+            <strong>Declarative</strong>
+            <p>All behavior via data attributes</p>
+          </div>
+          <div data-layout="stack" data-gap="2xs">
+            <strong>Lightweight</strong>
+            <p>~5KB minified + gzipped</p>
+          </div>
+        </section>
+      </section>
+    </semantic-card>
+  </section>
+</body>
+</html>

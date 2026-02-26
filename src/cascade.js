@@ -5,6 +5,8 @@
  * Children inherit from ancestors; explicit attributes override.
  */
 
+import { getConfigForElement } from './config.js';
+
 // Built-in defaults
 export const DEFAULTS = {
   swap: 'inner',
@@ -22,7 +24,10 @@ const INHERITABLE = new Set([
   'confirm',
   'transitions',
   'prefetch',
-  'cache'
+  'cache',
+  'cacheStorage',
+  'sendHeaders',
+  'instant'
 ]);
 
 /**
@@ -38,11 +43,9 @@ function toCamelCase(str) {
  *
  * Priority (lowest to highest):
  * 1. Built-in defaults
- * 2. <meta name="htmlstar:*"> tags
- * 3. <html data-*> attributes
- * 4. <body data-*> attributes
- * 5. Ancestor data-* (nearest wins)
- * 6. Element's own data-*
+ * 2. <meta name="htmlstar:*"> + JSON config defaults/selectors
+ * 3. <html>/<body>/ancestor data-* (nearest wins)
+ * 4. Element's own data-*
  *
  * @param {HTMLElement} el - Starting element
  * @param {string} attr - Attribute name (without data- prefix, kebab-case ok)
@@ -57,6 +60,8 @@ export function resolve(el, attr) {
     if (el.dataset && el.dataset[camelAttr] !== undefined) {
       return el.dataset[camelAttr];
     }
+    const configValue = getConfigForElement(el, attr);
+    if (configValue !== undefined) return configValue;
     return DEFAULTS[camelAttr] ?? DEFAULTS[attr] ?? null;
   }
 
@@ -69,17 +74,9 @@ export function resolve(el, attr) {
     node = node.parentElement;
   }
 
-  // Check <html> element
-  const html = document.documentElement;
-  if (html && html.dataset && html.dataset[camelAttr] !== undefined) {
-    return html.dataset[camelAttr];
-  }
-
-  // Check <meta name="htmlstar:attr"> tags
-  const meta = document.querySelector(`meta[name="htmlstar:${attr}"]`);
-  if (meta) {
-    return meta.getAttribute('content');
-  }
+  // Check config defaults/selectors (meta + JSON config)
+  const configValue = getConfigForElement(el, attr);
+  if (configValue !== undefined) return configValue;
 
   // Return default or null
   return DEFAULTS[camelAttr] ?? DEFAULTS[attr] ?? null;
@@ -115,7 +112,7 @@ export function resolveAll(el) {
     'trigger', 'select', 'persist', 'persistScope',
     'href', 'method', 'headers', 'include',
     'sse', 'poll', 'oob', 'disable',
-    'prefetch', 'cache'
+    'prefetch', 'cache', 'sendHeaders', 'instant'
   ];
 
   const result = {};

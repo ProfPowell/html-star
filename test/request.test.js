@@ -1,5 +1,15 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { getURL, getMethod, shouldSkip, swap, extractFragment } from '../src/request.js';
+import {
+  getURL,
+  getMethod,
+  shouldSkip,
+  swap,
+  extractFragment,
+  handleRequest,
+  registerSwapStrategy,
+  unregisterSwapStrategy
+} from '../src/request.js';
+import { setInCache, clearCache } from '../src/cache.js';
 
 describe('request.js', () => {
   let container;
@@ -11,6 +21,8 @@ describe('request.js', () => {
 
   afterEach(() => {
     container.remove();
+    vi.restoreAllMocks();
+    clearCache();
   });
 
   describe('getURL()', () => {
@@ -84,6 +96,20 @@ describe('request.js', () => {
       expect(shouldSkip(el, '#section')).toBe(true);
     });
 
+    it('should not skip anchor links when search differs', () => {
+      window.history.replaceState({}, '', '/page?tab=1');
+      container.innerHTML = '<a href="/page?tab=2#section" data-target="#main">Link</a>';
+      const el = container.querySelector('a');
+      expect(shouldSkip(el, '/page?tab=2#section')).toBe(false);
+    });
+
+    it('should skip anchor links when pathname and search match', () => {
+      window.history.replaceState({}, '', '/page?tab=1');
+      container.innerHTML = '<a href="/page?tab=1#section" data-target="#main">Link</a>';
+      const el = container.querySelector('a');
+      expect(shouldSkip(el, '/page?tab=1#section')).toBe(true);
+    });
+
     it('should skip download links', () => {
       container.innerHTML = '<a href="/file.pdf" download data-target="#main">Download</a>';
       const el = container.querySelector('a');
@@ -106,6 +132,18 @@ describe('request.js', () => {
       container.innerHTML = '<div data-target="#main">Div</div>';
       const el = container.querySelector('div');
       expect(shouldSkip(el, null)).toBe(true);
+    });
+
+    it('should skip non-GET without form or include', () => {
+      container.innerHTML = '<a href="/delete" data-target="#main" data-method="delete">Delete</a>';
+      const el = container.querySelector('a');
+      expect(shouldSkip(el, '/delete')).toBe(true);
+    });
+
+    it('should not skip non-GET with include', () => {
+      container.innerHTML = '<a href="/delete" data-target="#main" data-method="delete" data-include="self">Delete</a>';
+      const el = container.querySelector('a');
+      expect(shouldSkip(el, '/delete')).toBe(false);
     });
 
     it('should not skip valid internal URLs', () => {
@@ -192,6 +230,21 @@ describe('request.js', () => {
 
       expect(target.innerHTML).toBe('Original');
     });
+
+    it('should use custom swap strategy when registered', async () => {
+      container.innerHTML = '<div id="target">Original</div>';
+      const target = container.querySelector('#target');
+
+      registerSwapStrategy('custom', (el, html) => {
+        el.dataset.custom = html;
+      });
+
+      await swap(target, 'Custom Content', 'custom');
+
+      expect(target.dataset.custom).toBe('Custom Content');
+
+      unregisterSwapStrategy('custom');
+    });
   });
 
   describe('extractFragment()', () => {
@@ -215,6 +268,203 @@ describe('request.js', () => {
       const result = extractFragment(html, null);
 
       expect(result).toBe(html);
+    });
+  });
+
+  describe('handleRequest()', () => {
+    it('should dispatch request lifecycle events and manage aria', async () => {
+      container.innerHTML = `
+        <a href="/test" data-target="#main" data-disable>Link</a>
+        <div id="main"></div>
+      `;
+      const el = container.querySelector('a');
+      const target = container.querySelector('#main');
+
+      const events = [];
+      el.addEventListener('htmlstar:request-start', (e) => events.push(e));
+      el.addEventListener('htmlstar:request-end', (e) => events.push(e));
+
+      let resolveFetch;
+      global.fetch = vi.fn(() => new Promise((resolve) => {
+        resolveFetch = resolve;
+      }));
+
+      const requestPromise = handleRequest(el, new Event('click'), () => {});
+
+      expect(el.getAttribute('aria-busy')).toBe('true');
+      expect(el.getAttribute('aria-disabled')).toBe('true');
+      expect(target.getAttribute('aria-busy')).toBe('true');
+
+      resolveFetch({
+        ok: true,
+        status: 200,
+        headers: new Headers(),
+        text: () => Promise.resolve('<p>OK</p>')
+      });
+
+      await requestPromise;
+
+      expect(el.getAttribute('aria-busy')).toBe(null);
+      expect(el.getAttribute('aria-disabled')).toBe(null);
+      expect(target.getAttribute('aria-busy')).toBe(null);
+
+      expect(events.map(e => e.type)).toEqual(['htmlstar:request-start', 'htmlstar:request-end']);
+      expect(events[0].detail.url).toContain('/test');
+      expect(events[0].detail.method).toBe('GET');
+      expect(events[0].detail.target).toBe('#main');
+    });
+
+    it('should dispatch error event on failure', async () => {
+      container.innerHTML = `
+        <a href="/fail" data-target="#main">Link</a>
+        <div id="main"></div>
+      `;
+      const el = container.querySelector('a');
+      const target = container.querySelector('#main');
+
+      const events = [];
+      el.addEventListener('htmlstar:request-error', (e) => events.push(e));
+
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: false,
+        status: 400,
+        statusText: 'Bad Request',
+        headers: new Headers(),
+        text: () => Promise.resolve('Error')
+      });
+
+      await handleRequest(el, new Event('click'), () => {});
+
+      expect(events).toHaveLength(1);
+      expect(el.dataset.error).toBe('');
+      expect(target.dataset.error).toBe('');
+    });
+
+    it('should abort prior request targeting the same element', async () => {
+      container.innerHTML = `
+        <a href="/slow" data-target="#main">Link</a>
+        <div id="main"></div>
+      `;
+      const el = container.querySelector('a');
+
+      const events = [];
+      el.addEventListener('htmlstar:request-abort', (e) => events.push(e));
+
+      let call = 0;
+      global.fetch = vi.fn((_, opts) => {
+        call += 1;
+        if (call === 1) {
+          return new Promise((resolve, reject) => {
+            const abort = () => reject(new DOMException('Aborted', 'AbortError'));
+            if (opts?.signal) {
+              if (opts.signal.aborted) return abort();
+              opts.signal.addEventListener('abort', abort, { once: true });
+            }
+          });
+        }
+
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          headers: new Headers(),
+          text: () => Promise.resolve('<p>OK</p>')
+        });
+      });
+
+      const first = handleRequest(el, new Event('click'), () => {});
+      const second = handleRequest(el, new Event('click'), () => {});
+
+      await Promise.all([first, second]);
+
+      expect(events).toHaveLength(1);
+      expect(events[0].type).toBe('htmlstar:request-abort');
+      expect(el.dataset.error).toBeUndefined();
+    });
+
+    it('should clear error state on new successful request', async () => {
+      container.innerHTML = `
+        <a href="/test" data-target="#main">Link</a>
+        <div id="main"></div>
+      `;
+      const el = container.querySelector('a');
+
+      // Simulate prior error state
+      el.dataset.error = '';
+      el.dataset.errorMessage = 'old error';
+
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        headers: new Headers(),
+        text: () => Promise.resolve('<p>OK</p>')
+      });
+
+      await handleRequest(el, new Event('click'), () => {});
+
+      expect(el.dataset.error).toBeUndefined();
+      expect(el.dataset.errorMessage).toBeUndefined();
+    });
+
+    it('should clear target error state on new request', async () => {
+      container.innerHTML = `
+        <a href="/test" data-target="#main">Link</a>
+        <div id="main" data-error></div>
+      `;
+      const el = container.querySelector('a');
+      const target = container.querySelector('#main');
+
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        headers: new Headers(),
+        text: () => Promise.resolve('<p>OK</p>')
+      });
+
+      await handleRequest(el, new Event('click'), () => {});
+
+      expect(target.dataset.error).toBeUndefined();
+    });
+
+    it('should serve prefetched content from cache without fetching', async () => {
+      container.innerHTML = `
+        <a href="/cached-page" data-target="#main" data-prefetch>Link</a>
+        <div id="main"></div>
+      `;
+      const el = container.querySelector('a');
+
+      // Pre-populate cache (simulating a prior prefetch)
+      setInCache('http://localhost:3000/cached-page', 'GET', '<p>Prefetched</p>', 300000);
+
+      global.fetch = vi.fn();
+
+      await handleRequest(el, new Event('click'), () => {});
+
+      // Fetch should NOT have been called since content was in cache
+      expect(global.fetch).not.toHaveBeenCalled();
+
+      // Content should have been swapped in from cache
+      const target = container.querySelector('#main');
+      expect(target.innerHTML).toContain('Prefetched');
+    });
+
+    it('should serve content from cache when data-cache is set', async () => {
+      container.innerHTML = `
+        <a href="/cached-page" data-target="#main" data-cache="5m">Link</a>
+        <div id="main"></div>
+      `;
+      const el = container.querySelector('a');
+
+      // Pre-populate cache
+      setInCache('http://localhost:3000/cached-page', 'GET', '<p>Cached</p>', 300000);
+
+      global.fetch = vi.fn();
+
+      await handleRequest(el, new Event('click'), () => {});
+
+      expect(global.fetch).not.toHaveBeenCalled();
+
+      const target = container.querySelector('#main');
+      expect(target.innerHTML).toContain('Cached');
     });
   });
 });

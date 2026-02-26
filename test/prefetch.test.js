@@ -39,7 +39,9 @@ describe('prefetch', () => {
         })
       }));
 
-      expect(getFromCache('/test-page', 'GET')).toBe('<div>prefetched</div>');
+      const cached = getFromCache('/test-page', 'GET');
+      expect(cached).not.toBeNull();
+      expect(cached.html).toBe('<div>prefetched</div>');
     });
 
     it('skips if already in cache', async () => {
@@ -90,7 +92,7 @@ describe('prefetch', () => {
     });
 
     it('does not double-initialize elements', () => {
-      document.body.innerHTML = '<a href="/page" id="link">Page</a>';
+      document.body.innerHTML = '<a href="/page" id="link" data-prefetch>Page</a>';
       const link = document.getElementById('link');
 
       initPrefetch(document);
@@ -98,6 +100,15 @@ describe('prefetch', () => {
 
       expect(link._htmlstarPrefetch).toBe(true);
       // Would throw or create duplicates if double-initialized
+    });
+
+    it('does not initialize elements without prefetch config', () => {
+      document.body.innerHTML = '<a href="/page" id="link">Page</a>';
+      const link = document.getElementById('link');
+
+      initPrefetch(document);
+
+      expect(link._htmlstarPrefetch).toBeUndefined();
     });
   });
 });

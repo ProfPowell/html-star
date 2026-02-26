@@ -1,0 +1,138 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Callout from '../../components/Callout.astro';
+---
+<DocsLayout title="Persistence" description="Save and restore form input values automatically">
+  <h1>Persistence</h1>
+  <p class="lead">Automatically save and restore form input values using localStorage or sessionStorage.</p>
+
+  <h2>Basic Usage</h2>
+
+  <p>Add <code>data-persist</code> to any input to save its value:</p>
+
+  <code-block language="html">
+{`<input type="text"
+       name="draft-title"
+       data-persist="article-title">`}
+  </code-block>
+
+  <p>The value is automatically:</p>
+  <ul>
+    <li>Restored when the page loads</li>
+    <li>Saved on every input change</li>
+  </ul>
+
+  <h2>Storage Scope</h2>
+
+  <p>By default, values are saved to <code>localStorage</code> (persists across sessions). Use <code>data-persist-scope</code> for session-only storage:</p>
+
+  <code-block language="html">
+{`<!-- Persists across browser sessions -->
+<input data-persist="username">
+
+<!-- Cleared when browser closes -->
+<input data-persist="temp-search"
+       data-persist-scope="session">`}
+  </code-block>
+
+  <h2>Form Draft Example</h2>
+
+  <p>Save an entire form as a draft:</p>
+
+  <code-block language="html">
+{`<form action="/posts" method="post">
+  <input name="title"
+         data-persist="post-draft-title"
+         placeholder="Title">
+
+  <textarea name="body"
+            data-persist="post-draft-body"
+            placeholder="Write your post..."></textarea>
+
+  <button type="submit">Publish</button>
+  <button type="reset">Clear Draft</button>
+</form>`}
+  </code-block>
+
+  <Callout type="info" title="Form Reset">
+    <p>When a form is reset, html&#9733; automatically clears the persisted values for all inputs in that form.</p>
+  </Callout>
+
+  <h2>Supported Input Types</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Input Type</th>
+        <th>What's Saved</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>text, email, tel, url, etc.</td>
+        <td>value</td>
+      </tr>
+      <tr>
+        <td>textarea</td>
+        <td>value</td>
+      </tr>
+      <tr>
+        <td>checkbox</td>
+        <td>checked state</td>
+      </tr>
+      <tr>
+        <td>radio</td>
+        <td>selected value</td>
+      </tr>
+      <tr>
+        <td>select</td>
+        <td>selected value</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Storage Keys</h2>
+
+  <p>Values are stored with a <code>htmlstar:</code> prefix to avoid conflicts:</p>
+
+  <code-block language="html">
+{`<input data-persist="my-key">
+<!-- Stored as: localStorage["htmlstar:my-key"] -->`}
+  </code-block>
+
+  <h2>JavaScript API</h2>
+
+  <p>Clear persisted values programmatically:</p>
+
+  <code-block language="javascript">
+{`// Clear a specific element's persisted value
+htmlstar.clearPersisted(document.querySelector('[data-persist="draft"]'));
+
+// Clear all values with a prefix
+htmlstar.clearPersistedByPrefix('post-draft');
+
+// Clear all (session storage)
+htmlstar.clearPersistedByPrefix('', 'session');`}
+  </code-block>
+
+  <h2>User Preferences Example</h2>
+
+  <code-block language="html">
+{`<!-- Theme preference -->
+<select data-persist="theme-preference"
+        onchange="applyTheme(this.value)">
+  <option value="light">Light</option>
+  <option value="dark">Dark</option>
+  <option value="system">System</option>
+</select>
+
+<!-- Sidebar collapsed state -->
+<input type="checkbox"
+       data-persist="sidebar-collapsed"
+       onchange="toggleSidebar(this.checked)">`}
+  </code-block>
+
+  <Callout type="warning" title="Privacy Consideration">
+    <p>Don't persist sensitive data like passwords or personal information. Use session storage for sensitive drafts that should be cleared when the browser closes.</p>
+  </Callout>
+</DocsLayout>

@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
   parseDuration,
+  parseCacheConfig,
   getFromCache,
   setInCache,
   invalidateCache,
@@ -15,15 +16,17 @@ describe('cache', () => {
   });
 
   describe('parseDuration', () => {
-    it('returns 0 for falsy values', () => {
+    it('returns 0 for null/undefined/false', () => {
       expect(parseDuration(null)).toBe(0);
       expect(parseDuration(undefined)).toBe(0);
-      expect(parseDuration('')).toBe(0);
       expect(parseDuration('false')).toBe(0);
+      expect(parseDuration(false)).toBe(0);
     });
 
-    it('returns default 5 minutes for true', () => {
+    it('returns default 5 minutes for true/empty', () => {
+      expect(parseDuration('')).toBe(5 * 60 * 1000);
       expect(parseDuration('true')).toBe(5 * 60 * 1000);
+      expect(parseDuration(true)).toBe(5 * 60 * 1000);
     });
 
     it('parses seconds', () => {
@@ -49,10 +52,42 @@ describe('cache', () => {
     });
   });
 
+  describe('parseCacheConfig', () => {
+    it('returns zero TTL for null/undefined', () => {
+      expect(parseCacheConfig(null)).toEqual({ ttl: 0, swr: false });
+      expect(parseCacheConfig(undefined)).toEqual({ ttl: 0, swr: false });
+    });
+
+    it('parses plain duration strings', () => {
+      expect(parseCacheConfig('5m')).toEqual({ ttl: 5 * 60 * 1000, swr: false });
+      expect(parseCacheConfig('30s')).toEqual({ ttl: 30 * 1000, swr: false });
+    });
+
+    it('parses swr: prefix with duration', () => {
+      expect(parseCacheConfig('swr:5m')).toEqual({ ttl: 5 * 60 * 1000, swr: true });
+      expect(parseCacheConfig('swr:30s')).toEqual({ ttl: 30 * 1000, swr: true });
+    });
+
+    it('parses bare "swr" as default TTL', () => {
+      expect(parseCacheConfig('swr')).toEqual({ ttl: 5 * 60 * 1000, swr: true });
+    });
+
+    it('parses "swr:" with no duration as default TTL', () => {
+      expect(parseCacheConfig('swr:')).toEqual({ ttl: 5 * 60 * 1000, swr: true });
+    });
+
+    it('passes through boolean/true values', () => {
+      expect(parseCacheConfig('true')).toEqual({ ttl: 5 * 60 * 1000, swr: false });
+    });
+  });
+
   describe('cache operations', () => {
     it('stores and retrieves values', () => {
       setInCache('/test', 'GET', '<div>content</div>', 60000);
-      expect(getFromCache('/test', 'GET')).toBe('<div>content</div>');
+      const result = getFromCache('/test', 'GET');
+      expect(result).not.toBeNull();
+      expect(result.html).toBe('<div>content</div>');
+      expect(result.isStale).toBe(false);
     });
 
     it('returns null for missing keys', () => {
@@ -62,8 +97,8 @@ describe('cache', () => {
     it('separates by method', () => {
       setInCache('/test', 'GET', 'get-content', 60000);
       setInCache('/test', 'POST', 'post-content', 60000);
-      expect(getFromCache('/test', 'GET')).toBe('get-content');
-      expect(getFromCache('/test', 'POST')).toBe('post-content');
+      expect(getFromCache('/test', 'GET').html).toBe('get-content');
+      expect(getFromCache('/test', 'POST').html).toBe('post-content');
     });
 
     it('does not store with TTL <= 0', () => {
@@ -73,10 +108,29 @@ describe('cache', () => {
 
     it('expires entries after TTL', async () => {
       setInCache('/test', 'GET', 'content', 50); // 50ms TTL
-      expect(getFromCache('/test', 'GET')).toBe('content');
+      expect(getFromCache('/test', 'GET').html).toBe('content');
 
       await new Promise(resolve => setTimeout(resolve, 100));
       expect(getFromCache('/test', 'GET')).toBeNull();
+    });
+
+    it('returns stale entries when allowStale is true', async () => {
+      setInCache('/test', 'GET', 'content', 50); // 50ms TTL
+
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      // Without allowStale, returns null
+      expect(getFromCache('/test', 'GET')).toBeNull();
+
+      // Re-store and expire again
+      setInCache('/test', 'GET', 'stale-content', 50);
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      // With allowStale, returns stale entry
+      const result = getFromCache('/test', 'GET', { allowStale: true });
+      expect(result).not.toBeNull();
+      expect(result.html).toBe('stale-content');
+      expect(result.isStale).toBe(true);
     });
   });
 
@@ -88,7 +142,7 @@ describe('cache', () => {
       invalidateCache('/test', 'GET');
 
       expect(getFromCache('/test', 'GET')).toBeNull();
-      expect(getFromCache('/other', 'GET')).toBe('other');
+      expect(getFromCache('/other', 'GET').html).toBe('other');
     });
   });
 
@@ -102,7 +156,7 @@ describe('cache', () => {
 
       expect(getFromCache('/api/users', 'GET')).toBeNull();
       expect(getFromCache('/api/posts', 'GET')).toBeNull();
-      expect(getFromCache('/other', 'GET')).toBe('other');
+      expect(getFromCache('/other', 'GET').html).toBe('other');
     });
 
     it('removes entries matching regex', () => {
@@ -114,7 +168,7 @@ describe('cache', () => {
 
       expect(getFromCache('/users/1', 'GET')).toBeNull();
       expect(getFromCache('/users/2', 'GET')).toBeNull();
-      expect(getFromCache('/posts/1', 'GET')).toBe('post1');
+      expect(getFromCache('/posts/1', 'GET').html).toBe('post1');
     });
   });
 

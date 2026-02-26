@@ -1,0 +1,98 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Callout from '../../components/Callout.astro';
+---
+<DocsLayout title="How It Works" description="Understanding the html-star request flow">
+  <h1>How It Works</h1>
+  <p class="lead">Understanding the html&#9733; request flow from click to content swap.</p>
+
+  <h2>Request Flow</h2>
+
+  <p>When a user clicks an html&#9733; enhanced element, the following sequence occurs:</p>
+
+  <h3>1. Activation Check</h3>
+  <p>html&#9733; checks if the element should be processed:</p>
+  <ul>
+    <li>Does it have <code>data-target</code> (directly or inherited)?</li>
+    <li>Is it not explicitly skipped? (external URLs, downloads, etc.)</li>
+  </ul>
+
+  <h3>2. Attribute Resolution</h3>
+  <p>Attributes are resolved by walking up the DOM tree:</p>
+  <ul>
+    <li>Find the nearest <code>data-target</code></li>
+    <li>Find the nearest <code>data-swap</code></li>
+    <li>Find the nearest <code>data-push</code></li>
+    <li>Infer URL from <code>href</code> or <code>action</code></li>
+    <li>Infer method from <code>method</code> attribute</li>
+  </ul>
+
+  <h3>3. Request</h3>
+  <p>The fetch request is made:</p>
+  <ul>
+    <li>Set <code>[data-loading]</code> attribute on the element</li>
+    <li>Execute <code>fetch(url, &#123; method, headers &#125;)</code></li>
+    <li>Include form data if applicable</li>
+  </ul>
+
+  <h3>4. Swap</h3>
+  <p>Content is swapped into the target:</p>
+  <ul>
+    <li>Set <code>[data-swapping]</code> on target</li>
+    <li>If View Transitions enabled, use <code>document.startViewTransition()</code></li>
+    <li>Execute swap strategy (inner, outer, append, etc.)</li>
+    <li>Process any out-of-band swaps</li>
+  </ul>
+
+  <h3>5. Post-Swap</h3>
+  <p>Cleanup and history management:</p>
+  <ul>
+    <li>If <code>data-push</code>: update URL with <code>history.pushState()</code></li>
+    <li>If target is <code>&lt;dialog&gt;</code>: call <code>showModal()</code></li>
+    <li>Remove loading/swapping attributes</li>
+    <li>Set <code>[data-success]</code> briefly</li>
+    <li>Re-initialize new elements</li>
+  </ul>
+
+  <h2>Visual Flow</h2>
+
+  <code-block language="text">
+{`User Click
+    |
+    v
++---------------------+
+| 1. Check activation | --- Skip if external/download/opt-out
++---------------------+
+    |
+    v
++---------------------+
+| 2. Resolve attrs    | --- Walk up DOM, check meta tags
++---------------------+
+    |
+    v
++---------------------+
+| 3. Fetch request    | --- Set [data-loading]
++---------------------+
+    |
+    v
++---------------------+
+| 4. Swap content     | --- View Transitions if enabled
++---------------------+
+    |
+    v
++---------------------+
+| 5. Post-swap        | --- History, dialog, re-init
++---------------------+`}
+  </code-block>
+
+  <h2>Auto-Initialization</h2>
+
+  <p>html&#9733; automatically initializes when the DOM is ready. After each swap, new elements in the swapped content are also initialized, so dynamically loaded content works immediately.</p>
+
+  <Callout type="tip" title="Manual Initialization">
+    <p>If you dynamically add content without html&#9733;, you can manually initialize it:</p>
+    <code-block language="javascript">
+{`htmlstar.init(document.getElementById('new-content'));`}
+    </code-block>
+  </Callout>
+</DocsLayout>

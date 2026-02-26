@@ -1,0 +1,173 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+<DocsLayout title="JavaScript API" description="html-star JavaScript API reference">
+  <h1>JavaScript API</h1>
+  <p class="lead">html&#9733; exposes a simple JavaScript API for programmatic control.</p>
+
+  <h2>Global Object</h2>
+
+  <p>When loaded via script tag, html&#9733; exposes the <code>htmlstar</code> global:</p>
+
+  <code-block language="javascript">
+{`console.log(htmlstar.version); // "0.2.0"`}
+  </code-block>
+
+  <p>When using ES modules:</p>
+
+  <code-block language="javascript">
+{`import htmlstar from 'html-star';
+// or
+import { init, resolve, swap } from 'html-star';`}
+  </code-block>
+
+  <h2>Core Functions</h2>
+
+  <h3>htmlstar.init(root)</h3>
+  <p>Initialize html&#9733; on a DOM subtree. Called automatically on page load and after swaps.</p>
+  <code-block language="javascript">
+{`// Initialize new dynamically added content
+const newContent = document.getElementById('dynamic-content');
+htmlstar.init(newContent);`}
+  </code-block>
+
+  <h3>htmlstar.resolve(element, attribute)</h3>
+  <p>Resolve an attribute value by walking up the DOM tree.</p>
+  <code-block language="javascript">
+{`const link = document.querySelector('a');
+const target = htmlstar.resolve(link, 'target');  // e.g., "#main"
+const swap = htmlstar.resolve(link, 'swap');      // e.g., "inner"`}
+  </code-block>
+
+  <h3>htmlstar.hasAttr(element, attribute)</h3>
+  <p>Check if an element has a truthy attribute value.</p>
+  <code-block language="javascript">
+{`if (htmlstar.hasAttr(link, 'push')) {
+  console.log('This link pushes to history');
+}`}
+  </code-block>
+
+  <h3>htmlstar.resolveAll(element)</h3>
+  <p>Get all resolved attributes for an element.</p>
+  <code-block language="javascript">
+{`const attrs = htmlstar.resolveAll(link);
+// { target: "#main", swap: "inner", push: "", transitions: "true" }`}
+  </code-block>
+
+  <h2>Swap Function</h2>
+
+  <h3>htmlstar.swap(target, html, strategy)</h3>
+  <p>Swap content into an element. Returns a Promise.</p>
+  <code-block language="javascript">
+{`const target = document.getElementById('content');
+await htmlstar.swap(target, '<p>New content</p>', 'inner');
+
+// With View Transitions (if supported)
+await htmlstar.swap(target, html, 'append');`}
+  </code-block>
+
+  <h2>Request Functions</h2>
+
+  <h3>htmlstar.getURL(element)</h3>
+  <p>Get the URL from an element.</p>
+  <code-block language="javascript">
+{`const url = htmlstar.getURL(link); // From href, action, or data-href`}
+  </code-block>
+
+  <h3>htmlstar.getMethod(element)</h3>
+  <p>Get the HTTP method for an element.</p>
+  <code-block language="javascript">
+{`const method = htmlstar.getMethod(form); // "POST"`}
+  </code-block>
+
+  <h3>htmlstar.shouldSkip(element, url)</h3>
+  <p>Check if an element should be skipped by htmlstar.</p>
+  <code-block language="javascript">
+{`if (htmlstar.shouldSkip(link, link.href)) {
+  console.log('External link or opt-out');
+}`}
+  </code-block>
+
+  <h2>Persistence Functions</h2>
+
+  <h3>htmlstar.clearPersisted(element)</h3>
+  <p>Clear the persisted value for an element.</p>
+  <code-block language="javascript">
+{`const input = document.querySelector('[data-persist]');
+htmlstar.clearPersisted(input);`}
+  </code-block>
+
+  <h3>htmlstar.clearPersistedByPrefix(prefix, scope)</h3>
+  <p>Clear all persisted values matching a prefix.</p>
+  <code-block language="javascript">
+{`// Clear all "draft-" values from localStorage
+htmlstar.clearPersistedByPrefix('draft-');
+
+// Clear from sessionStorage
+htmlstar.clearPersistedByPrefix('temp-', 'session');`}
+  </code-block>
+
+  <h2>SSE Functions</h2>
+
+  <h3>htmlstar.closeSSE(element)</h3>
+  <p>Close an SSE connection for an element.</p>
+  <code-block language="javascript">
+{`const feed = document.querySelector('[data-sse]');
+htmlstar.closeSSE(feed);`}
+  </code-block>
+
+  <h3>htmlstar.closeAllSSE()</h3>
+  <p>Close all SSE connections.</p>
+  <code-block language="javascript">
+{`htmlstar.closeAllSSE();`}
+  </code-block>
+
+  <h3>htmlstar.stopPolling(element)</h3>
+  <p>Stop polling for an element.</p>
+  <code-block language="javascript">
+{`const status = document.querySelector('[data-poll]');
+htmlstar.stopPolling(status);`}
+  </code-block>
+
+  <h2>Utility Functions</h2>
+
+  <h3>htmlstar.debounce(fn, ms)</h3>
+  <p>Create a debounced function.</p>
+  <code-block language="javascript">
+{`const debouncedSearch = htmlstar.debounce((query) => {
+  console.log('Searching for:', query);
+}, 300);
+
+input.addEventListener('input', (e) => debouncedSearch(e.target.value));`}
+  </code-block>
+
+  <h2>Configuration</h2>
+
+  <h3>htmlstar.getConfig()</h3>
+  <p>Get the current configuration.</p>
+  <code-block language="javascript">
+{`const config = htmlstar.getConfig();
+// { defaults: {...}, selectors: {...} }`}
+  </code-block>
+
+  <h3>htmlstar.clearConfigCache()</h3>
+  <p>Clear the cached configuration (useful after dynamic config changes).</p>
+  <code-block language="javascript">
+{`htmlstar.clearConfigCache();`}
+  </code-block>
+
+  <h2>Constants</h2>
+
+  <h3>htmlstar.DEFAULTS</h3>
+  <p>The built-in default values (read-only).</p>
+  <code-block language="javascript">
+{`console.log(htmlstar.DEFAULTS);
+// { swap: "inner", transitions: "true", debounce: 300 }`}
+  </code-block>
+
+  <h3>htmlstar.version</h3>
+  <p>The library version.</p>
+  <code-block language="javascript">
+{`console.log(htmlstar.version); // "0.2.0"`}
+  </code-block>
+</DocsLayout>

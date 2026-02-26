@@ -1,0 +1,22 @@
+{
+  "name": "html-star-docs",
+  "type": "module",
+  "version": "0.0.1",
+  "description": "Documentation site for html-star",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && npx pagefind --site dist",
+    "preview": "astro preview",
+    "search:index": "npx pagefind --site dist"
+  },
+  "dependencies": {
+    "@profpowell/browser-window": "github:ProfPowell/browser-window",
+    "@profpowell/code-block": "github:ProfPowell/code-block",
+    "astro": "^5.0.0",
+    "vanilla-breeze": "github:ProfPowell/vanilla-breeze"
+  },
+  "devDependencies": {
+    "lucide-static": "^0.563.0",
+    "pagefind": "^1.4.0"
+  }
+}

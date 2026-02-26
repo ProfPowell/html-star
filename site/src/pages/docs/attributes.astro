@@ -1,0 +1,261 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+<DocsLayout title="All Attributes" description="Complete reference for all html-star data attributes">
+  <h1>All Attributes</h1>
+  <p class="lead">Complete reference for all html&#9733; data attributes.</p>
+
+  <h2>Request Attributes</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Attribute</th>
+        <th>Values</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>data-href</code></td>
+        <td>URL</td>
+        <td>Explicit URL (overrides href/action)</td>
+      </tr>
+      <tr>
+        <td><code>data-method</code></td>
+        <td>get, post, put, patch, delete</td>
+        <td>HTTP method</td>
+      </tr>
+      <tr>
+        <td><code>data-headers</code></td>
+        <td>JSON object</td>
+        <td>Additional request headers</td>
+      </tr>
+      <tr>
+        <td><code>data-include</code></td>
+        <td>CSS selector, "self"</td>
+        <td>Include inputs in request</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Response Attributes</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Attribute</th>
+        <th>Values</th>
+        <th>Inherits</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>data-target</code></td>
+        <td>CSS selector, "self"</td>
+        <td>&#10003;</td>
+        <td>Where to swap content</td>
+      </tr>
+      <tr>
+        <td><code>data-swap</code></td>
+        <td>inner, outer, prepend, append, before, after, delete, none</td>
+        <td>&#10003;</td>
+        <td>Swap strategy</td>
+      </tr>
+      <tr>
+        <td><code>data-select</code></td>
+        <td>CSS selector</td>
+        <td>&#10007;</td>
+        <td>Extract fragment from response</td>
+      </tr>
+      <tr>
+        <td><code>data-oob</code></td>
+        <td>(boolean)</td>
+        <td>&#10007;</td>
+        <td>Process out-of-band swaps</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Behavior Attributes</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Attribute</th>
+        <th>Values</th>
+        <th>Inherits</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>data-trigger</code></td>
+        <td>click, submit, change, input, visible, load</td>
+        <td>&#10007;</td>
+        <td>Event trigger</td>
+      </tr>
+      <tr>
+        <td><code>data-push</code></td>
+        <td>(boolean)</td>
+        <td>&#10003;</td>
+        <td>Push to browser history</td>
+      </tr>
+      <tr>
+        <td><code>data-replace</code></td>
+        <td>(boolean)</td>
+        <td>&#10003;</td>
+        <td>Replace history entry</td>
+      </tr>
+      <tr>
+        <td><code>data-confirm</code></td>
+        <td>message string</td>
+        <td>&#10003;</td>
+        <td>Show confirmation dialog</td>
+      </tr>
+      <tr>
+        <td><code>data-disable</code></td>
+        <td>(boolean)</td>
+        <td>&#10007;</td>
+        <td>Disable during request</td>
+      </tr>
+      <tr>
+        <td><code>data-transitions</code></td>
+        <td>true, false</td>
+        <td>&#10003;</td>
+        <td>Enable View Transitions</td>
+      </tr>
+      <tr>
+        <td><code>data-debounce</code></td>
+        <td>milliseconds</td>
+        <td>&#10007;</td>
+        <td>Debounce delay for input trigger</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Persistence Attributes</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Attribute</th>
+        <th>Values</th>
+        <th>Inherits</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>data-persist</code></td>
+        <td>storage key</td>
+        <td>&#10007;</td>
+        <td>Persist input value</td>
+      </tr>
+      <tr>
+        <td><code>data-persist-scope</code></td>
+        <td>local, session</td>
+        <td>&#10007;</td>
+        <td>Storage type</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Streaming Attributes</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Attribute</th>
+        <th>Values</th>
+        <th>Inherits</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>data-sse</code></td>
+        <td>URL</td>
+        <td>&#10007;</td>
+        <td>SSE endpoint</td>
+      </tr>
+      <tr>
+        <td><code>data-sse-events</code></td>
+        <td>comma-separated names</td>
+        <td>&#10007;</td>
+        <td>Named events to listen for</td>
+      </tr>
+      <tr>
+        <td><code>data-poll</code></td>
+        <td>interval (e.g., "5s")</td>
+        <td>&#10007;</td>
+        <td>Polling interval</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>State Attributes (Set by html&#9733;)</h2>
+
+  <p>These are set by html&#9733; for CSS targeting:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Attribute</th>
+        <th>When Set</th>
+        <th>On Element</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>[data-loading]</code></td>
+        <td>Request in progress</td>
+        <td>Trigger element</td>
+      </tr>
+      <tr>
+        <td><code>[data-swapping]</code></td>
+        <td>Swap in progress</td>
+        <td>Target element</td>
+      </tr>
+      <tr>
+        <td><code>[data-success]</code></td>
+        <td>Swap completed (2s)</td>
+        <td>Target element</td>
+      </tr>
+      <tr>
+        <td><code>[data-error]</code></td>
+        <td>Request failed</td>
+        <td>Trigger element</td>
+      </tr>
+      <tr>
+        <td><code>[data-error-message]</code></td>
+        <td>Error message</td>
+        <td>Trigger element</td>
+      </tr>
+      <tr>
+        <td><code>[data-sse-connected]</code></td>
+        <td>SSE connected</td>
+        <td>SSE element</td>
+      </tr>
+      <tr>
+        <td><code>[data-sse-error]</code></td>
+        <td>SSE error</td>
+        <td>SSE element</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Meta Tag Configuration</h2>
+
+  <p>Set defaults via meta tags:</p>
+
+  <code-block language="html">
+{`<head>
+  <meta name="htmlstar:target" content="#main">
+  <meta name="htmlstar:swap" content="inner">
+  <meta name="htmlstar:transitions" content="true">
+  <meta name="htmlstar:debounce" content="300">
+</head>`}
+  </code-block>
+</DocsLayout>

@@ -1,0 +1,121 @@
+---
+import ExampleLayout from '../../layouts/ExampleLayout.astro';
+---
+<ExampleLayout
+  title="Examples"
+  description="Interactive demos showcasing html★ features"
+>
+  <p style="margin-bottom: var(--size-xl); color: var(--color-text-muted);">
+    Explore these interactive demos to see html★ in action. Each example showcases
+    different features and patterns you can use in your own projects.
+  </p>
+
+  <layout-grid data-min="280px" data-gap="m">
+    <a href="/examples/spa-nav/" class="example-link-card" data-target="">
+      <h2>SPA Navigation</h2>
+      <p>Multi-page app with AJAX navigation, View Transitions, and browser history.</p>
+      <ul class="tags">
+        <li>data-target</li>
+        <li>data-push</li>
+        <li>View Transitions</li>
+      </ul>
+    </a>
+
+    <a href="/examples/forms/" class="example-link-card" data-target="">
+      <h2>Forms</h2>
+      <p>Form submission with validation feedback and automatic draft persistence.</p>
+      <ul class="tags">
+        <li>data-persist</li>
+        <li>data-disable</li>
+        <li>AJAX submit</li>
+      </ul>
+    </a>
+
+    <a href="/examples/live-search/" class="example-link-card" data-target="">
+      <h2>Live Search</h2>
+      <p>Search-as-you-type with debounced input and instant results.</p>
+      <ul class="tags">
+        <li>data-trigger="input"</li>
+        <li>data-include</li>
+        <li>Debounce</li>
+      </ul>
+    </a>
+
+    <a href="/examples/infinite-scroll/" class="example-link-card" data-target="">
+      <h2>Infinite Scroll</h2>
+      <p>Load more content as you scroll using IntersectionObserver.</p>
+      <ul class="tags">
+        <li>data-trigger="visible"</li>
+        <li>data-swap</li>
+        <li>data-select</li>
+      </ul>
+    </a>
+
+    <a href="/examples/dashboard/" class="example-link-card" data-target="">
+      <h2>Dashboard</h2>
+      <p>Full dashboard with navigation, modals, SSE notifications, and more.</p>
+      <ul class="tags">
+        <li>data-sse</li>
+        <li>dialog</li>
+        <li>data-confirm</li>
+      </ul>
+    </a>
+
+    <a href="/examples/vanilla-breeze/" class="example-link-card" data-target="">
+      <h2>html★ + Vanilla Breeze</h2>
+      <p>Integration demo combining html★ with Vanilla Breeze components.</p>
+      <ul class="tags">
+        <li>Vanilla Breeze</li>
+        <li>data-push</li>
+        <li>data-target</li>
+      </ul>
+    </a>
+  </layout-grid>
+
+  <style>
+    .example-link-card {
+      display: block;
+      background: var(--color-surface);
+      border: var(--border-width-thin) solid var(--color-border);
+      border-radius: var(--radius-m);
+      padding: var(--size-l);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .example-link-card:hover {
+      border-color: var(--color-interactive);
+      box-shadow: 0 4px 12px oklch(0% 0 0 / 0.1);
+    }
+
+    .example-link-card h2 {
+      margin: 0 0 var(--size-xs);
+      font-size: var(--font-size-lg);
+      color: var(--color-text);
+    }
+
+    .example-link-card p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin: 0 0 var(--size-m);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--size-2xs);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tags li {
+      background: var(--color-interactive-subtle);
+      color: var(--color-interactive);
+      padding: var(--size-3xs) var(--size-xs);
+      border-radius: var(--radius-s);
+      font-size: var(--font-size-xs);
+    }
+  </style>
+</ExampleLayout>

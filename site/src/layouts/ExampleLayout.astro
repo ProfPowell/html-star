@@ -1,0 +1,56 @@
+---
+/**
+ * ExampleLayout
+ *
+ * Layout for example pages. Has site header/footer but no sidebar.
+ * Content is centered with max-width.
+ */
+
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/example.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<!DOCTYPE html>
+<html lang="en" data-transitions data-page="example">
+<head>
+  <BaseHead title={title} description={description} />
+</head>
+<body>
+  <Header currentPath={currentPath} />
+
+  <main id="main">
+    <a href="/#examples" class="back-link" data-target="">&larr; Back to Examples</a>
+
+    <header class="example-header">
+      <h1>{title}</h1>
+      <p class="example-subtitle">{description}</p>
+    </header>
+
+    <slot />
+  </main>
+
+  <Footer />
+
+  <script>
+    // Vanilla Breeze web components
+    import 'vanilla-breeze/js';
+
+    // Code highlighting and browser window
+    import '@profpowell/code-block';
+    import '@profpowell/browser-window';
+  </script>
+
+  <!-- html-star for navigation (from public/dist) -->
+  <script type="module" src="/dist/html-star.js"></script>
+</body>
+</html>

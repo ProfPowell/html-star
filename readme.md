@@ -1,9 +1,9 @@
-# html-star v2
+# html★ (html-star)
 
 **A platform-native hypermedia framework for modern browsers**
 
-Version: 0.2.0
-Status: Specification
+Version: 0.3.0
+Status: Active Development
 Target Size: < 4KB gzipped
 
 -----
@@ -111,22 +111,13 @@ Configuration cascades from global to local, highest priority wins:
 │  1. Built-in defaults                                               │
 │     └── swap: "inner", transitions: true, debounce: 300ms           │
 │                                                                      │
-│  2. <meta name="htmlstar:*"> tags                                     │
-│     └── Document-wide settings from CMS/templates                   │
+│  2. Meta tags + JSON config                                         │
+│     └── Defaults + selector rules                                   │
 │                                                                      │
-│  3. <script type="htmlstar/config"> JSON block                        │
-│     └── Complex configuration, selector-based rules                 │
-│                                                                      │
-│  4. <html data-*> attributes                                        │
-│     └── App-wide defaults                                           │
-│                                                                      │
-│  5. <body data-*> attributes                                        │
-│     └── Document scope                                              │
-│                                                                      │
-│  6. Ancestor data-* (nearest wins)                                  │
+│  3. <html>/<body>/ancestor data-* (nearest wins)                     │
 │     └── Section/region configuration                                │
 │                                                                      │
-│  7. Element's own data-*                                            │
+│  4. Element's own data-*                                            │
 │     └── Highest specificity, always wins                            │
 │                                                                      │
 └─────────────────────────────────────────────────────────────────────┘
@@ -159,6 +150,9 @@ Configuration cascades from global to local, highest priority wins:
 }
 </script>
 ```
+
+Selector rules apply to matching elements, but `data-*` attributes still override them.
+Attribute keys can be written in either kebab-case (`persist-scope`) or camelCase (`persistScope`).
 
 ### HTML/Body Attributes
 
@@ -200,16 +194,24 @@ Attributes cascade down the DOM tree. Children inherit from ancestors; explicit 
 
 ### Inheritable Attributes
 
-|Attribute         |Inherits|Rationale                            |
-|------------------|--------|-------------------------------------|
-|`data-target`     |✅     |Container defines where children load|
-|`data-swap`       |✅     |Consistent swap strategy for section |
-|`data-push`       |✅     |Navigation sections push history     |
-|`data-confirm`    |✅     |Dangerous zones require confirmation |
-|`data-transitions`|✅     |Enable/disable view transitions      |
-|`data-trigger`    |❌     |Element-specific                     |
-|`data-select`     |❌     |Request-specific                     |
-|`data-persist`    |❌     |Must be explicit                     |
+|Attribute            |Inherits|Rationale                            |
+|---------------------|--------|-------------------------------------|
+|`data-target`        |✅     |Container defines where children load|
+|`data-swap`          |✅     |Consistent swap strategy for section |
+|`data-select`        |✅     |Region-level fragment selection      |
+|`data-push`          |✅     |Navigation sections push history     |
+|`data-replace`       |✅     |Section-wide history replacement     |
+|`data-confirm`       |✅     |Dangerous zones require confirmation |
+|`data-transitions`   |✅     |Enable/disable view transitions      |
+|`data-prefetch`      |✅     |Enable prefetch for a region         |
+|`data-cache`         |✅     |Cache policy per region              |
+|`data-send-headers`  |✅     |Send target/select headers in region |
+|`data-instant`       |✅     |Instant mode for a region            |
+|`data-trigger`       |❌     |Element-specific                     |
+|`data-persist`       |❌     |Must be explicit                     |
+|`data-persist-scope` |❌     |Must be explicit                     |
+|`data-headers`       |❌     |Request-specific                     |
+|`data-include`       |❌     |Request-specific                     |
 
 ### Opting Out
 
@@ -253,7 +255,7 @@ htmlstar skips elements automatically:
 |Download            |`<a download>`            |File download     |
 |Target              |`target="_blank"`         |Opens new window  |
 |Explicit opt-out    |`data-target=""`          |Developer disabled|
-|Non-GET with no form|DELETE without form       |Safety            |
+|Non-GET without form/include|DELETE without form or include|Safety|
 
 -----
 
@@ -266,27 +268,76 @@ htmlstar skips elements automatically:
 |`data-href`   |URL                          |Explicit URL (overrides href/action)|
 |`data-method` |get, post, put, patch, delete|HTTP method                         |
 |`data-headers`|JSON                         |Additional headers                  |
-|`data-include`|selector                     |Include inputs from selector        |
+|`data-include`|selector, `self`             |Include inputs from selector        |
+|`data-send-headers`|(boolean)                 |Send target/select headers to server|
 
 ### Response Attributes
 
 |Attribute    |Values                                                    |Description                   |
 |-------------|----------------------------------------------------------|------------------------------|
 |`data-target`|CSS selector, `self`                                      |Where to swap content         |
-|`data-swap`  |inner, outer, prepend, append, before, after, delete, none|Swap strategy                 |
+|`data-swap`  |inner, outer, prepend, append, before, after, delete, none, morph*|Swap strategy           |
 |`data-select`|CSS selector                                              |Extract fragment from response|
 |`data-oob`   |true                                                      |Process out-of-band swaps     |
+
+*`morph` requires a morphing strategy (e.g., global `Idiomorph`) or a registered custom strategy.
+
+### Request Headers
+
+- `X-Requested-With: htmlstar` is always sent.
+- `X-HTMLStar-Target` is sent when `data-send-headers` is enabled.
+- `X-HTMLStar-Select` is sent when `data-send-headers` is enabled and `data-select` resolves.
+
+### Response Headers
+
+|Header                |Description                               |
+|----------------------|------------------------------------------|
+|`X-HTMLStar-Redirect` |Client-side redirect to URL               |
+|`X-HTMLStar-Refresh`  |Reload page when `true` or empty          |
+|`X-HTMLStar-Retarget` |Override target selector for this response|
+
+### Request Lifecycle Events
+
+htmlstar dispatches bubbling events on the triggering element:
+
+|Event|When it fires|
+|-----|-------------|
+|`htmlstar:request-start`|Before a request is sent|
+|`htmlstar:request-end`|After a successful swap|
+|`htmlstar:request-error`|When a request fails (non-abort)|
+|`htmlstar:request-abort`|When a request is aborted|
+
+Event `detail` includes: `id`, `url`, `method`, `target`, `swap`, `select`, and `element`.
+
+### Cancellation
+
+If a new request targets the same element, the previous in-flight request is aborted to prevent race conditions.
+
+### Custom Swap Strategies (Morph)
+
+`data-swap="morph"` is supported if a morphing library is available globally (e.g., `window.Idiomorph`).
+You can also register your own swap handler:
+
+```js
+htmlstar.registerSwapStrategy('morph', (target, html) => {
+  // your morphing logic
+});
+```
 
 ### Behavior Attributes
 
 |Attribute         |Values                                     |Description                   |
 |------------------|-------------------------------------------|------------------------------|
 |`data-trigger`    |click, submit, change, input, visible, load|Event trigger                 |
+|`data-trigger` modifiers|debounce:ms, throttle:ms, delay:ms, once|Trigger modifiers|
 |`data-push`       |(boolean)                                  |Update browser URL            |
 |`data-replace`    |(boolean)                                  |Replace history entry         |
 |`data-confirm`    |message                                    |Show confirmation dialog      |
 |`data-disable`    |(boolean)                                  |Disable element during request|
 |`data-transitions`|(boolean)                                  |Use View Transitions API      |
+|`data-instant`    |(boolean)                                  |Start on mousedown (faster UX)|
+|`data-prefetch`   |hover, hover:300, visible, eager, false     |Prefetch GET into cache       |
+|`data-cache`      |true, false, 30s, 5m, 1h, 1d                |Cache GET responses (default 5m when true/empty)|
 
 ### State Attributes
 
@@ -300,6 +351,7 @@ htmlstar skips elements automatically:
 |Attribute  |Values  |Description                  |
 |-----------|--------|-----------------------------|
 |`data-sse` |URL     |Server-sent events source    |
+|`data-sse-events`|event1,event2|Listen to named SSE events|
 |`data-poll`|interval|Polling interval (e.g., "5s")|
 
 -----
@@ -314,6 +366,12 @@ CSS can target these:
 |`[data-swapping]`|Swap in progress      |
 |`[data-success]` |Swap completed (brief)|
 |`[data-error]`   |Request failed        |
+|`[data-error-message]`|Request failed (message)|
+|`[data-sse-connected]`|SSE connected      |
+|`[data-sse-error]`|SSE error            |
+|`[data-poll-error]`|Polling error       |
+
+`aria-busy` is set on the target during requests. When `data-disable` is used, `aria-disabled` is set on the triggering element.
 
 ```css
 [data-loading] { opacity: 0.5; pointer-events: none; }
@@ -441,6 +499,8 @@ nav:has([data-loading]) {
 -----
 
 ## Implementation
+
+This is a simplified reference implementation for clarity. For full behavior, see `src/`.
 
 ```javascript
 /**
@@ -670,7 +730,7 @@ By design, htmlstar does not include:
 |dialog.showModal()  |✅   |✅    |15.4+ |✅ |
 |IntersectionObserver|✅   |✅    |✅   |✅ |
 
-*Firefox View Transitions behind flag, expected 2025.
+*Firefox View Transitions shipped in Firefox 133+ (2025).
 
 Graceful degradation: Core functionality works everywhere. View Transitions enhance where supported.
 
@@ -692,11 +752,11 @@ Graceful degradation: Core functionality works everywhere. View Transitions enha
 ## Open Questions
 
 1. **Morphing** — Integrate idiomorph as optional addon?
-1. **Prefetch** — On hover? Link rel=prefetch?
 1. **Animations** — Beyond View Transitions?
 1. **Error handling** — Retry? Fallback content?
 1. **Forms** — Reset on success? Preserve on error?
 1. **CSP** — innerHTML requires `unsafe-inline`. Alternative?
+1. **Caching policy** — Persistence, SWR, invalidation patterns?
 
 -----
 
@@ -825,12 +885,12 @@ claude "Write CHANGELOG.md"
 
 ### Post-Launch Roadmap
 
-|Version|Features                      |
-|-------|------------------------------|
-|0.3.0  |Prefetch on hover             |
-|0.4.0  |Optional idiomorph integration|
-|0.5.0  |Request caching               |
-|1.0.0  |Stable API                    |
+|Version|Features                                  |Status   |
+|-------|------------------------------------------|---------|
+|0.3.0  |Prefetch + request caching                |Done     |
+|0.4.0  |Smarter caching (SWR), idiomorph          |Planned  |
+|0.5.0  |Error UX, server integration, type defs   |Planned  |
+|1.0.0  |Stable API, full docs, production ready   |Planned  |
 
 -----
 

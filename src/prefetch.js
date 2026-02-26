@@ -1,8 +1,14 @@
 /**
- * prefetch.js - Prefetch links on hover
+ * prefetch.js - Enhanced prefetch with multiple strategies
  *
- * Preloads content when user hovers over links to improve perceived performance.
- * Uses the cache module to store prefetched content.
+ * Supports multiple prefetch modes:
+ * - hover: Prefetch on mouseenter (default)
+ * - hover:300: Prefetch after 300ms hover delay
+ * - visible: Prefetch when element scrolls into view
+ * - eager: Prefetch immediately on page load
+ * - false: Disable prefetching
+ *
+ * Prefetch is opt-in via data-prefetch or JSON config.
  */
 
 import { resolve } from './cascade.js';
@@ -15,6 +21,66 @@ const INIT_KEY = '_htmlstarPrefetch';
  * Set of URLs currently being prefetched (to avoid duplicate requests)
  */
 const prefetching = new Set();
+
+/**
+ * Lazy-initialized IntersectionObserver for visible mode
+ */
+let visibleObserver;
+
+function getVisibleObserver() {
+  if (!visibleObserver) {
+    visibleObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          prefetchElement(entry.target);
+          visibleObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '100px' });
+  }
+  return visibleObserver;
+}
+
+/**
+ * Parse prefetch mode from attribute value
+ *
+ * @param {string} value - e.g., "hover", "hover:300", "visible", "eager", "false"
+ * @returns {{ mode: string, delay: number }}
+ */
+function parsePrefetchMode(value) {
+  if (value === null || value === undefined) return { mode: 'none', delay: 0 };
+  if (value === '' || value === 'true') return { mode: 'hover', delay: 0 };
+  if (value === 'false') return { mode: 'none', delay: 0 };
+
+  const [mode, delayStr] = value.split(':');
+  const delay = delayStr ? parseInt(delayStr, 10) : 0;
+
+  return { mode, delay };
+}
+
+/**
+ * Prefetch the URL for an element
+ *
+ * @param {HTMLElement} el
+ */
+function prefetchElement(el) {
+  const url = getURL(el);
+  if (!url) return;
+
+  // Only prefetch GET requests
+  if (getMethod(el) !== 'GET') return;
+
+  // Check if should skip (external, download, etc.)
+  if (shouldSkip(el, url)) return;
+
+  // Determine TTL (default 5 minutes for prefetch)
+  const cacheConfig = resolve(el, 'cache') || '5m';
+  const ttl = parseDuration(cacheConfig);
+
+  if (ttl > 0) {
+    prefetchURL(url, ttl);
+  }
+}
 
 /**
  * Prefetch a URL and store in cache
@@ -54,34 +120,6 @@ async function prefetchURL(url, ttl) {
 }
 
 /**
- * Handle mouseenter event for prefetching
- *
- * @param {HTMLElement} el
- */
-function handleMouseEnter(el) {
-  const url = getURL(el);
-  if (!url) return;
-
-  // Only prefetch GET requests
-  if (getMethod(el) !== 'GET') return;
-
-  // Check if should skip (external, download, etc.)
-  if (shouldSkip(el, url)) return;
-
-  // Get prefetch config
-  const prefetchConfig = resolve(el, 'prefetch');
-  if (prefetchConfig === 'false' || prefetchConfig === '') return;
-
-  // Determine TTL (default 5 minutes for prefetch)
-  const cacheConfig = resolve(el, 'cache') || '5m';
-  const ttl = parseDuration(cacheConfig);
-
-  if (ttl > 0) {
-    prefetchURL(url, ttl);
-  }
-}
-
-/**
  * Initialize prefetch listeners on elements
  *
  * @param {HTMLElement|Document} root
@@ -98,11 +136,33 @@ export function initPrefetch(root = document) {
   for (const el of elements) {
     // Skip if already initialized
     if (el[INIT_KEY]) continue;
+
+    // Get prefetch config via cascade
+    const prefetchConfig = resolve(el, 'prefetch');
+    const { mode, delay } = parsePrefetchMode(prefetchConfig);
+
+    if (mode === 'none') continue;
     el[INIT_KEY] = true;
 
-    // Check if prefetch is enabled for this element (via cascade)
-    // We still add the listener to check at hover time (config may cascade)
-    el.addEventListener('mouseenter', () => handleMouseEnter(el), { once: false });
+    if (mode === 'visible') {
+      getVisibleObserver().observe(el);
+    } else if (mode === 'eager') {
+      // Prefetch immediately (next tick to allow init to finish)
+      setTimeout(() => prefetchElement(el), 0);
+    } else if (mode === 'hover') {
+      // Hover with optional delay
+      if (delay > 0) {
+        let timeout;
+        el.addEventListener('mouseenter', () => {
+          timeout = setTimeout(() => prefetchElement(el), delay);
+        });
+        el.addEventListener('mouseleave', () => {
+          clearTimeout(timeout);
+        });
+      } else {
+        el.addEventListener('mouseenter', () => prefetchElement(el));
+      }
+    }
   }
 }
 

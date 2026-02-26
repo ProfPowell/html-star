@@ -1,0 +1,45 @@
+---
+/**
+ * BaseHead Component
+ *
+ * Standard head setup for html-star docs site.
+ * Include in your layout's <head> element.
+ */
+
+// Import Vanilla Breeze styles
+import 'vanilla-breeze/css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const siteTitle = 'html\u2605';
+const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
+---
+
+<!-- Global Metadata -->
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content={Astro.generator} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<!-- html-star defaults via meta tags -->
+<meta name="htmlstar:target" content="#content" />
+<meta name="htmlstar:swap" content="inner" />
+
+<!-- Primary Meta Tags -->
+<title>{fullTitle}</title>
+<meta name="title" content={fullTitle} />
+<meta name="description" content={description} />
+
+<!-- Canonical URL -->
+<link rel="canonical" href={Astro.url} />
+
+<!-- Theme: prevent flash of wrong theme -->
+<script is:inline>
+  const theme = localStorage.getItem('theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.mode = theme;
+</script>

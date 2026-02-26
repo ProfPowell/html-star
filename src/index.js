@@ -2,19 +2,19 @@
  * html★ (htmlstar)
  * A platform-native hypermedia framework for modern browsers
  *
- * @version 0.3.0
+ * @version 0.4.0
  * @license MIT
  */
 
 import { resolve, hasAttr, resolveAll, DEFAULTS } from './cascade.js';
 import { getConfig, clearConfigCache } from './config.js';
-import { swap, handleRequest, getURL, getMethod, shouldSkip } from './request.js';
+import { swap, handleRequest, getURL, getMethod, shouldSkip, registerSwapStrategy, unregisterSwapStrategy } from './request.js';
 import { initTriggers, debounce } from './triggers.js';
 import { initPersistence, clearPersisted, clearPersistedByPrefix } from './state.js';
 import { initSSE, initPolling, closeSSE, closeAllSSE, stopPolling } from './sse.js';
 import { initNavigation, updateHistory, hasNavigationAPI } from './navigation.js';
 import { initPrefetch, prefetch } from './prefetch.js';
-import { getFromCache, setInCache, invalidateCache, invalidateCacheByPattern, clearCache, getCacheStats, parseDuration } from './cache.js';
+import { getFromCache, setInCache, invalidateCache, invalidateCacheByPattern, clearCache, getCacheStats, parseDuration, parseCacheConfig } from './cache.js';
 import { hasViewTransitions, swapWithTransition, setTransitionName, clearTransitionName, injectDefaultStyles } from './transitions.js';
 
 /**
@@ -73,6 +73,8 @@ const htmlstar = {
   getMethod,
   shouldSkip,
   handleRequest,
+  registerSwapStrategy,
+  unregisterSwapStrategy,
 
   // Utilities
   debounce,
@@ -101,6 +103,7 @@ const htmlstar = {
   clearCache,
   getCacheStats,
   parseDuration,
+  parseCacheConfig,
 
   // Transitions
   hasViewTransitions,
@@ -110,7 +113,7 @@ const htmlstar = {
   injectDefaultStyles,
 
   // Version
-  version: '0.3.0',
+  version: '0.4.0',
 
   // Defaults (read-only reference)
   DEFAULTS: Object.freeze({ ...DEFAULTS })
@@ -134,6 +137,8 @@ export {
   getMethod,
   shouldSkip,
   handleRequest,
+  registerSwapStrategy,
+  unregisterSwapStrategy,
   debounce,
   clearPersisted,
   clearPersistedByPrefix,
@@ -150,6 +155,7 @@ export {
   clearCache,
   getCacheStats,
   parseDuration,
+  parseCacheConfig,
   hasViewTransitions,
   swapWithTransition,
   setTransitionName,

@@ -1,0 +1,51 @@
+---
+import ExampleLayout from '../../layouts/ExampleLayout.astro';
+---
+<ExampleLayout
+  title="SPA Navigation"
+  description="Client-side navigation with view transitions"
+>
+  <section class="example-section">
+    <h2>Navigation Demo</h2>
+    <p>
+      This example shows how html★ enables SPA-style navigation while maintaining
+      browser history, deep linking, and accessibility. Click the nav links to see
+      smooth view transitions between pages.
+    </p>
+
+    <browser-window
+      src="/examples/spa-nav/demos/nav-demo.html"
+      url="https://example.com/app"
+      title="SPA Navigation"
+      style="height: 500px;">
+    </browser-window>
+
+    <div class="feature-list">
+      <h3>html★ Features Used</h3>
+      <ul>
+        <li><code>data-target="#main"</code> &mdash; Update only the main content area</li>
+        <li><code>data-push</code> &mdash; Push new entries to browser history</li>
+        <li><code>data-transitions</code> &mdash; Enable View Transitions API for smooth animations</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="example-section">
+    <h2>How It Works</h2>
+    <p>
+      Navigation links cascade attributes from a parent container. When clicked, html★
+      fetches the new page content and swaps it into the target element, optionally
+      using the View Transitions API for smooth animations.
+    </p>
+
+    <div class="feature-list">
+      <h3>Key Concepts</h3>
+      <ul>
+        <li><strong>Attribute Cascade</strong> &mdash; Set <code>data-target</code> on a container; all links inherit it</li>
+        <li><strong>History Management</strong> &mdash; <code>data-push</code> updates the URL and enables back/forward</li>
+        <li><strong>View Transitions</strong> &mdash; Native browser API for smooth page transitions</li>
+        <li><strong>Progressive Enhancement</strong> &mdash; Links work normally without JavaScript</li>
+      </ul>
+    </div>
+  </section>
+</ExampleLayout>

@@ -5,6 +5,49 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-02-24
+
+### Added
+
+- **Stale-While-Revalidate (SWR) caching**
+  - `data-cache="swr:5m"` — serve stale content instantly, revalidate in background
+  - Re-swaps the target if the background fetch returns different content
+  - `parseCacheConfig()` exported for parsing cache config strings
+
+- **Cache persistence**
+  - `data-cache-storage="session"` — persist cached responses to sessionStorage
+  - Survives soft navigations and tab refreshes
+  - Cascades via attribute inheritance (set on a container, applies to all children)
+
+- **Cache invalidation on mutations**
+  - `data-cache-invalidate="/api/users,/api/posts"` — clear matching cache entries on POST/PUT/DELETE success
+  - Supports comma-separated patterns with regex matching
+  - Clears both in-memory and sessionStorage cache entries
+
+- **Minified production build**
+  - Enabled Vite minification for production output
+  - ESM: 8.65KB gzipped (from 9KB unminified)
+  - UMD: 7.67KB gzipped
+
+### Changed
+
+- `getFromCache()` now returns `{ html, isStale }` object instead of raw string (breaking for direct API users)
+- `setInCache()` accepts optional `storage` parameter (`'memory'` or `'session'`)
+- `invalidateCacheByPattern()` now also clears matching sessionStorage entries
+- `clearCache()` now also clears sessionStorage entries with `htmlstar:cache:` prefix
+
+### Fixed
+
+- All 8 bugs from codex review verified fixed with test coverage
+- `hasAttr()` correctly returns false for explicit `data-*="false"` values
+- SSE cleanup observer properly disconnects on element removal
+
+### Technical Details
+
+- 130 unit tests (up from 123 in 0.3.0)
+- New test coverage for `parseCacheConfig`, SWR `allowStale`, and cache object return type
+- Bundle: 28.79KB raw / 8.65KB gzipped (ESM)
+
 ## [0.3.0] - 2026-01-26
 
 ### Added
@@ -117,10 +160,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Roadmap
 
-### [0.4.0] - Planned
-- Optional idiomorph integration for DOM morphing
+### [0.5.0] - Planned
+- Error boundaries (`data-error-target`)
+- Server integration guide + headers cookbook
+- TypeScript declarations
+- Request queue / concurrency control
+- Loading indicators (`data-loading-target`, `data-loading-class`)
 
 ### [1.0.0] - Planned
-- Stable API
-- Full documentation
-- Production ready
+- Stable API freeze
+- Full E2E test coverage
+- Performance benchmarks
+- Accessibility audit
+- npm publish

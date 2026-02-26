@@ -1,0 +1,116 @@
+---
+/**
+ * PrevNextNav Component
+ *
+ * Sequential navigation between documentation pages.
+ * Shows previous and next links based on the defined page order.
+ */
+
+import navigation from '../data/navigation.json';
+
+// Define the sequential order of all doc pages
+const docPages = [
+  // Getting Started
+  ...navigation.sections.find(s => s.title === 'Getting Started')?.links || [],
+  // Core Concepts
+  ...navigation.sections.find(s => s.title === 'Core Concepts')?.links || [],
+  // Features
+  ...navigation.sections.find(s => s.title === 'Features')?.links || [],
+  // Reference
+  ...navigation.sections.find(s => s.title === 'Reference')?.links || [],
+];
+
+// Get current page path
+const currentPath = Astro.url.pathname;
+
+// Normalize path for comparison
+function normalizePath(path: string): string {
+  return path.endsWith('/') ? path : path + '/';
+}
+
+// Find current page index
+const currentIndex = docPages.findIndex(
+  page => normalizePath(page.href) === normalizePath(currentPath)
+);
+
+// Get prev/next pages
+const prevPage = currentIndex > 0 ? docPages[currentIndex - 1] : null;
+const nextPage = currentIndex < docPages.length - 1 ? docPages[currentIndex + 1] : null;
+---
+
+{(prevPage || nextPage) && (
+  <nav class="prev-next-nav" aria-label="Page navigation" data-select="#content">
+    <layout-grid data-columns="2" data-gap="m">
+      {prevPage ? (
+        <a href={prevPage.href} class="nav-link nav-link-prev">
+          <layout-stack data-gap="2xs">
+            <span class="nav-label">Previous</span>
+            <span class="nav-title">{prevPage.title}</span>
+          </layout-stack>
+        </a>
+      ) : (
+        <span></span>
+      )}
+      {nextPage ? (
+        <a href={nextPage.href} class="nav-link nav-link-next">
+          <layout-stack data-gap="2xs">
+            <span class="nav-label">Next</span>
+            <span class="nav-title">{nextPage.title}</span>
+          </layout-stack>
+        </a>
+      ) : (
+        <span></span>
+      )}
+    </layout-grid>
+  </nav>
+)}
+
+<style>
+  .prev-next-nav {
+    margin-block-start: var(--size-2xl);
+    padding-block-start: var(--size-xl);
+    border-block-start: var(--border-width-thin) solid var(--color-border);
+  }
+
+  .nav-link {
+    display: block;
+    padding: var(--size-m);
+    border: var(--border-width-thin) solid var(--color-border);
+    border-radius: var(--radius-m);
+    text-decoration: none;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .nav-link:hover {
+    border-color: var(--color-interactive);
+    background: var(--color-surface-raised);
+  }
+
+  .nav-link-prev {
+    text-align: left;
+  }
+
+  .nav-link-next {
+    text-align: right;
+  }
+
+  .nav-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  .nav-title {
+    font-weight: 500;
+    color: var(--color-interactive);
+  }
+
+  @media (max-width: 480px) {
+    .prev-next-nav layout-grid {
+      --grid-columns: 1;
+    }
+
+    .nav-link-next {
+      text-align: left;
+    }
+  }
+</style>

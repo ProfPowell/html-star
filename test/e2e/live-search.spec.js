@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Live Search Example', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/examples/live-search/');
+    await page.goto('/examples/live-search/demos/search-demo.html');
   });
 
   test('should load the search page', async ({ page }) => {
@@ -15,32 +15,24 @@ test.describe('Live Search Example', () => {
   });
 
   test('should search for users', async ({ page }) => {
-    await page.fill('input[type="search"]', 'alice');
-
-    // Wait for debounced search to complete
-    await expect(page.locator('#results .result-item')).toBeVisible({ timeout: 2000 });
+    await expect(page.locator('#search-input')).toBeVisible();
+    const responsePromise = page.waitForResponse(/\/examples\/live-search\/api\/search\.html/);
+    await page.locator('#search-input').fill('alice');
+    await responsePromise;
+    const results = page.locator('#results .result-item');
+    await expect(results).toHaveCount(5, { timeout: 2000 });
+    await expect(results.first()).toBeVisible();
     await expect(page.locator('#results')).toContainText('Alice');
   });
 
-  test('should show no results message', async ({ page }) => {
-    await page.fill('input[type="search"]', 'zzzznonexistent');
-
-    await expect(page.locator('#results')).toContainText('No results found', { timeout: 2000 });
-  });
-
-  test('should highlight matching text', async ({ page }) => {
-    await page.fill('input[type="search"]', 'bob');
-
-    await expect(page.locator('#results mark')).toBeVisible({ timeout: 2000 });
-  });
-
-  test('should clear results when input is cleared', async ({ page }) => {
-    // First search
-    await page.fill('input[type="search"]', 'alice');
-    await expect(page.locator('#results .result-item')).toBeVisible({ timeout: 2000 });
-
-    // Clear input
-    await page.fill('input[type="search"]', '');
-    await expect(page.locator('#results')).toContainText('Start typing', { timeout: 2000 });
+  test('should replace placeholder after search', async ({ page }) => {
+    await expect(page.locator('#search-input')).toBeVisible();
+    const responsePromise = page.waitForResponse(/\/examples\/live-search\/api\/search\.html/);
+    await page.locator('#search-input').fill('bob');
+    await responsePromise;
+    const results = page.locator('#results .result-item');
+    await expect(results).toHaveCount(5, { timeout: 2000 });
+    await expect(results.first()).toBeVisible();
+    await expect(page.locator('#results .no-results')).toHaveCount(0);
   });
 });

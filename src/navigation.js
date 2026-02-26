@@ -8,7 +8,7 @@
  * - Fallback to History API for older browsers
  */
 
-import { swap } from './request.js';
+import { swap, extractFragment } from './request.js';
 import { hasAttr } from './cascade.js';
 
 /**
@@ -50,9 +50,36 @@ export function updateHistory(el, url, state) {
   // Always use History API for forward navigation (push/replace)
   // Content swap has already happened, we just need to update URL and state
   if (hasAttr(el, 'push')) {
+    // Save current page's state before pushing (for back navigation to work)
+    const currentState = {
+      target: state.target,
+      swap: state.swap,
+      select: state.select,
+      scrollY: window.scrollY,
+      timestamp: Date.now(),
+      htmlStar: true
+    };
+
+    // Update both History API and Navigation API state for current entry
+    if (!history.state?.htmlStar) {
+      history.replaceState(currentState, '');
+    }
+    if (hasNavigationAPI) {
+      navigation.updateCurrentEntry({ state: currentState });
+    }
+
+    // Push new entry
     history.pushState(historyState, '', url);
+
+    // Update Navigation API state for the new entry
+    if (hasNavigationAPI) {
+      navigation.updateCurrentEntry({ state: historyState });
+    }
   } else if (hasAttr(el, 'replace')) {
     history.replaceState(historyState, '', url);
+    if (hasNavigationAPI) {
+      navigation.updateCurrentEntry({ state: historyState });
+    }
   }
 }
 
@@ -79,21 +106,39 @@ async function handleTraverse(url, state) {
       throw new Error(response.statusText);
     }
 
-    const html = await response.text();
+    let html = await response.text();
     const target = document.querySelector(state.target);
+
+    // Extract fragment if select was specified
+    if (state.select) {
+      html = extractFragment(html, state.select);
+    }
 
     if (target) {
       await swap(target, html, state.swap || 'inner');
 
-      // Restore scroll position
+      // Restore scroll position AFTER transition completes
+      // Use requestAnimationFrame to ensure DOM has settled
       if (typeof state.scrollY === 'number') {
-        window.scrollTo(0, state.scrollY);
+        requestAnimationFrame(() => {
+          window.scrollTo(0, state.scrollY);
+        });
       }
 
       // Reinitialize new content
       if (initCallback) {
         initCallback(target);
       }
+
+      // Dispatch navigation event for UI sync (e.g., updating active nav state)
+      window.dispatchEvent(new CustomEvent('htmlstar:navigated', {
+        detail: {
+          url: url,
+          target: state.target,
+          swap: state.swap,
+          isTraverse: true
+        }
+      }));
     }
   } catch (err) {
     console.error('htmlstar: navigation error', err);
@@ -112,7 +157,11 @@ function initModern() {
     if (!event.canIntercept) return;
 
     const state = event.destination.getState();
-    if (!state?.htmlStar || !state?.target) return; // Not an html-star navigation
+    if (!state?.htmlStar || !state?.target) {
+      // Not an html-star navigation, reload to get correct content
+      location.reload();
+      return;
+    }
 
     event.intercept({
       scroll: 'after-transition',

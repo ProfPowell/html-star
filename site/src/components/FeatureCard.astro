@@ -1,0 +1,33 @@
+---
+/**
+ * FeatureCard Component
+ *
+ * Card for displaying features on the landing page.
+ * Uses vanilla-breeze layout-card component.
+ */
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<layout-card class="feature-card">
+  <h3>{title}</h3>
+  <slot />
+</layout-card>
+
+<style>
+  .feature-card h3 {
+    margin: 0 0 var(--size-xs);
+    font-size: var(--font-size-md);
+    font-weight: 600;
+  }
+
+  .feature-card :global(p) {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+</style>

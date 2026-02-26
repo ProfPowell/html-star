@@ -4,7 +4,8 @@
  * Loads configuration from:
  * 1. <meta name="htmlstar:*"> tags
  * 2. <script type="htmlstar/config"> JSON blocks
- * 3. <html data-*> and <body data-*> attributes
+ *
+ * Note: <html>/<body>/ancestor data-* attributes are handled in cascade.js.
  */
 
 let cachedConfig = null;
@@ -43,6 +44,44 @@ function loadMetaConfig() {
 }
 
 /**
+ * Convert kebab-case to camelCase
+ * e.g., 'persist-scope' -> 'persistScope'
+ *
+ * @param {string} str
+ * @returns {string}
+ */
+function toCamelCase(str) {
+  return str.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+}
+
+/**
+ * Convert camelCase to kebab-case
+ * e.g., 'persistScope' -> 'persist-scope'
+ *
+ * @param {string} str
+ * @returns {string}
+ */
+function toKebabCase(str) {
+  return str.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+}
+
+/**
+ * Try a set of normalized keys against a config object
+ *
+ * @param {Object} rules
+ * @param {string[]} keys
+ * @returns {string|undefined}
+ */
+function getRuleValue(rules, keys) {
+  for (const key of keys) {
+    if (rules[key] !== undefined) {
+      return String(rules[key]);
+    }
+  }
+  return undefined;
+}
+
+/**
  * Get merged configuration from all sources
  * Results are cached for performance
  *
@@ -78,22 +117,23 @@ export function getConfig(refresh = false) {
  */
 export function getConfigForElement(el, attr) {
   const config = getConfig();
+  const raw = String(attr);
+  const keys = Array.from(new Set([
+    raw,
+    toCamelCase(raw),
+    toKebabCase(raw)
+  ]));
 
   // Check selector-based rules (most specific first)
   for (const [selector, rules] of Object.entries(config.selectors)) {
     if (el.matches(selector)) {
-      if (rules[attr] !== undefined) {
-        return String(rules[attr]);
-      }
+      const value = getRuleValue(rules, keys);
+      if (value !== undefined) return value;
     }
   }
 
   // Check defaults
-  if (config.defaults[attr] !== undefined) {
-    return String(config.defaults[attr]);
-  }
-
-  return undefined;
+  return getRuleValue(config.defaults, keys);
 }
 
 /**

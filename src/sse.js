@@ -11,6 +11,56 @@ import { swap } from './request.js';
 // Track initialized elements and their EventSource connections
 const INIT_KEY = '_htmlstarSSE';
 const connections = new Map();
+let cleanupObserver;
+
+/**
+ * Ensure a global cleanup observer is watching for detached nodes
+ */
+function ensureCleanupObserver() {
+  if (cleanupObserver) return;
+  if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+
+  cleanupObserver = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      for (const node of mutation.removedNodes) {
+        cleanupNode(node);
+      }
+    }
+  });
+
+  cleanupObserver.observe(document.documentElement || document.body, {
+    childList: true,
+    subtree: true
+  });
+}
+
+/**
+ * Close SSE connections and polling intervals for a removed node and descendants
+ *
+ * @param {Node} node
+ */
+function cleanupNode(node) {
+  if (!node || node.nodeType !== 1) return;
+
+  const el = node;
+  if (connections.has(el)) {
+    closeSSE(el);
+  }
+  if (el._htmlstarPoll) {
+    stopPolling(el);
+  }
+
+  if (el.querySelectorAll) {
+    el.querySelectorAll('[data-sse], [data-poll]').forEach((child) => {
+      if (connections.has(child)) {
+        closeSSE(child);
+      }
+      if (child._htmlstarPoll) {
+        stopPolling(child);
+      }
+    });
+  }
+}
 
 /**
  * Initialize SSE connection for an element
@@ -91,6 +141,7 @@ export function closeAllSSE() {
  * @param {HTMLElement|Document} root - Root element to search within
  */
 export function initSSE(root) {
+  ensureCleanupObserver();
   const elements = root.querySelectorAll('[data-sse]');
 
   for (const el of elements) {
@@ -106,6 +157,7 @@ export function initSSE(root) {
  * @param {Function} onInit - Callback for reinitializing new content
  */
 export function initPolling(root, onInit) {
+  ensureCleanupObserver();
   const elements = root.querySelectorAll('[data-poll]');
 
   for (const el of elements) {

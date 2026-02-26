@@ -1,0 +1,57 @@
+---
+/**
+ * Footer Component
+ *
+ * Site-wide footer with branding and links.
+ */
+---
+
+<footer class="docs-footer">
+  <p class="footer-tagline">
+    html&#9733;
+    <br />
+    <em>A platform-native hypermedia framework</em>
+  </p>
+  <p class="footer-legal">
+    <span>&copy; 2026 Thomas A. Powell</span>
+    <span>MIT License</span>
+    <a href="https://github.com/profpowell/html-star">GitHub</a>
+  </p>
+</footer>
+
+<style>
+  .docs-footer {
+    padding: var(--size-l);
+    border-block-start: var(--border-width-thin) solid var(--color-border);
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .docs-footer p {
+    margin: 0;
+  }
+
+  .footer-tagline {
+    font-weight: 500;
+    color: var(--color-text);
+    margin-block-end: var(--size-xs);
+  }
+
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--size-xs) var(--size-m);
+  }
+
+  .docs-footer a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .docs-footer a:hover {
+    color: var(--color-interactive);
+    text-decoration: underline;
+  }
+</style>

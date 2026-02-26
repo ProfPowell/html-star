@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('SPA Navigation Example', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/examples/spa-nav/');
+    await page.goto('/examples/spa-nav/demos/nav-demo.html');
   });
 
   test('should load the initial page', async ({ page }) => {
@@ -46,8 +46,8 @@ test.describe('SPA Navigation Example', () => {
     // Go back
     await page.goBack();
 
-    // Should be on a previous page (browser reloads on popstate)
-    await expect(page).toHaveURL(/users\.html|spa-nav/);
+    // Should be on a previous page (not Settings)
+    await expect(page.locator('#main h2')).not.toContainText('Settings');
   });
 
   test('should show loading state during navigation', async ({ page }) => {

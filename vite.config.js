@@ -297,7 +297,7 @@ export default defineConfig({
     port: 3005,
     host: true,
     open: '/docs/',
-    allowedHosts: ['html-star.test'],
+    allowedHosts: true,
   },
 
   build: {
@@ -310,7 +310,7 @@ export default defineConfig({
     outDir: 'dist',
     emptyDirBeforeWrite: true,
     sourcemap: true,
-    minify: false,
+    minify: true,
   },
 
   test: {

@@ -1,0 +1,90 @@
+---
+/**
+ * DocsLayout
+ *
+ * Documentation layout with header, content, and footer.
+ * Uses header > main > footer grid layout like vanilla-breeze.
+ * No sidebar - navigation is in header dropdowns with sequential prev/next nav.
+ */
+
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import PrevNextNav from '../components/PrevNextNav.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/docs.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<!DOCTYPE html>
+<html lang="en" data-transitions data-page="docs">
+<head>
+  <BaseHead title={title} description={description} />
+</head>
+<body>
+  <a href="#content" class="skip-link">Skip to main content</a>
+
+  <Header currentPath={currentPath} />
+
+  <main id="main">
+    <article id="content">
+      <layout-stack data-gap="m">
+        <slot />
+      </layout-stack>
+      <PrevNextNav />
+    </article>
+  </main>
+
+  <Footer />
+
+  <script>
+    // Vanilla Breeze web components
+    import 'vanilla-breeze/js';
+
+    // Code highlighting
+    import '@profpowell/code-block';
+    import '@profpowell/browser-window';
+  </script>
+
+  <!-- html-star for navigation (from public/dist) -->
+  <script type="module" src="/dist/html-star.js"></script>
+
+  <script>
+    // Update mobile menu active state on navigation
+    window.addEventListener('htmlstar:navigated', (e) => {
+      const currentPath = new URL(e.detail.url, location.origin).pathname;
+      let pathname = currentPath;
+
+      // Normalize paths
+      if (pathname === '/docs/' || pathname === '/docs/index.html' || pathname === '/') {
+        pathname = '/docs/introduction/';
+      }
+      if (!pathname.endsWith('/')) {
+        pathname = pathname + '/';
+      }
+
+      // Update mobile menu
+      document.querySelectorAll('.mobile-menu-nav a[aria-current]').forEach(a => {
+        a.removeAttribute('aria-current');
+      });
+      const mobileActiveLink = document.querySelector(`.mobile-menu-nav a[href="${pathname}"]`) ||
+                               document.querySelector(`.mobile-menu-nav a[href="${pathname.slice(0, -1)}"]`);
+      if (mobileActiveLink) {
+        mobileActiveLink.setAttribute('aria-current', 'page');
+      }
+
+      // Close mobile menu on navigation
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu?.matches(':popover-open')) {
+        mobileMenu.hidePopover();
+      }
+    });
+  </script>
+</body>
+</html>

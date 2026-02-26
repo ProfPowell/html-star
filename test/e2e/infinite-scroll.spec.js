@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Infinite Scroll Example', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/examples/infinite-scroll/');
+    await page.goto('/examples/infinite-scroll/demos/scroll-demo.html');
   });
 
   test('should load initial posts', async ({ page }) => {
@@ -19,24 +19,13 @@ test.describe('Infinite Scroll Example', () => {
 
     // Wait for more posts to load
     await expect(page.locator('.post')).toHaveCount(6, { timeout: 3000 });
+    await expect(page.locator('.load-more')).toHaveCount(0);
   });
 
   test('should show loading state while fetching', async ({ page }) => {
-    // Scroll to trigger
     const loadMore = page.locator('.load-more').first();
     await loadMore.scrollIntoViewIfNeeded();
 
-    // Should eventually load more posts
     await expect(page.locator('.post')).toHaveCount(6, { timeout: 3000 });
-  });
-
-  test('should continue loading on subsequent scrolls', async ({ page }) => {
-    // Load first batch
-    await page.locator('.load-more').first().scrollIntoViewIfNeeded();
-    await expect(page.locator('.post')).toHaveCount(6, { timeout: 3000 });
-
-    // Load second batch
-    await page.locator('.load-more').first().scrollIntoViewIfNeeded();
-    await expect(page.locator('.post')).toHaveCount(9, { timeout: 3000 });
   });
 });

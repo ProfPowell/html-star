@@ -11,8 +11,103 @@
 
 import { resolve, hasAttr } from './cascade.js';
 import { updateHistory } from './navigation.js';
-import { getFromCache, setInCache, parseDuration } from './cache.js';
+import { getFromCache, setInCache, parseDuration, parseCacheConfig, invalidateCacheByPattern } from './cache.js';
 import { swapWithTransition, hasViewTransitions } from './transitions.js';
+
+// Registry for custom swap strategies (e.g., morphing)
+const swapStrategies = new Map();
+let requestCounter = 0;
+
+/**
+ * Register a custom swap strategy
+ *
+ * @param {string} name
+ * @param {(target: HTMLElement, html: string, context?: Object) => void} handler
+ */
+export function registerSwapStrategy(name, handler) {
+  if (!name || typeof handler !== 'function') return;
+  swapStrategies.set(name, handler);
+}
+
+/**
+ * Unregister a custom swap strategy
+ *
+ * @param {string} name
+ */
+export function unregisterSwapStrategy(name) {
+  swapStrategies.delete(name);
+}
+
+/**
+ * Default morph strategy (optional)
+ * Uses global Idiomorph if present; falls back to innerHTML.
+ *
+ * @param {HTMLElement} target
+ * @param {string} html
+ */
+function defaultMorphSwap(target, html) {
+  const lib = typeof window !== 'undefined'
+    ? (window.Idiomorph || window.idiomorph)
+    : null;
+
+  if (lib) {
+    if (typeof lib.morph === 'function') {
+      lib.morph(target, html);
+      return;
+    }
+    if (typeof lib === 'function') {
+      lib(target, html);
+      return;
+    }
+  }
+
+  console.warn('htmlstar: morph strategy requested but no morphing library found. Falling back to inner swap.');
+  target.innerHTML = html;
+}
+
+// Register default morph strategy (opt-in via data-swap="morph")
+registerSwapStrategy('morph', defaultMorphSwap);
+
+// Track aria state so we can restore pre-existing values
+const ariaState = new WeakMap();
+
+function setAria(el, attr, value) {
+  if (!el || !attr) return;
+  let state = ariaState.get(el);
+  if (!state) {
+    state = {};
+    ariaState.set(el, state);
+  }
+
+  if (value) {
+    if (!(attr in state)) {
+      state[attr] = el.getAttribute(attr);
+    }
+    el.setAttribute(attr, 'true');
+  } else if (attr in state) {
+    const prev = state[attr];
+    if (prev === null) {
+      el.removeAttribute(attr);
+    } else {
+      el.setAttribute(attr, prev);
+    }
+    delete state[attr];
+  }
+
+  if (Object.keys(state).length === 0) {
+    ariaState.delete(el);
+  }
+}
+
+function dispatchRequestEvent(el, name, detail) {
+  if (!el) return;
+  const event = new CustomEvent(name, {
+    detail,
+    bubbles: true,
+    composed: true
+  });
+  el.dispatchEvent(event);
+}
 
 /**
  * Get URL from an element
@@ -64,9 +159,17 @@ export function shouldSkip(el, url) {
     // External URL
     if (u.origin !== location.origin) return true;
     // Anchor link on same page
-    if (u.hash && u.pathname === location.pathname) return true;
+    if (u.hash && u.pathname === location.pathname && u.search === location.search) return true;
   } catch {
     return true;
+  }
+
+  // Non-GET without a form or explicit include
+  const method = getMethod(el);
+  if (method !== 'GET') {
+    const hasForm = !!el.closest('form');
+    const hasInclude = !!el.dataset.include;
+    if (!hasForm && !hasInclude) return true;
   }
 
   // Download attribute
@@ -97,7 +200,12 @@ export function shouldSkip(el, url) {
  * @returns {Promise}
  */
 export function swap(target, html, strategy = 'inner') {
+  const customSwap = swapStrategies.get(strategy);
   const doSwap = () => {
+    if (customSwap) {
+      customSwap(target, html, { strategy });
+      return;
+    }
     switch (strategy) {
       case 'outer':
         target.outerHTML = html;
@@ -202,15 +310,19 @@ export async function handleRequest(el, e, onInit) {
 
   e?.preventDefault();
 
+  // Clear prior error state
+  delete el.dataset.error;
+  delete el.dataset.errorMessage;
+
   // Check for confirmation
   const confirmMsg = resolve(el, 'confirm');
   if (confirmMsg && !confirm(confirmMsg)) return;
 
-  // Resolve target
-  const targetSelector = resolve(el, 'target');
+  // Resolve target (may be overridden by server via X-HTMLStar-Retarget)
+  let targetSelector = resolve(el, 'target');
   if (!targetSelector) return;
 
-  const target = targetSelector === 'self'
+  let target = targetSelector === 'self'
     ? el
     : document.querySelector(targetSelector);
 
@@ -219,16 +331,38 @@ export async function handleRequest(el, e, onInit) {
     return;
   }
 
+  // Clear target error state on new request
+  delete target.dataset.error;
+
   const method = getMethod(el);
   const swapStrategy = resolve(el, 'swap') || 'inner';
+  const selectSelector = resolve(el, 'select');
+
+  const requestId = ++requestCounter;
+  const requestDetail = {
+    id: requestId,
+    url,
+    method,
+    target: targetSelector,
+    swap: swapStrategy,
+    select: selectSelector,
+    element: el
+  };
 
   // Set loading state
   el.dataset.loading = '';
   if (hasAttr(el, 'disable')) {
     el.disabled = true;
   }
+  setAria(el, 'aria-busy', true);
+  if (hasAttr(el, 'disable')) {
+    setAria(el, 'aria-disabled', true);
+  }
+  setAria(target, 'aria-busy', true);
 
   try {
+    dispatchRequestEvent(el, 'htmlstar:request-start', requestDetail);
+
     // Build request options
     const opts = {
       method,
@@ -244,6 +378,14 @@ export async function handleRequest(el, e, onInit) {
         Object.assign(opts.headers, JSON.parse(customHeaders));
       } catch (e) {
         console.warn('htmlstar: Invalid headers JSON', e);
+      }
+    }
+
+    // Send target/select headers when opt-in enabled (for server-side fragment detection)
+    if (hasAttr(el, 'sendHeaders')) {
+      opts.headers['X-HTMLStar-Target'] = targetSelector;
+      if (selectSelector) {
+        opts.headers['X-HTMLStar-Select'] = selectSelector;
       }
     }
 
@@ -282,31 +424,142 @@ export async function handleRequest(el, e, onInit) {
     // Make request
     const finalURL = opts.url || url;
 
-    // Check cache for GET requests
-    const cacheConfig = resolve(el, 'cache');
-    const cacheTTL = cacheConfig ? parseDuration(cacheConfig) : 0;
-    let html;
+    // Abort any in-flight request for this target to avoid race conditions
+    if (target._htmlstarAbort) {
+      target._htmlstarAbort.abort();
+    }
+    const controller = new AbortController();
+    target._htmlstarAbort = controller;
+    opts.signal = controller.signal;
 
-    if (method === 'GET' && cacheTTL > 0) {
-      const cached = getFromCache(finalURL, method);
+    // Resolve cache configuration
+    const cacheConfigStr = resolve(el, 'cache');
+    const prefetchConfig = resolve(el, 'prefetch');
+    const { ttl: cacheTTL, swr } = cacheConfigStr !== null
+      ? parseCacheConfig(cacheConfigStr)
+      : { ttl: 0, swr: false };
+    const prefetchEnabled = prefetchConfig !== null && prefetchConfig !== 'false';
+    const effectiveTTL = cacheTTL > 0
+      ? cacheTTL
+      : (prefetchEnabled ? parseDuration('true') : 0);
+    const cacheStorage = resolve(el, 'cacheStorage') || 'memory';
+    let html;
+    let servedFromCache = false;
+
+    // Check cache for GET requests
+    if (method === 'GET' && effectiveTTL > 0) {
+      const cached = getFromCache(finalURL, method, {
+        allowStale: swr,
+        storage: cacheStorage
+      });
       if (cached) {
-        html = cached;
+        html = cached.html;
+        servedFromCache = true;
+
+        // SWR: if stale, swap immediately then revalidate in background
+        if (swr && cached.isStale) {
+          // We have stale content — continue to fetch below
+          // but the swap will happen with stale content first
+        } else if (!cached.isStale) {
+          // Fresh cache hit — skip fetch entirely
+        }
       }
     }
 
-    // Fetch if not cached
-    if (!html) {
-      const res = await fetch(finalURL, opts);
+    // Fetch if not cached (or SWR revalidation needed)
+    let res;
+    const needsFetch = !html || (swr && servedFromCache);
 
-      if (!res.ok) {
-        throw new Error(res.statusText);
+    if (!servedFromCache || (swr && servedFromCache)) {
+      // For SWR with stale content, we already have html to swap.
+      // We still fetch to revalidate, but only if we didn't get a fresh hit.
+      if (servedFromCache && !swr) {
+        // Fresh cache hit, skip fetch
+      } else {
+        const fetchAndProcess = async () => {
+          const r = await fetch(finalURL, opts);
+
+          if (!r.ok) {
+            throw new Error(r.statusText);
+          }
+
+          // Check for server-side response headers
+          const redirectURL = r.headers.get('X-HTMLStar-Redirect');
+          if (redirectURL) {
+            window.location.href = redirectURL;
+            return { redirect: true };
+          }
+
+          const refresh = r.headers.get('X-HTMLStar-Refresh');
+          if (refresh === 'true' || refresh === '') {
+            window.location.reload();
+            return { redirect: true };
+          }
+
+          // Check for retarget header
+          const retargetSelector = r.headers.get('X-HTMLStar-Retarget');
+          if (retargetSelector) {
+            const newTarget = document.querySelector(retargetSelector);
+            if (newTarget) {
+              target = newTarget;
+              targetSelector = retargetSelector;
+            } else {
+              console.warn(`htmlstar: retarget "${retargetSelector}" not found, using original target`);
+            }
+          }
+
+          const text = await r.text();
+
+          // Cache GET responses
+          if (method === 'GET' && effectiveTTL > 0) {
+            setInCache(finalURL, method, text, effectiveTTL, cacheStorage);
+          }
+
+          return { html: text, res: r };
+        };
+
+        if (swr && servedFromCache) {
+          // SWR: revalidate in background after initial swap
+          // We'll kick this off after the swap below
+          const revalidate = fetchAndProcess().then(result => {
+            if (result?.redirect) return;
+            if (result?.html && result.html !== html) {
+              // Content changed — re-swap
+              let freshHtml = result.html;
+              if (hasAttr(el, 'oob')) freshHtml = processOOB(freshHtml);
+              if (selectSelector) freshHtml = extractFragment(freshHtml, selectSelector);
+              swap(target, freshHtml, swapStrategy).then(() => {
+                if (onInit && target.isConnected) onInit(target);
+              });
+              dispatchRequestEvent(el, 'htmlstar:request-end', {
+                ...requestDetail,
+                url: finalURL,
+                status: result.res?.status,
+                ok: result.res?.ok,
+                fromCache: false
+              });
+            }
+          }).catch(() => { /* SWR revalidation is best-effort */ });
+          // Store promise for testability but don't await it
+          el._htmlstarSWR = revalidate;
+        } else {
+          // Normal fetch
+          const result = await fetchAndProcess();
+          if (result?.redirect) return;
+          html = result.html;
+          res = result.res;
+        }
       }
+    }
 
-      html = await res.text();
-
-      // Cache GET responses
-      if (method === 'GET' && cacheTTL > 0) {
-        setInCache(finalURL, method, html, cacheTTL);
+    // Invalidate cache entries on non-GET success
+    if (method !== 'GET') {
+      const invalidatePatterns = resolve(el, 'cacheInvalidate');
+      if (invalidatePatterns) {
+        const patterns = invalidatePatterns.split(',').map(p => p.trim());
+        for (const pattern of patterns) {
+          if (pattern) invalidateCacheByPattern(pattern);
+        }
       }
     }
 
@@ -316,7 +569,6 @@ export async function handleRequest(el, e, onInit) {
     }
 
     // Extract fragment if specified (uses cascade)
-    const selectSelector = resolve(el, 'select');
     if (selectSelector) {
       html = extractFragment(html, selectSelector);
     }
@@ -339,7 +591,8 @@ export async function handleRequest(el, e, onInit) {
     // Update history with state for back/forward navigation
     updateHistory(el, finalURL, {
       target: targetSelector,
-      swap: swapStrategy
+      swap: swapStrategy,
+      select: selectSelector
     });
 
     // Success state (skip for outer swap as target is detached)
@@ -353,15 +606,45 @@ export async function handleRequest(el, e, onInit) {
       onInit(initTarget);
     }
 
+    // Dispatch navigation event for UI sync (e.g., updating active nav state)
+    window.dispatchEvent(new CustomEvent('htmlstar:navigated', {
+      detail: {
+        url: finalURL,
+        target: targetSelector,
+        swap: swapStrategy
+      }
+    }));
+
+    dispatchRequestEvent(el, 'htmlstar:request-end', {
+      ...requestDetail,
+      url: finalURL,
+      status: res?.status,
+      ok: res?.ok,
+      fromCache: !!html && !res
+    });
   } catch (err) {
+    if (err?.name === 'AbortError') {
+      dispatchRequestEvent(el, 'htmlstar:request-abort', requestDetail);
+      return;
+    }
     el.dataset.error = '';
     el.dataset.errorMessage = err.message;
     target.dataset.error = '';
     console.error('htmlstar:', err);
+    dispatchRequestEvent(el, 'htmlstar:request-error', {
+      ...requestDetail,
+      error: err
+    });
   } finally {
     delete el.dataset.loading;
     if (hasAttr(el, 'disable')) {
       el.disabled = false;
+    }
+    setAria(el, 'aria-busy', false);
+    setAria(el, 'aria-disabled', false);
+    setAria(target, 'aria-busy', false);
+    if (target._htmlstarAbort?.signal?.aborted || !target.isConnected) {
+      delete target._htmlstarAbort;
     }
   }
 }

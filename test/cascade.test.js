@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { resolve, hasAttr, resolveAll, DEFAULTS } from '../src/cascade.js';
+import { clearConfigCache } from '../src/config.js';
 
 describe('cascade.js', () => {
   let container;
@@ -13,6 +14,9 @@ describe('cascade.js', () => {
     container.remove();
     // Clean up any meta tags
     document.querySelectorAll('meta[name^="htmlstar:"]').forEach(m => m.remove());
+    // Clean up config scripts and cache
+    document.querySelectorAll('script[type="htmlstar/config"]').forEach(s => s.remove());
+    clearConfigCache();
     // Clean up html/body dataset
     delete document.documentElement.dataset.target;
     delete document.documentElement.dataset.swap;
@@ -91,6 +95,45 @@ describe('cascade.js', () => {
       meta.remove();
     });
 
+    it('should resolve defaults from JSON config', () => {
+      const script = document.createElement('script');
+      script.type = 'htmlstar/config';
+      script.textContent = JSON.stringify({
+        defaults: { target: '#app' }
+      });
+      document.head.appendChild(script);
+
+      container.innerHTML = '<a href="/test">Link</a>';
+      const el = container.querySelector('a');
+      expect(resolve(el, 'target')).toBe('#app');
+    });
+
+    it('should resolve selector rules from JSON config', () => {
+      const script = document.createElement('script');
+      script.type = 'htmlstar/config';
+      script.textContent = JSON.stringify({
+        selectors: { 'nav a': { push: true } }
+      });
+      document.head.appendChild(script);
+
+      container.innerHTML = '<nav><a href="/test">Link</a></nav>';
+      const el = container.querySelector('a');
+      expect(resolve(el, 'push')).toBe('true');
+    });
+
+    it('should let data-* override JSON config', () => {
+      const script = document.createElement('script');
+      script.type = 'htmlstar/config';
+      script.textContent = JSON.stringify({
+        selectors: { 'nav a': { push: true } }
+      });
+      document.head.appendChild(script);
+
+      container.innerHTML = '<nav><a href="/test" data-push="false">Link</a></nav>';
+      const el = container.querySelector('a');
+      expect(resolve(el, 'push')).toBe('false');
+    });
+
     it('should return default value for swap', () => {
       container.innerHTML = '<a href="/test" data-target="#main">Link</a>';
       const el = container.querySelector('a');
@@ -147,6 +190,24 @@ describe('cascade.js', () => {
       container.innerHTML = '<a href="/test" data-target="#main">Link</a>';
       const el = container.querySelector('a');
       expect(hasAttr(el, 'push')).toBe(false);
+    });
+
+    it('should return false for data-instant="false"', () => {
+      container.innerHTML = '<a href="/test" data-target="#main" data-instant="false">Link</a>';
+      const el = container.querySelector('a');
+      expect(hasAttr(el, 'instant')).toBe(false);
+    });
+
+    it('should return true for data-instant without value', () => {
+      container.innerHTML = '<a href="/test" data-target="#main" data-instant>Link</a>';
+      const el = container.querySelector('a');
+      expect(hasAttr(el, 'instant')).toBe(true);
+    });
+
+    it('should return true for data-instant="true"', () => {
+      container.innerHTML = '<a href="/test" data-target="#main" data-instant="true">Link</a>';
+      const el = container.querySelector('a');
+      expect(hasAttr(el, 'instant')).toBe(true);
     });
   });
 

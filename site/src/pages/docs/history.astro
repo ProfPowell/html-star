@@ -1,0 +1,128 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Callout from '../../components/Callout.astro';
+---
+<DocsLayout title="History & URLs" description="Manage browser history and URLs">
+  <h1>History &amp; URLs</h1>
+  <p class="lead">Manage browser history and URLs for proper navigation behavior with html&#9733;.</p>
+
+  <h2>Push vs Replace</h2>
+
+  <p>html&#9733; provides two ways to update the browser URL:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Attribute</th>
+        <th>History Effect</th>
+        <th>Back Button</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>data-push</code></td>
+        <td>Adds new entry</td>
+        <td>Returns to previous</td>
+      </tr>
+      <tr>
+        <td><code>data-replace</code></td>
+        <td>Replaces current entry</td>
+        <td>Skips this page</td>
+      </tr>
+      <tr>
+        <td>(neither)</td>
+        <td>No URL change</td>
+        <td>N/A</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>When to Use Each</h2>
+
+  <h3>data-push (Navigation)</h3>
+  <p>Use for navigation between pages:</p>
+  <code-block language="html">
+{`<nav data-target="#main" data-push>
+  <a href="/home">Home</a>
+  <a href="/about">About</a>
+  <a href="/contact">Contact</a>
+</nav>`}
+  </code-block>
+
+  <h3>data-replace (Filters/Pagination)</h3>
+  <p>Use when you don't want cluttered history:</p>
+  <code-block language="html">
+{`<!-- Pagination shouldn't add history for each page -->
+<div class="pagination" data-target="#results" data-replace>
+  <a href="/search?page=1">1</a>
+  <a href="/search?page=2">2</a>
+  <a href="/search?page=3">3</a>
+</div>`}
+  </code-block>
+
+  <h3>No URL Change (Inline Updates)</h3>
+  <p>Use when the update doesn't represent a new "page":</p>
+  <code-block language="html">
+{`<!-- Inline edit doesn't need a URL -->
+<button data-href="/users/123/edit"
+        data-target="#user-form">
+  Edit
+</button>`}
+  </code-block>
+
+  <h2>Back/Forward Navigation</h2>
+
+  <p>html&#9733; handles browser back/forward buttons by reloading the page. This ensures the correct state is shown without complex state management.</p>
+
+  <Callout type="info" title="Why reload?">
+    <p>html&#9733; prioritizes simplicity over complexity. Rather than maintaining a JavaScript-based history stack, it lets the browser do what it does best&mdash;navigate to URLs.</p>
+  </Callout>
+
+  <h2>Bookmarkable URLs</h2>
+
+  <p>Because html&#9733; uses real URLs, all your pages are bookmarkable and shareable. If someone shares a URL, they get the same page.</p>
+
+  <h2>Example: SPA Navigation</h2>
+
+  <code-block language="html">
+{`<!DOCTYPE html>
+<html lang="en" data-transitions>
+<body data-target="#main">
+  <nav data-push>
+    <a href="/">Home</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/settings">Settings</a>
+  </nav>
+
+  <main id="main">
+    <!-- Content here -->
+  </main>
+</body>
+</html>`}
+  </code-block>
+
+  <p>This gives you:</p>
+  <ul>
+    <li>&#10003; SPA-like navigation (no full page reload)</li>
+    <li>&#10003; Working back/forward buttons</li>
+    <li>&#10003; Bookmarkable URLs</li>
+    <li>&#10003; Works without JavaScript (graceful degradation)</li>
+  </ul>
+
+  <h2>Inheritance</h2>
+
+  <p>Both <code>data-push</code> and <code>data-replace</code> inherit from ancestors:</p>
+
+  <code-block language="html">
+{`<nav data-target="#main" data-push>
+  <!-- All links here will push -->
+  <a href="/home">Home</a>
+  <a href="/about">About</a>
+</nav>
+
+<aside data-target="#sidebar">
+  <!-- These won't push (no data-push inherited) -->
+  <a href="/help">Help</a>
+</aside>`}
+  </code-block>
+</DocsLayout>

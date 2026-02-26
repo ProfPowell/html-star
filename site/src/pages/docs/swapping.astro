@@ -1,0 +1,160 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Callout from '../../components/Callout.astro';
+---
+<DocsLayout title="Content Swapping" description="Control how content is replaced with swap strategies">
+  <h1>Content Swapping</h1>
+  <p class="lead">Control how fetched content replaces existing content with swap strategies.</p>
+
+  <h2>Swap Strategies</h2>
+
+  <p>Use <code>data-swap</code> to control how content is inserted:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Strategy</th>
+        <th>Description</th>
+        <th>Use Case</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>inner</code></td>
+        <td>Replace innerHTML (default)</td>
+        <td>Most page content</td>
+      </tr>
+      <tr>
+        <td><code>outer</code></td>
+        <td>Replace entire element</td>
+        <td>Updating a component</td>
+      </tr>
+      <tr>
+        <td><code>prepend</code></td>
+        <td>Insert at beginning</td>
+        <td>New notifications</td>
+      </tr>
+      <tr>
+        <td><code>append</code></td>
+        <td>Insert at end</td>
+        <td>Infinite scroll</td>
+      </tr>
+      <tr>
+        <td><code>before</code></td>
+        <td>Insert before element</td>
+        <td>Add row above</td>
+      </tr>
+      <tr>
+        <td><code>after</code></td>
+        <td>Insert after element</td>
+        <td>Add row below</td>
+      </tr>
+      <tr>
+        <td><code>delete</code></td>
+        <td>Remove element</td>
+        <td>Delete item from list</td>
+      </tr>
+      <tr>
+        <td><code>none</code></td>
+        <td>Don't swap</td>
+        <td>Fire-and-forget requests</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Examples</h2>
+
+  <h3>Inner (Default)</h3>
+  <code-block language="html">
+{`<a href="/page" data-target="#content">Load</a>
+<div id="content">Old content replaced</div>`}
+  </code-block>
+
+  <h3>Append (Infinite Scroll)</h3>
+  <code-block language="html">
+{`<ul id="feed">
+  <li>Post 1</li>
+  <li>Post 2</li>
+</ul>
+<button data-href="/posts?page=2"
+        data-target="#feed"
+        data-swap="append">
+  Load More
+</button>`}
+  </code-block>
+
+  <h3>Prepend (Notifications)</h3>
+  <code-block language="html">
+{`<ul id="notifications" data-sse="/events" data-swap="prepend">
+  <!-- New items appear at top -->
+</ul>`}
+  </code-block>
+
+  <h3>Delete</h3>
+  <code-block language="html">
+{`<tr id="user-123">
+  <td>John Doe</td>
+  <td>
+    <button data-href="/users/123"
+            data-method="delete"
+            data-target="#user-123"
+            data-swap="delete">
+      Remove
+    </button>
+  </td>
+</tr>`}
+  </code-block>
+
+  <h2>Fragment Selection</h2>
+
+  <p>Use <code>data-select</code> to extract a portion of the response:</p>
+
+  <code-block language="html">
+{`<a href="/full-page"
+   data-target="#sidebar"
+   data-select="#sidebar-content">
+  Load Sidebar
+</a>`}
+  </code-block>
+
+  <p>This fetches <code>/full-page</code> but only inserts the <code>#sidebar-content</code> element from the response.</p>
+
+  <h2>Target Options</h2>
+
+  <h3>CSS Selector</h3>
+  <code-block language="text">
+{`data-target="#main"
+data-target=".content-area"
+data-target="[data-content]"`}
+  </code-block>
+
+  <h3>Self</h3>
+  <code-block language="html">
+{`<div data-href="/api/status"
+     data-target="self"
+     data-trigger="load">
+  Loading...
+</div>`}
+  </code-block>
+
+  <h2>Out-of-Band Swaps</h2>
+
+  <p>Update multiple elements from a single response using <code>data-oob</code>:</p>
+
+  <code-block language="html">
+{`<!-- In your response HTML -->
+<div id="notification-count" data-oob data-swap="outer">
+  <span class="badge">5</span>
+</div>
+
+<div id="main-content">
+  Main response content here
+</div>`}
+  </code-block>
+
+  <p>Elements with <code>data-oob</code> are swapped into matching elements by ID, regardless of the main target.</p>
+
+  <Callout type="tip" title="Cascade Reminder">
+    <p><code>data-swap</code> inherits from ancestors. Set a default on a container, override only where needed.</p>
+  </Callout>
+</DocsLayout>

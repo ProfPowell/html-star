@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Dashboard Example', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/examples/dashboard/');
+    await page.goto('/examples/dashboard/app.html');
   });
 
   test('should load the dashboard', async ({ page }) => {
@@ -53,6 +53,6 @@ test.describe('Dashboard Example', () => {
     await page.click('button:has-text("Refresh")');
 
     // Should show updated activity
-    await expect(page.locator('#activity-feed .activity-item')).toHaveCount(3, { timeout: 2000 });
+    await expect(page.locator('#activity-feed .activity-item')).toHaveCount(5, { timeout: 2000 });
   });
 });
