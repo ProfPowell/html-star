@@ -59,4 +59,36 @@ test.describe('SPA Navigation Example', () => {
     await navigationPromise;
     await expect(page.locator('#main h2')).toContainText('Users');
   });
+
+  test('should navigate multiple pages sequentially', async ({ page }) => {
+    // Navigate through all three pages
+    await page.click('nav a[href*="home.html"]');
+    await expect(page.locator('#main h2')).toContainText('Home');
+
+    await page.click('nav a[href*="users.html"]');
+    await expect(page.locator('#main h2')).toContainText('Users');
+
+    await page.click('nav a[href*="settings.html"]');
+    await expect(page.locator('#main h2')).toContainText('Settings');
+
+    // All three pages navigated successfully via AJAX
+    await expect(page).toHaveURL(/settings\.html/);
+  });
+
+  test('should update URL without full page reload', async ({ page }) => {
+    // Track navigation events (full page loads)
+    let fullNavCount = 0;
+    page.on('load', () => fullNavCount++);
+
+    // Navigate to Users via htmlstar
+    await page.click('nav a[href*="users.html"]');
+    await expect(page.locator('#main h2')).toContainText('Users');
+
+    // Navigate to Settings
+    await page.click('nav a[href*="settings.html"]');
+    await expect(page.locator('#main h2')).toContainText('Settings');
+
+    // No additional full page loads should have occurred after initial
+    expect(fullNavCount).toBe(0);
+  });
 });
