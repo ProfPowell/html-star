@@ -1,12 +1,14 @@
 {
   "name": "html-star",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "A platform-native hypermedia framework for modern browsers",
   "type": "module",
   "main": "dist/html-star.umd.cjs",
   "module": "dist/html-star.js",
+  "types": "dist/html-star.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/html-star.d.ts",
       "import": "./dist/html-star.js",
       "require": "./dist/html-star.umd.cjs"
     }

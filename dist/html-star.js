@@ -1,5 +1,5 @@
-let N = null;
-function Ge() {
+let U = null;
+function Ye() {
   const e = document.querySelector('script[type="htmlstar/config"]');
   if (!e) return null;
   try {
@@ -8,7 +8,7 @@ function Ge() {
     return console.error("htmlstar: Invalid JSON config", t), null;
   }
 }
-function Ue() {
+function Ve() {
   const e = {}, t = document.querySelectorAll('meta[name^="htmlstar:"]');
   for (const r of t) {
     const n = r.getAttribute("name").replace("htmlstar:", ""), s = r.getAttribute("content");
@@ -16,50 +16,50 @@ function Ue() {
   }
   return e;
 }
-function We(e) {
+function Ke(e) {
   return e.replace(/-([a-z])/g, (t, r) => r.toUpperCase());
 }
-function $e(e) {
+function Je(e) {
   return e.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 }
-function Se(e, t) {
+function Le(e, t) {
   for (const r of t)
     if (e[r] !== void 0)
       return String(e[r]);
 }
-function Le(e = !1) {
-  if (N && !e)
-    return N;
-  const t = Ge() || {};
-  return N = {
+function Pe(e = !1) {
+  if (U && !e)
+    return U;
+  const t = Ye() || {};
+  return U = {
     defaults: {
-      ...Ue(),
+      ...Ve(),
       ...t.defaults || {}
     },
     selectors: t.selectors || {}
-  }, N;
+  }, U;
 }
-function be(e, t) {
-  const r = Le(), n = String(t), s = Array.from(/* @__PURE__ */ new Set([
+function Ae(e, t) {
+  const r = Pe(), n = String(t), s = Array.from(/* @__PURE__ */ new Set([
     n,
-    We(n),
-    $e(n)
+    Ke(n),
+    Je(n)
   ]));
-  for (const [i, o] of Object.entries(r.selectors))
-    if (e.matches(i)) {
-      const a = Se(o, s);
-      if (a !== void 0) return a;
+  for (const [a, o] of Object.entries(r.selectors))
+    if (e.matches(a)) {
+      const i = Le(o, s);
+      if (i !== void 0) return i;
     }
-  return Se(r.defaults, s);
+  return Le(r.defaults, s);
 }
-function je() {
-  N = null;
+function ze() {
+  U = null;
 }
-const M = {
+const D = {
   swap: "inner",
   transitions: "true",
   debounce: 300
-}, ve = /* @__PURE__ */ new Set([
+}, ke = /* @__PURE__ */ new Set([
   "target",
   "swap",
   "select",
@@ -71,18 +71,22 @@ const M = {
   "cache",
   "cacheStorage",
   "sendHeaders",
-  "instant"
+  "instant",
+  "errorTarget",
+  "loadingTarget",
+  "loadingClass",
+  "queue"
 ]);
-function Xe(e) {
+function Be(e) {
   return e.replace(/-([a-z])/g, (t, r) => r.toUpperCase());
 }
-function u(e, t) {
-  const r = Xe(t);
-  if (!(ve.has(t) || ve.has(r))) {
+function l(e, t) {
+  const r = Be(t);
+  if (!(ke.has(t) || ke.has(r))) {
     if (e.dataset && e.dataset[r] !== void 0)
       return e.dataset[r];
-    const o = be(e, t);
-    return o !== void 0 ? o : M[r] ?? M[t] ?? null;
+    const o = Ae(e, t);
+    return o !== void 0 ? o : D[r] ?? D[t] ?? null;
   }
   let s = e;
   for (; s && s !== document; ) {
@@ -90,14 +94,14 @@ function u(e, t) {
       return s.dataset[r];
     s = s.parentElement;
   }
-  const i = be(e, t);
-  return i !== void 0 ? i : M[r] ?? M[t] ?? null;
+  const a = Ae(e, t);
+  return a !== void 0 ? a : D[r] ?? D[t] ?? null;
 }
 function w(e, t) {
-  const r = u(e, t);
+  const r = l(e, t);
   return r === null ? !1 : r === "" ? !0 : r !== "false";
 }
-function Ye(e) {
+function Ze(e) {
   const t = [
     "target",
     "swap",
@@ -119,18 +123,23 @@ function Ye(e) {
     "disable",
     "prefetch",
     "cache",
+    "cacheStorage",
     "sendHeaders",
-    "instant"
+    "instant",
+    "errorTarget",
+    "loadingTarget",
+    "loadingClass",
+    "queue"
   ], r = {};
   for (const n of t) {
-    const s = u(e, n);
+    const s = l(e, n);
     s !== null && (r[n] = s);
   }
   return r;
 }
-const F = typeof window < "u" && "navigation" in window;
-let B = null;
-function ke(e, t, r) {
+const W = typeof window < "u" && "navigation" in window;
+let ne = null;
+function Re(e, t, r) {
   var s;
   const n = {
     ...r,
@@ -140,7 +149,7 @@ function ke(e, t, r) {
     // Mark as html-star navigation for traverse detection
   };
   if (w(e, "push")) {
-    const i = {
+    const a = {
       target: r.target,
       swap: r.swap,
       select: r.select,
@@ -148,10 +157,10 @@ function ke(e, t, r) {
       timestamp: Date.now(),
       htmlStar: !0
     };
-    (s = history.state) != null && s.htmlStar || history.replaceState(i, ""), F && navigation.updateCurrentEntry({ state: i }), history.pushState(n, "", t), F && navigation.updateCurrentEntry({ state: n });
-  } else w(e, "replace") && (history.replaceState(n, "", t), F && navigation.updateCurrentEntry({ state: n }));
+    (s = history.state) != null && s.htmlStar || history.replaceState(a, ""), W && navigation.updateCurrentEntry({ state: a }), history.pushState(n, "", t), W && navigation.updateCurrentEntry({ state: n });
+  } else w(e, "replace") && (history.replaceState(n, "", t), W && navigation.updateCurrentEntry({ state: n }));
 }
-async function Ie(e, t) {
+async function De(e, t) {
   if (!(t != null && t.htmlStar) || !(t != null && t.target)) {
     location.reload();
     return;
@@ -164,9 +173,9 @@ async function Ie(e, t) {
       throw new Error(r.statusText);
     let n = await r.text();
     const s = document.querySelector(t.target);
-    t.select && (n = Q(n, t.select)), s && (await E(s, n, t.swap || "inner"), typeof t.scrollY == "number" && requestAnimationFrame(() => {
+    t.select && (n = se(n, t.select)), s && (await L(s, n, t.swap || "inner"), typeof t.scrollY == "number" && requestAnimationFrame(() => {
       window.scrollTo(0, t.scrollY);
-    }), B && B(s), window.dispatchEvent(new CustomEvent("htmlstar:navigated", {
+    }), ne && ne(s), window.dispatchEvent(new CustomEvent("htmlstar:navigated", {
       detail: {
         url: e,
         target: t.target,
@@ -178,7 +187,7 @@ async function Ie(e, t) {
     console.error("htmlstar: navigation error", r), location.reload();
   }
 }
-function Ve() {
+function Qe() {
   navigation.addEventListener("navigate", (e) => {
     if (e.navigationType !== "traverse" || !e.canIntercept) return;
     const t = e.destination.getState();
@@ -190,26 +199,26 @@ function Ve() {
       scroll: "after-transition",
       focusReset: "after-transition",
       async handler() {
-        await Ie(e.destination.url, t);
+        await De(e.destination.url, t);
       }
     });
   });
 }
-function Ke() {
+function et() {
   window.addEventListener("popstate", async (e) => {
-    await Ie(location.href, e.state);
+    await De(location.href, e.state);
   });
 }
-function Je(e) {
-  B = e, F ? Ve() : Ke();
+function tt(e) {
+  ne = e, W ? Qe() : et();
 }
-const Z = 300 * 1e3, O = "htmlstar:cache:";
-function R(e) {
+const re = 300 * 1e3, x = "htmlstar:cache:";
+function F(e) {
   if (e == null || e === !1 || e === "false") return 0;
-  if (e === !0) return Z;
+  if (e === !0) return re;
   if (typeof e == "number" && Number.isFinite(e)) return e;
   const t = String(e).trim();
-  if (t === "" || t === "true") return Z;
+  if (t === "" || t === "true") return re;
   const r = t.match(/^(\d+)(s|m|h|d)?$/);
   if (!r) return 0;
   const n = parseInt(r[1], 10);
@@ -226,87 +235,87 @@ function R(e) {
       return n * 1e3;
   }
 }
-function qe(e) {
+function Oe(e) {
   if (e == null) return { ttl: 0, swr: !1 };
   const t = String(e).trim();
   if (t.startsWith("swr:")) {
     const r = t.slice(4);
-    return { ttl: R(r || "true"), swr: !0 };
+    return { ttl: F(r || "true"), swr: !0 };
   }
-  return t === "swr" ? { ttl: Z, swr: !0 } : { ttl: R(e), swr: !1 };
+  return t === "swr" ? { ttl: re, swr: !0 } : { ttl: F(e), swr: !1 };
 }
 const S = /* @__PURE__ */ new Map();
-function ne(e, t = "GET") {
+function ie(e, t = "GET") {
   return `${t}:${e}`;
 }
-function re(e, t = "GET", r = {}) {
-  const { allowStale: n = !1, storage: s = "memory" } = r, i = ne(e, t);
-  let o = S.get(i);
-  if (!o && s === "session" && (o = et(i), o && S.set(i, o)), !o) return null;
-  const a = Date.now() > o.timestamp + o.ttl;
-  return a && !n ? (S.delete(i), oe(i), null) : { html: o.html, isStale: a };
+function ce(e, t = "GET", r = {}) {
+  const { allowStale: n = !1, storage: s = "memory" } = r, a = ie(e, t);
+  let o = S.get(a);
+  if (!o && s === "session" && (o = at(a), o && S.set(a, o)), !o) return null;
+  const i = Date.now() > o.timestamp + o.ttl;
+  return i && !n ? (S.delete(a), fe(a), null) : { html: o.html, isStale: i };
 }
-function se(e, t, r, n, s = "memory") {
+function le(e, t, r, n, s = "memory") {
   if (n <= 0) return;
-  const i = ne(e, t), o = { html: r, timestamp: Date.now(), ttl: n };
-  S.set(i, o), s === "session" && Qe(i, o);
+  const a = ie(e, t), o = { html: r, timestamp: Date.now(), ttl: n };
+  S.set(a, o), s === "session" && ot(a, o);
 }
-function ze(e, t = "GET") {
-  const r = ne(e, t);
-  S.delete(r), oe(r);
+function nt(e, t = "GET") {
+  const r = ie(e, t);
+  S.delete(r), fe(r);
 }
-function Me(e) {
+function xe(e) {
   const t = typeof e == "string" ? new RegExp(e) : e;
   for (const r of S.keys()) {
     const n = r.replace(/^[A-Z]+:/, "");
-    t.test(n) && (S.delete(r), oe(r));
+    t.test(n) && (S.delete(r), fe(r));
   }
   if (typeof sessionStorage < "u")
     for (let r = sessionStorage.length - 1; r >= 0; r--) {
       const n = sessionStorage.key(r);
-      if (n != null && n.startsWith(O)) {
-        const i = n.slice(O.length).replace(/^[A-Z]+:/, "");
-        t.test(i) && sessionStorage.removeItem(n);
+      if (n != null && n.startsWith(x)) {
+        const a = n.slice(x.length).replace(/^[A-Z]+:/, "");
+        t.test(a) && sessionStorage.removeItem(n);
       }
     }
 }
-function Be() {
+function rt() {
   if (S.clear(), typeof sessionStorage < "u")
     for (let e = sessionStorage.length - 1; e >= 0; e--) {
       const t = sessionStorage.key(e);
-      t != null && t.startsWith(O) && sessionStorage.removeItem(t);
+      t != null && t.startsWith(x) && sessionStorage.removeItem(t);
     }
 }
-function Ze() {
+function st() {
   return {
     size: S.size,
     keys: Array.from(S.keys())
   };
 }
-function Qe(e, t) {
+function ot(e, t) {
   if (!(typeof sessionStorage > "u"))
     try {
-      sessionStorage.setItem(O + e, JSON.stringify(t));
+      sessionStorage.setItem(x + e, JSON.stringify(t));
     } catch {
     }
 }
-function et(e) {
+function at(e) {
   if (typeof sessionStorage > "u") return null;
   try {
-    const t = sessionStorage.getItem(O + e);
+    const t = sessionStorage.getItem(x + e);
     return t ? JSON.parse(t) : null;
   } catch {
     return null;
   }
 }
-function oe(e) {
-  typeof sessionStorage > "u" || sessionStorage.removeItem(O + e);
+function fe(e) {
+  typeof sessionStorage > "u" || sessionStorage.removeItem(x + e);
 }
-const U = 150;
-function Pe() {
+const Y = 150;
+function Fe() {
   return typeof document < "u" && typeof document.startViewTransition == "function";
 }
-function Ee(e, t = U) {
+function Ie(e, t = Y) {
   return new Promise((r) => {
     let n = !1;
     const s = () => {
@@ -315,50 +324,50 @@ function Ee(e, t = U) {
     e.addEventListener("transitionend", s, { once: !0 }), setTimeout(s, t + 50);
   });
 }
-async function _e(e, t, r = {}) {
+async function Ne(e, t, r = {}) {
   const {
-    duration: n = U,
+    duration: n = Y,
     skipFallback: s = !1
   } = r;
-  if (Pe())
+  if (Fe())
     return document.startViewTransition(t).finished;
   if (s)
     return t(), Promise.resolve();
   try {
-    e.classList.add("htmlstar-swapping"), await Ee(e, n), t(), e.classList.remove("htmlstar-swapping"), e.classList.add("htmlstar-settling"), await Ee(e, n), e.classList.remove("htmlstar-settling");
-  } catch (i) {
-    throw e.classList.remove("htmlstar-swapping", "htmlstar-settling"), i;
+    e.classList.add("htmlstar-swapping"), await Ie(e, n), t(), e.classList.remove("htmlstar-swapping"), e.classList.add("htmlstar-settling"), await Ie(e, n), e.classList.remove("htmlstar-settling");
+  } catch (a) {
+    throw e.classList.remove("htmlstar-swapping", "htmlstar-settling"), a;
   }
 }
-function tt(e, t) {
+function it(e, t) {
   e.style.viewTransitionName = t;
 }
-function nt(e) {
+function ct(e) {
   e.style.viewTransitionName = "";
 }
-function rt() {
+function lt() {
   if (typeof document > "u" || document.getElementById("htmlstar-transitions-css")) return;
   const e = document.createElement("style");
   e.id = "htmlstar-transitions-css", e.textContent = `
     .htmlstar-swapping {
       opacity: 0;
-      transition: opacity ${U}ms ease-out;
+      transition: opacity ${Y}ms ease-out;
     }
     .htmlstar-settling {
       opacity: 1;
-      transition: opacity ${U}ms ease-in;
+      transition: opacity ${Y}ms ease-in;
     }
   `, document.head.appendChild(e);
 }
-const ie = /* @__PURE__ */ new Map();
-let st = 0;
-function Oe(e, t) {
-  !e || typeof t != "function" || ie.set(e, t);
+const ue = /* @__PURE__ */ new Map();
+let ft = 0;
+function He(e, t) {
+  !e || typeof t != "function" || ue.set(e, t);
 }
-function ot(e) {
-  ie.delete(e);
+function ut(e) {
+  ue.delete(e);
 }
-function it(e, t) {
+function dt(e, t) {
   const r = typeof window < "u" ? window.Idiomorph || window.idiomorph : null;
   if (r) {
     if (typeof r.morph == "function") {
@@ -372,20 +381,20 @@ function it(e, t) {
   }
   console.warn("htmlstar: morph strategy requested but no morphing library found. Falling back to inner swap."), e.innerHTML = t;
 }
-Oe("morph", it);
-const K = /* @__PURE__ */ new WeakMap();
-function q(e, t, r) {
+He("morph", dt);
+const Q = /* @__PURE__ */ new WeakMap();
+function R(e, t, r) {
   if (!e || !t) return;
-  let n = K.get(e);
-  if (n || (n = {}, K.set(e, n)), r)
+  let n = Q.get(e);
+  if (n || (n = {}, Q.set(e, n)), r)
     t in n || (n[t] = e.getAttribute(t)), e.setAttribute(t, "true");
   else if (t in n) {
     const s = n[t];
     s === null ? e.removeAttribute(t) : e.setAttribute(t, s), delete n[t];
   }
-  Object.keys(n).length === 0 && K.delete(e);
+  Object.keys(n).length === 0 && Q.delete(e);
 }
-function D(e, t, r) {
+function G(e, t, r) {
   if (!e) return;
   const n = new CustomEvent(t, {
     detail: r,
@@ -394,28 +403,28 @@ function D(e, t, r) {
   });
   e.dispatchEvent(n);
 }
-function W(e) {
+function V(e) {
   return e.dataset.href || e.href || e.action || e.formAction || null;
 }
-function $(e) {
+function K(e) {
   return (e.dataset.method || e.method || e.formMethod || "GET").toUpperCase();
 }
-function j(e, t) {
-  if (u(e, "target") === "" || !t) return !0;
+function J(e, t) {
+  if (l(e, "target") === "" || !t) return !0;
   try {
     const n = new URL(t, location.href);
     if (n.origin !== location.origin || n.hash && n.pathname === location.pathname && n.search === location.search) return !0;
   } catch {
     return !0;
   }
-  if ($(e) !== "GET") {
+  if (K(e) !== "GET") {
     const n = !!e.closest("form"), s = !!e.dataset.include;
     if (!n && !s) return !0;
   }
   return !!(e.hasAttribute("download") || e.target === "_blank");
 }
-function E(e, t, r = "inner") {
-  const n = ie.get(r), s = () => {
+function L(e, t, r = "inner") {
+  const n = ue.get(r), s = () => {
     if (n) {
       n(e, t, { strategy: r });
       return;
@@ -448,397 +457,402 @@ function E(e, t, r = "inner") {
         e.innerHTML = t;
     }
   };
-  return u(e, "transitions") === "false" ? (s(), Promise.resolve()) : _e(e, s, {
+  return l(e, "transitions") === "false" ? (s(), Promise.resolve()) : Ne(e, s, {
     skipFallback: r === "outer" || r === "delete"
     // Skip fallback for element replacement
   });
 }
-function Q(e, t) {
+function se(e, t) {
   if (!t) return e;
   const n = new DOMParser().parseFromString(e, "text/html").querySelectorAll(t);
   return n.length > 0 ? Array.from(n).map((s) => s.innerHTML).join("") : e;
 }
-function Te(e) {
+function qe(e) {
   const t = new DOMParser().parseFromString(e, "text/html"), r = t.querySelectorAll("[data-oob]");
   for (const n of r) {
     const s = n.id;
     if (s) {
-      const i = document.getElementById(s);
-      if (i) {
+      const a = document.getElementById(s);
+      if (a) {
         const o = n.dataset.swap || "outer";
-        E(i, n.outerHTML, o);
+        L(a, n.outerHTML, o);
       }
     }
     n.remove();
   }
   return t.body.innerHTML;
 }
-async function P(e, t, r) {
-  var fe, ue;
-  const n = W(e);
-  if (j(e, n)) return;
+async function q(e, t, r) {
+  var ge, ye;
+  const n = V(e);
+  if (J(e, n)) return;
   t == null || t.preventDefault(), delete e.dataset.error, delete e.dataset.errorMessage;
-  const s = u(e, "confirm");
+  const s = l(e, "confirm");
   if (s && !confirm(s)) return;
-  let i = u(e, "target");
-  if (!i) return;
-  let o = i === "self" ? e : document.querySelector(i);
+  let a = l(e, "target");
+  if (!a) return;
+  let o = a === "self" ? e : document.querySelector(a);
   if (!o) {
-    console.warn(`htmlstar: target "${i}" not found`);
+    console.warn(`htmlstar: target "${a}" not found`);
     return;
   }
   delete o.dataset.error;
-  const a = $(e), m = u(e, "swap") || "inner", c = u(e, "select"), g = {
-    id: ++st,
+  const i = l(e, "errorTarget"), f = i ? document.querySelector(i) : null, u = l(e, "loadingTarget"), p = u ? document.querySelector(u) : null, g = l(e, "loadingClass"), he = l(e, "queue") || "last";
+  if (he === "first" && e._htmlstarInFlight)
+    return;
+  const b = K(e), v = l(e, "swap") || "inner", T = l(e, "select"), pe = o, H = {
+    id: ++ft,
     url: n,
-    method: a,
-    target: i,
-    swap: m,
-    select: c,
+    method: b,
+    target: a,
+    swap: v,
+    select: T,
     element: e
   };
-  e.dataset.loading = "", w(e, "disable") && (e.disabled = !0), q(e, "aria-busy", !0), w(e, "disable") && q(e, "aria-disabled", !0), q(o, "aria-busy", !0);
+  e.dataset.loading = "", e._htmlstarInFlight = !0, w(e, "disable") && (e.disabled = !0), R(e, "aria-busy", !0), w(e, "disable") && R(e, "aria-disabled", !0), R(o, "aria-busy", !0), p && (p.hidden = !1), g && (e.classList.add(g), pe.classList.add(g)), f && (f.hidden = !0);
   try {
-    D(e, "htmlstar:request-start", g);
+    G(e, "htmlstar:request-start", H);
     const h = {
-      method: a,
+      method: b,
       headers: {
         "X-Requested-With": "htmlstar"
       }
-    }, le = e.dataset.headers;
-    if (le)
+    }, $ = e.dataset.headers;
+    if ($)
       try {
-        Object.assign(h.headers, JSON.parse(le));
-      } catch (l) {
-        console.warn("htmlstar: Invalid headers JSON", l);
+        Object.assign(h.headers, JSON.parse($));
+      } catch (d) {
+        console.warn("htmlstar: Invalid headers JSON", d);
       }
-    if (w(e, "sendHeaders") && (h.headers["X-HTMLStar-Target"] = i, c && (h.headers["X-HTMLStar-Select"] = c)), a !== "GET") {
-      const l = e.closest("form");
-      l && (h.body = new FormData(l));
+    if (w(e, "sendHeaders") && (h.headers["X-HTMLStar-Target"] = a, T && (h.headers["X-HTMLStar-Select"] = T)), b !== "GET") {
+      const d = e.closest("form");
+      d && (h.body = new FormData(d));
     }
-    const Y = e.dataset.include;
-    if (Y) {
-      const l = h.body || new FormData(), d = Y === "self" ? [e] : document.querySelectorAll(Y);
-      for (const f of d)
-        f.name && l.append(f.name, f.value);
-      if (a === "GET") {
-        const f = new URLSearchParams(l), A = n.includes("?") ? "&" : "?";
-        h.url = n + A + f.toString();
+    const B = e.dataset.include;
+    if (B) {
+      const d = h.body || new FormData(), m = B === "self" ? [e] : document.querySelectorAll(B);
+      for (const c of m)
+        c.name && d.append(c.name, c.value);
+      if (b === "GET") {
+        const c = new URLSearchParams(d), k = n.includes("?") ? "&" : "?";
+        h.url = n + k + c.toString();
       } else
-        h.body = l;
+        h.body = d;
     }
-    const T = h.url || n;
-    o._htmlstarAbort && o._htmlstarAbort.abort();
-    const de = new AbortController();
-    o._htmlstarAbort = de, h.signal = de.signal;
-    const me = u(e, "cache"), he = u(e, "prefetch"), { ttl: pe, swr: k } = me !== null ? qe(me) : { ttl: 0, swr: !1 }, He = he !== null && he !== "false", V = pe > 0 ? pe : He ? R("true") : 0, ge = u(e, "cacheStorage") || "memory";
-    let y, I = !1;
-    if (a === "GET" && V > 0) {
-      const l = re(T, a, {
-        allowStale: k,
-        storage: ge
+    const A = h.url || n;
+    he !== "all" && o._htmlstarAbort && o._htmlstarAbort.abort();
+    const we = new AbortController();
+    o._htmlstarAbort = we, h.signal = we.signal;
+    const Se = l(e, "cache"), be = l(e, "prefetch"), { ttl: ve, swr: _ } = Se !== null ? Oe(Se) : { ttl: 0, swr: !1 }, Xe = be !== null && be !== "false", Z = ve > 0 ? ve : Xe ? F("true") : 0, Te = l(e, "cacheStorage") || "memory";
+    let y, P = !1;
+    if (b === "GET" && Z > 0) {
+      const d = ce(A, b, {
+        allowStale: _,
+        storage: Te
       });
-      l && (y = l.html, I = !0, k && l.isStale || l.isStale);
+      d && (y = d.html, P = !0, _ && d.isStale || d.isStale);
     }
-    let b;
-    const It = !y || k && I;
-    if ((!I || k && I) && !(I && !k)) {
-      const l = async () => {
-        const d = await fetch(T, h);
-        if (!d.ok)
-          throw new Error(d.statusText);
-        const f = d.headers.get("X-HTMLStar-Redirect");
-        if (f)
-          return window.location.href = f, { redirect: !0 };
-        const A = d.headers.get("X-HTMLStar-Refresh");
-        if (A === "true" || A === "")
+    let E;
+    const Ot = !y || _ && P;
+    if ((!P || _ && P) && !(P && !_)) {
+      const d = async () => {
+        const m = await fetch(A, h);
+        if (!m.ok)
+          throw new Error(m.statusText);
+        const c = m.headers.get("X-HTMLStar-Redirect");
+        if (c)
+          return window.location.href = c, { redirect: !0 };
+        const k = m.headers.get("X-HTMLStar-Refresh");
+        if (k === "true" || k === "")
           return window.location.reload(), { redirect: !0 };
-        const C = d.headers.get("X-HTMLStar-Retarget");
-        if (C) {
-          const we = document.querySelector(C);
-          we ? (o = we, i = C) : console.warn(`htmlstar: retarget "${C}" not found, using original target`);
+        const I = m.headers.get("X-HTMLStar-Retarget");
+        if (I) {
+          const Ce = document.querySelector(I);
+          Ce ? (o = Ce, a = I) : console.warn(`htmlstar: retarget "${I}" not found, using original target`);
         }
-        const v = await d.text();
-        return a === "GET" && V > 0 && se(T, a, v, V, ge), { html: v, res: d };
+        const C = await m.text();
+        return b === "GET" && Z > 0 && le(A, b, C, Z, Te), { html: C, res: m };
       };
-      if (k && I) {
-        const d = l().then((f) => {
-          var A, C;
-          if (!(f != null && f.redirect) && f != null && f.html && f.html !== y) {
-            let v = f.html;
-            w(e, "oob") && (v = Te(v)), c && (v = Q(v, c)), E(o, v, m).then(() => {
+      if (_ && P) {
+        const m = d().then((c) => {
+          var k, I;
+          if (!(c != null && c.redirect) && c != null && c.html && c.html !== y) {
+            let C = c.html;
+            w(e, "oob") && (C = qe(C)), T && (C = se(C, T)), L(o, C, v).then(() => {
               r && o.isConnected && r(o);
-            }), D(e, "htmlstar:request-end", {
-              ...g,
-              url: T,
-              status: (A = f.res) == null ? void 0 : A.status,
-              ok: (C = f.res) == null ? void 0 : C.ok,
+            }), G(e, "htmlstar:request-end", {
+              ...H,
+              url: A,
+              status: (k = c.res) == null ? void 0 : k.status,
+              ok: (I = c.res) == null ? void 0 : I.ok,
               fromCache: !1
             });
           }
         }).catch(() => {
         });
-        e._htmlstarSWR = d;
+        e._htmlstarSWR = m;
       } else {
-        const d = await l();
-        if (d != null && d.redirect) return;
-        y = d.html, b = d.res;
+        const m = await d();
+        if (m != null && m.redirect) return;
+        y = m.html, E = m.res;
       }
     }
-    if (a !== "GET") {
-      const l = u(e, "cacheInvalidate");
-      if (l) {
-        const d = l.split(",").map((f) => f.trim());
-        for (const f of d)
-          f && Me(f);
+    if (b !== "GET") {
+      const d = l(e, "cacheInvalidate");
+      if (d) {
+        const m = d.split(",").map((c) => c.trim());
+        for (const c of m)
+          c && xe(c);
       }
     }
-    w(e, "oob") && (y = Te(y)), c && (y = Q(y, c));
-    const ye = m === "outer" ? o.parentElement : o;
-    o.dataset.swapping = "", await E(o, y, m), m !== "outer" && delete o.dataset.swapping, o.tagName === "DIALOG" && !o.open && o.showModal(), ke(e, T, {
-      target: i,
-      swap: m,
-      select: c
-    }), m !== "outer" && (o.dataset.success = "", setTimeout(() => delete o.dataset.success, 2e3)), r && ye && r(ye), window.dispatchEvent(new CustomEvent("htmlstar:navigated", {
+    w(e, "oob") && (y = qe(y)), T && (y = se(y, T));
+    const Ee = v === "outer" ? o.parentElement : o;
+    o.dataset.swapping = "", await L(o, y, v), v !== "outer" && delete o.dataset.swapping, o.tagName === "DIALOG" && !o.open && o.showModal(), Re(e, A, {
+      target: a,
+      swap: v,
+      select: T
+    }), v !== "outer" && (o.dataset.success = "", setTimeout(() => delete o.dataset.success, 2e3)), r && Ee && r(Ee), window.dispatchEvent(new CustomEvent("htmlstar:navigated", {
       detail: {
-        url: T,
-        target: i,
-        swap: m
+        url: A,
+        target: a,
+        swap: v
       }
-    })), D(e, "htmlstar:request-end", {
-      ...g,
-      url: T,
-      status: b == null ? void 0 : b.status,
-      ok: b == null ? void 0 : b.ok,
-      fromCache: !!y && !b
+    })), G(e, "htmlstar:request-end", {
+      ...H,
+      url: A,
+      status: E == null ? void 0 : E.status,
+      ok: E == null ? void 0 : E.ok,
+      fromCache: !!y && !E
     });
   } catch (h) {
     if ((h == null ? void 0 : h.name) === "AbortError") {
-      D(e, "htmlstar:request-abort", g);
+      G(e, "htmlstar:request-abort", H);
       return;
     }
-    e.dataset.error = "", e.dataset.errorMessage = h.message, o.dataset.error = "", console.error("htmlstar:", h), D(e, "htmlstar:request-error", {
-      ...g,
+    e.dataset.error = "", e.dataset.errorMessage = h.message, o.dataset.error = "", console.error("htmlstar:", h), f && (f.hidden = !1, f._htmlstarRetry = () => q(e, null, r), f._htmlstarRetryDelegate || (f.addEventListener("click", ($) => {
+      $.target.closest("[data-retry]") && f._htmlstarRetry && (f.hidden = !0, f._htmlstarRetry());
+    }), f._htmlstarRetryDelegate = !0)), G(e, "htmlstar:request-error", {
+      ...H,
       error: h
     });
   } finally {
-    delete e.dataset.loading, w(e, "disable") && (e.disabled = !1), q(e, "aria-busy", !1), q(e, "aria-disabled", !1), q(o, "aria-busy", !1), ((ue = (fe = o._htmlstarAbort) == null ? void 0 : fe.signal) != null && ue.aborted || !o.isConnected) && delete o._htmlstarAbort;
+    delete e.dataset.loading, e._htmlstarInFlight = !1, w(e, "disable") && (e.disabled = !1), R(e, "aria-busy", !1), R(e, "aria-disabled", !1), R(o, "aria-busy", !1), p && (p.hidden = !0), g && (e.classList.remove(g), pe.classList.remove(g)), ((ye = (ge = o._htmlstarAbort) == null ? void 0 : ge.signal) != null && ye.aborted || !o.isConnected) && delete o._htmlstarAbort;
   }
 }
-const x = "_htmlstar";
-function Re(e, t) {
+const N = "_htmlstar";
+function Ge(e, t) {
   let r;
   return (...n) => {
     clearTimeout(r), r = setTimeout(() => e(...n), t);
   };
 }
-function at(e, t) {
+function mt(e, t) {
   let r = 0, n;
   return (...s) => {
-    const i = Date.now();
-    i - r >= t ? (e(...s), r = i) : (clearTimeout(n), n = setTimeout(() => {
+    const a = Date.now();
+    a - r >= t ? (e(...s), r = a) : (clearTimeout(n), n = setTimeout(() => {
       e(...s), r = Date.now();
-    }, t - (i - r)));
+    }, t - (a - r)));
   };
 }
-function ct(e, t) {
+function ht(e, t) {
   const r = e.querySelectorAll("a[href]:not([data-trigger]), button[formaction]:not([data-trigger]), [data-href]:not([data-trigger])");
   for (const n of r)
-    if (!(n[x] || (n[x] = !0, !u(n, "target"))))
+    if (!(n[N] || (n[N] = !0, !l(n, "target"))))
       if (w(n, "instant")) {
-        let i = !1;
+        let a = !1;
         n.addEventListener("mousedown", (o) => {
           if (o.button !== 0) return;
-          const a = W(n);
-          j(n, a) || (i = !0, P(n, o, t));
+          const i = V(n);
+          J(n, i) || (a = !0, q(n, o, t));
         }), n.addEventListener("click", (o) => {
-          if (i) {
-            i = !1, o.preventDefault();
+          if (a) {
+            a = !1, o.preventDefault();
             return;
           }
-          P(n, o, t);
+          q(n, o, t);
         });
       } else
-        n.addEventListener("click", (i) => P(n, i, t));
+        n.addEventListener("click", (a) => q(n, a, t));
 }
-function ft(e, t) {
+function pt(e, t) {
   const r = e.querySelectorAll("form[action]:not([data-trigger])");
   for (const n of r)
-    n[x] || (n[x] = !0, !u(n, "target")) || n.addEventListener("submit", (i) => P(n, i, t));
+    n[N] || (n[N] = !0, !l(n, "target")) || n.addEventListener("submit", (a) => q(n, a, t));
 }
-function ut(e, t) {
+function gt(e, t) {
   const r = e.querySelectorAll("[data-trigger]");
   for (const n of r) {
-    if (n[x]) continue;
-    n[x] = !0;
-    const [s, ...i] = n.dataset.trigger.split(/\s+/);
-    let o = (c) => P(n, c, t), a = 0;
-    for (const c of i)
-      if (c.startsWith("debounce:")) {
-        const p = parseInt(c.split(":")[1], 10) || M.debounce;
-        o = Re(o, p);
-      } else if (c.startsWith("throttle:")) {
-        const p = parseInt(c.split(":")[1], 10) || 300;
-        o = at(o, p);
-      } else if (c.startsWith("delay:"))
-        a = parseInt(c.split(":")[1], 10) || 0;
-      else if (c === "once") {
+    if (n[N]) continue;
+    n[N] = !0;
+    const [s, ...a] = n.dataset.trigger.split(/\s+/);
+    let o = (u) => q(n, u, t), i = 0;
+    for (const u of a)
+      if (u.startsWith("debounce:")) {
+        const p = parseInt(u.split(":")[1], 10) || D.debounce;
+        o = Ge(o, p);
+      } else if (u.startsWith("throttle:")) {
+        const p = parseInt(u.split(":")[1], 10) || 300;
+        o = mt(o, p);
+      } else if (u.startsWith("delay:"))
+        i = parseInt(u.split(":")[1], 10) || 0;
+      else if (u === "once") {
         const p = o;
         o = (...g) => {
           p(...g);
         };
       }
-    if (a > 0) {
-      const c = o;
-      o = (...p) => setTimeout(() => c(...p), a);
+    if (i > 0) {
+      const u = o;
+      o = (...p) => setTimeout(() => u(...p), i);
     }
     if (s === "visible") {
-      const c = new IntersectionObserver((p) => {
+      const u = new IntersectionObserver((p) => {
         p.forEach((g) => {
-          g.isIntersecting && (o(null), c.unobserve(g.target));
+          g.isIntersecting && (o(null), u.unobserve(g.target));
         });
       }, { rootMargin: "100px" });
-      c.observe(n);
+      u.observe(n);
       continue;
     }
     if (s === "load") {
       setTimeout(() => o(null), 0);
       continue;
     }
-    const m = { once: i.includes("once") };
-    n.addEventListener(s, o, m);
+    const f = { once: a.includes("once") };
+    n.addEventListener(s, o, f);
   }
 }
-function lt(e, t) {
-  ut(e, t), ct(e, t), ft(e, t);
+function yt(e, t) {
+  gt(e, t), ht(e, t), pt(e, t);
 }
-const xe = "htmlstar:", Ae = "_htmlstarPersist";
-function ae(e) {
+const Ue = "htmlstar:", Me = "_htmlstarPersist";
+function de(e) {
   return e.dataset.persistScope === "session" ? sessionStorage : localStorage;
 }
-function ce(e) {
-  return xe + e.dataset.persist;
+function me(e) {
+  return Ue + e.dataset.persist;
 }
-function dt(e) {
-  const t = ae(e), r = ce(e);
+function wt(e) {
+  const t = de(e), r = me(e);
   e.type === "checkbox" ? t.setItem(r, e.checked ? "true" : "false") : e.type === "radio" ? e.checked && t.setItem(r, e.value) : t.setItem(r, e.value);
 }
-function mt(e) {
-  const t = ae(e), r = ce(e), n = t.getItem(r);
+function St(e) {
+  const t = de(e), r = me(e), n = t.getItem(r);
   n !== null && (e.type === "checkbox" ? e.checked = n === "true" : e.type === "radio" ? e.checked = e.value === n : e.value = n);
 }
-function De(e) {
-  const t = ae(e), r = ce(e);
+function We(e) {
+  const t = de(e), r = me(e);
   t.removeItem(r);
 }
-function ht(e, t = "local") {
-  const r = t === "session" ? sessionStorage : localStorage, n = xe + e, s = [];
-  for (let i = 0; i < r.length; i++) {
-    const o = r.key(i);
+function bt(e, t = "local") {
+  const r = t === "session" ? sessionStorage : localStorage, n = Ue + e, s = [];
+  for (let a = 0; a < r.length; a++) {
+    const o = r.key(a);
     o.startsWith(n) && s.push(o);
   }
-  for (const i of s)
-    r.removeItem(i);
+  for (const a of s)
+    r.removeItem(a);
 }
-function pt(e) {
+function vt(e) {
   const t = e.querySelectorAll("[data-persist]");
   for (const n of t) {
-    if (n[Ae]) continue;
-    n[Ae] = !0, mt(n);
+    if (n[Me]) continue;
+    n[Me] = !0, St(n);
     const s = n.type === "checkbox" || n.type === "radio" ? "change" : "input";
-    n.addEventListener(s, () => dt(n));
+    n.addEventListener(s, () => wt(n));
   }
   const r = e.querySelectorAll("form");
   for (const n of r)
     n._htmlstarPersistReset || (n._htmlstarPersistReset = !0, n.addEventListener("reset", () => {
       const s = n.querySelectorAll("[data-persist]");
-      for (const i of s)
-        De(i);
+      for (const a of s)
+        We(a);
     }));
 }
-const X = "_htmlstarSSE", L = /* @__PURE__ */ new Map();
-let J;
-function Ne() {
-  J || typeof document > "u" || typeof MutationObserver > "u" || (J = new MutationObserver((e) => {
+const z = "_htmlstarSSE", M = /* @__PURE__ */ new Map();
+let ee;
+function $e() {
+  ee || typeof document > "u" || typeof MutationObserver > "u" || (ee = new MutationObserver((e) => {
     for (const t of e)
       for (const r of t.removedNodes)
-        gt(r);
-  }), J.observe(document.documentElement || document.body, {
+        Tt(r);
+  }), ee.observe(document.documentElement || document.body, {
     childList: !0,
     subtree: !0
   }));
 }
-function gt(e) {
+function Tt(e) {
   if (!e || e.nodeType !== 1) return;
   const t = e;
-  L.has(t) && ee(t), t._htmlstarPoll && te(t), t.querySelectorAll && t.querySelectorAll("[data-sse], [data-poll]").forEach((r) => {
-    L.has(r) && ee(r), r._htmlstarPoll && te(r);
+  M.has(t) && oe(t), t._htmlstarPoll && ae(t), t.querySelectorAll && t.querySelectorAll("[data-sse], [data-poll]").forEach((r) => {
+    M.has(r) && oe(r), r._htmlstarPoll && ae(r);
   });
 }
-function yt(e) {
+function Et(e) {
   const t = e.dataset.sse;
   if (!t) return;
   const r = new EventSource(t);
   r.onmessage = (s) => {
-    const i = u(e, "swap") || "prepend";
-    E(e, s.data, i);
+    const a = l(e, "swap") || "prepend";
+    L(e, s.data, a);
   };
   const n = e.dataset.sseEvents;
   if (n) {
-    const s = n.split(",").map((i) => i.trim());
-    for (const i of s)
-      r.addEventListener(i, (o) => {
-        const a = u(e, "swap") || "prepend";
-        E(e, o.data, a);
+    const s = n.split(",").map((a) => a.trim());
+    for (const a of s)
+      r.addEventListener(a, (o) => {
+        const i = l(e, "swap") || "prepend";
+        L(e, o.data, i);
       });
   }
   r.onerror = (s) => {
     console.error("htmlstar SSE error:", s), e.dataset.sseError = "";
   }, r.onopen = () => {
     delete e.dataset.sseError, e.dataset.sseConnected = "";
-  }, L.set(e, r), e[X] = r;
+  }, M.set(e, r), e[z] = r;
 }
-function ee(e) {
-  const t = L.get(e);
-  t && (t.close(), L.delete(e), delete e[X], delete e.dataset.sseConnected);
+function oe(e) {
+  const t = M.get(e);
+  t && (t.close(), M.delete(e), delete e[z], delete e.dataset.sseConnected);
 }
-function wt() {
-  for (const [e, t] of L)
-    t.close(), delete e[X], delete e.dataset.sseConnected;
-  L.clear();
+function Ct() {
+  for (const [e, t] of M)
+    t.close(), delete e[z], delete e.dataset.sseConnected;
+  M.clear();
 }
-function St(e) {
-  Ne();
+function Lt(e) {
+  $e();
   const t = e.querySelectorAll("[data-sse]");
   for (const r of t)
-    r[X] || yt(r);
+    r[z] || Et(r);
 }
-function bt(e, t) {
-  Ne();
+function At(e, t) {
+  $e();
   const r = e.querySelectorAll("[data-poll]");
   for (const n of r) {
     if (n._htmlstarPoll) continue;
-    const s = vt(n.dataset.poll);
+    const s = kt(n.dataset.poll);
     if (!s) continue;
-    const i = n.dataset.href || n.dataset.poll;
-    if ((!i || i === n.dataset.poll) && !n.dataset.href)
+    const a = n.dataset.href || n.dataset.poll;
+    if ((!a || a === n.dataset.poll) && !n.dataset.href)
       continue;
     const o = async () => {
       try {
-        const a = n.dataset.href || i, m = await fetch(a, {
+        const i = n.dataset.href || a, f = await fetch(i, {
           headers: { "X-Requested-With": "htmlstar" }
         });
-        if (!m.ok) throw new Error(m.statusText);
-        const c = await m.text(), p = u(n, "swap") || "inner";
-        await E(n, c, p), t && t(n);
-      } catch (a) {
-        console.error("htmlstar polling error:", a), n.dataset.pollError = "";
+        if (!f.ok) throw new Error(f.statusText);
+        const u = await f.text(), p = l(n, "swap") || "inner";
+        await L(n, u, p), t && t(n);
+      } catch (i) {
+        console.error("htmlstar polling error:", i), n.dataset.pollError = "";
       }
     };
     n._htmlstarPoll = setInterval(o, s);
   }
 }
-function vt(e) {
+function kt(e) {
   if (!e) return null;
   const t = e.match(/^(\d+)(ms|s|m)?$/);
   if (!t) return null;
@@ -852,34 +866,34 @@ function vt(e) {
       return r;
   }
 }
-function te(e) {
+function ae(e) {
   e._htmlstarPoll && (clearInterval(e._htmlstarPoll), delete e._htmlstarPoll);
 }
-const Ce = "_htmlstarPrefetch", z = /* @__PURE__ */ new Set();
-let H;
-function Et() {
-  return H || (H = new IntersectionObserver((e) => {
+const _e = "_htmlstarPrefetch", te = /* @__PURE__ */ new Set();
+let j;
+function It() {
+  return j || (j = new IntersectionObserver((e) => {
     e.forEach((t) => {
-      t.isIntersecting && (G(t.target), H.unobserve(t.target));
+      t.isIntersecting && (X(t.target), j.unobserve(t.target));
     });
-  }, { rootMargin: "100px" })), H;
+  }, { rootMargin: "100px" })), j;
 }
-function Tt(e) {
+function qt(e) {
   if (e == null) return { mode: "none", delay: 0 };
   if (e === "" || e === "true") return { mode: "hover", delay: 0 };
   if (e === "false") return { mode: "none", delay: 0 };
   const [t, r] = e.split(":"), n = r ? parseInt(r, 10) : 0;
   return { mode: t, delay: n };
 }
-function G(e) {
-  const t = W(e);
-  if (!t || $(e) !== "GET" || j(e, t)) return;
-  const r = u(e, "cache") || "5m", n = R(r);
-  n > 0 && Fe(t, n);
+function X(e) {
+  const t = V(e);
+  if (!t || K(e) !== "GET" || J(e, t)) return;
+  const r = l(e, "cache") || "5m", n = F(r);
+  n > 0 && je(t, n);
 }
-async function Fe(e, t) {
-  if (!re(e, "GET") && !z.has(e)) {
-    z.add(e);
+async function je(e, t) {
+  if (!ce(e, "GET") && !te.has(e)) {
+    te.add(e);
     try {
       const r = await fetch(e, {
         method: "GET",
@@ -891,145 +905,145 @@ async function Fe(e, t) {
       });
       if (r.ok) {
         const n = await r.text();
-        se(e, "GET", n, t);
+        le(e, "GET", n, t);
       }
     } catch {
     } finally {
-      z.delete(e);
+      te.delete(e);
     }
   }
 }
-function At(e = document) {
+function Mt(e = document) {
   var n;
   const t = "a[href], [data-href]", r = e === document ? document.querySelectorAll(t) : (n = e.matches) != null && n.call(e, t) ? [e, ...e.querySelectorAll(t)] : e.querySelectorAll(t);
   for (const s of r) {
-    if (s[Ce]) continue;
-    const i = u(s, "prefetch"), { mode: o, delay: a } = Tt(i);
+    if (s[_e]) continue;
+    const a = l(s, "prefetch"), { mode: o, delay: i } = qt(a);
     if (o !== "none") {
-      if (s[Ce] = !0, o === "visible")
-        Et().observe(s);
+      if (s[_e] = !0, o === "visible")
+        It().observe(s);
       else if (o === "eager")
-        setTimeout(() => G(s), 0);
+        setTimeout(() => X(s), 0);
       else if (o === "hover")
-        if (a > 0) {
-          let m;
+        if (i > 0) {
+          let f;
           s.addEventListener("mouseenter", () => {
-            m = setTimeout(() => G(s), a);
+            f = setTimeout(() => X(s), i);
           }), s.addEventListener("mouseleave", () => {
-            clearTimeout(m);
+            clearTimeout(f);
           });
         } else
-          s.addEventListener("mouseenter", () => G(s));
+          s.addEventListener("mouseenter", () => X(s));
     }
   }
 }
-function Ct(e, t = "5m") {
-  const r = typeof t == "string" ? R(t) : t;
-  return Fe(e, r);
+function _t(e, t = "5m") {
+  const r = typeof t == "string" ? F(t) : t;
+  return je(e, r);
 }
 /**
  * html★ (htmlstar)
  * A platform-native hypermedia framework for modern browsers
  *
- * @version 0.4.0
+ * @version 0.5.0
  * @license MIT
  */
-function _(e = document) {
-  lt(e, _), pt(e), St(e), bt(e, _), At(e);
+function O(e = document) {
+  yt(e, O), vt(e), Lt(e), At(e, O), Mt(e);
 }
-function Lt() {
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => _()) : _(), Je(_);
+function Pt() {
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => O()) : O(), tt(O);
 }
-Lt();
-const kt = {
+Pt();
+const Rt = {
   // Core
-  init: _,
-  resolve: u,
+  init: O,
+  resolve: l,
   hasAttr: w,
-  resolveAll: Ye,
-  swap: E,
+  resolveAll: Ze,
+  swap: L,
   // Config
-  getConfig: Le,
-  clearConfigCache: je,
+  getConfig: Pe,
+  clearConfigCache: ze,
   // Request helpers
-  getURL: W,
-  getMethod: $,
-  shouldSkip: j,
-  handleRequest: P,
-  registerSwapStrategy: Oe,
-  unregisterSwapStrategy: ot,
+  getURL: V,
+  getMethod: K,
+  shouldSkip: J,
+  handleRequest: q,
+  registerSwapStrategy: He,
+  unregisterSwapStrategy: ut,
   // Utilities
-  debounce: Re,
+  debounce: Ge,
   // State
-  clearPersisted: De,
-  clearPersistedByPrefix: ht,
+  clearPersisted: We,
+  clearPersistedByPrefix: bt,
   // SSE
-  closeSSE: ee,
-  closeAllSSE: wt,
-  stopPolling: te,
+  closeSSE: oe,
+  closeAllSSE: Ct,
+  stopPolling: ae,
   // Navigation
-  hasNavigationAPI: F,
-  updateHistory: ke,
+  hasNavigationAPI: W,
+  updateHistory: Re,
   // Prefetch
-  prefetch: Ct,
+  prefetch: _t,
   // Cache
-  getFromCache: re,
-  setInCache: se,
-  invalidateCache: ze,
-  invalidateCacheByPattern: Me,
-  clearCache: Be,
-  getCacheStats: Ze,
-  parseDuration: R,
-  parseCacheConfig: qe,
+  getFromCache: ce,
+  setInCache: le,
+  invalidateCache: nt,
+  invalidateCacheByPattern: xe,
+  clearCache: rt,
+  getCacheStats: st,
+  parseDuration: F,
+  parseCacheConfig: Oe,
   // Transitions
-  hasViewTransitions: Pe,
-  swapWithTransition: _e,
-  setTransitionName: tt,
-  clearTransitionName: nt,
-  injectDefaultStyles: rt,
+  hasViewTransitions: Fe,
+  swapWithTransition: Ne,
+  setTransitionName: it,
+  clearTransitionName: ct,
+  injectDefaultStyles: lt,
   // Version
-  version: "0.4.0",
+  version: "0.5.0",
   // Defaults (read-only reference)
-  DEFAULTS: Object.freeze({ ...M })
+  DEFAULTS: Object.freeze({ ...D })
 };
-typeof window < "u" && (window.htmlstar = kt);
+typeof window < "u" && (window.htmlstar = Rt);
 export {
-  M as DEFAULTS,
-  Be as clearCache,
-  je as clearConfigCache,
-  De as clearPersisted,
-  ht as clearPersistedByPrefix,
-  nt as clearTransitionName,
-  wt as closeAllSSE,
-  ee as closeSSE,
-  Re as debounce,
-  kt as default,
-  Ze as getCacheStats,
-  Le as getConfig,
-  re as getFromCache,
-  $ as getMethod,
-  W as getURL,
-  P as handleRequest,
+  D as DEFAULTS,
+  rt as clearCache,
+  ze as clearConfigCache,
+  We as clearPersisted,
+  bt as clearPersistedByPrefix,
+  ct as clearTransitionName,
+  Ct as closeAllSSE,
+  oe as closeSSE,
+  Ge as debounce,
+  Rt as default,
+  st as getCacheStats,
+  Pe as getConfig,
+  ce as getFromCache,
+  K as getMethod,
+  V as getURL,
+  q as handleRequest,
   w as hasAttr,
-  F as hasNavigationAPI,
-  Pe as hasViewTransitions,
-  _ as init,
-  rt as injectDefaultStyles,
-  ze as invalidateCache,
-  Me as invalidateCacheByPattern,
-  qe as parseCacheConfig,
-  R as parseDuration,
-  Ct as prefetch,
-  Oe as registerSwapStrategy,
-  u as resolve,
-  Ye as resolveAll,
-  se as setInCache,
-  tt as setTransitionName,
-  j as shouldSkip,
-  te as stopPolling,
-  E as swap,
-  _e as swapWithTransition,
-  ot as unregisterSwapStrategy,
-  ke as updateHistory
+  W as hasNavigationAPI,
+  Fe as hasViewTransitions,
+  O as init,
+  lt as injectDefaultStyles,
+  nt as invalidateCache,
+  xe as invalidateCacheByPattern,
+  Oe as parseCacheConfig,
+  F as parseDuration,
+  _t as prefetch,
+  He as registerSwapStrategy,
+  l as resolve,
+  Ze as resolveAll,
+  le as setInCache,
+  it as setTransitionName,
+  J as shouldSkip,
+  ae as stopPolling,
+  L as swap,
+  Ne as swapWithTransition,
+  ut as unregisterSwapStrategy,
+  Re as updateHistory
 };
 //# sourceMappingURL=html-star.js.map

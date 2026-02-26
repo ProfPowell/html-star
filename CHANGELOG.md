@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-02-25
+
+### Added
+
+- **Error boundaries**
+  - `data-error-target="#error-msg"` — show a fallback element on request failure
+  - `data-retry` attribute on buttons inside error targets — click to retry the failed request
+  - Error target auto-hides on new request start; auto-shows on failure
+  - Retry uses event delegation (single listener per error target)
+
+- **Loading indicators**
+  - `data-loading-target="#spinner"` — show/hide an element during requests
+  - `data-loading-class="is-loading"` — add/remove a CSS class on the element and target during requests
+  - Works alongside existing `[data-loading]` CSS state attribute
+
+- **Request queue / concurrency control**
+  - `data-queue="first"` — drop subsequent requests while one is in-flight
+  - `data-queue="last"` — abort prior request and start new one (default, existing behavior)
+  - `data-queue="all"` — allow concurrent requests (no abort)
+
+- **TypeScript declarations**
+  - `dist/html-star.d.ts` with full public API surface
+  - `types` field in package.json exports
+  - `Window.htmlstar` global augmentation for non-module usage
+
+### Changed
+
+- New cascading attributes: `errorTarget`, `loadingTarget`, `loadingClass`, `queue`
+- `resolveAll()` now includes `cacheStorage`, `errorTarget`, `loadingTarget`, `loadingClass`, `queue`
+
+### Technical Details
+
+- 137 unit tests (up from 130 in 0.4.0)
+- New tests for error boundaries, loading indicators, and queue modes
+- Bundle: ~9KB gzipped (ESM) with all features
+
 ## [0.4.0] - 2026-02-24
 
 ### Added
@@ -160,16 +196,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Roadmap
 
-### [0.5.0] - Planned
-- Error boundaries (`data-error-target`)
-- Server integration guide + headers cookbook
-- TypeScript declarations
-- Request queue / concurrency control
-- Loading indicators (`data-loading-target`, `data-loading-class`)
-
-### [1.0.0] - Planned
-- Stable API freeze
-- Full E2E test coverage
+### [1.0.0-rc] - Planned
+- API freeze — no breaking changes
+- Full E2E test coverage (≥ 30 tests)
 - Performance benchmarks
 - Accessibility audit
+- Bundle size ≤ 6KB gzipped
 - npm publish

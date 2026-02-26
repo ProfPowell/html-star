@@ -27,7 +27,11 @@ const INHERITABLE = new Set([
   'cache',
   'cacheStorage',
   'sendHeaders',
-  'instant'
+  'instant',
+  'errorTarget',
+  'loadingTarget',
+  'loadingClass',
+  'queue'
 ]);
 
 /**
@@ -112,7 +116,8 @@ export function resolveAll(el) {
     'trigger', 'select', 'persist', 'persistScope',
     'href', 'method', 'headers', 'include',
     'sse', 'poll', 'oob', 'disable',
-    'prefetch', 'cache', 'sendHeaders', 'instant'
+    'prefetch', 'cache', 'cacheStorage', 'sendHeaders', 'instant',
+    'errorTarget', 'loadingTarget', 'loadingClass', 'queue'
   ];
 
   const result = {};

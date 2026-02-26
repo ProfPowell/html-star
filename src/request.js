@@ -334,9 +334,25 @@ export async function handleRequest(el, e, onInit) {
   // Clear target error state on new request
   delete target.dataset.error;
 
+  // Resolve error boundary
+  const errorTargetSelector = resolve(el, 'errorTarget');
+  const errorTargetEl = errorTargetSelector ? document.querySelector(errorTargetSelector) : null;
+
+  // Resolve loading indicators
+  const loadingTargetSelector = resolve(el, 'loadingTarget');
+  const loadingTargetEl = loadingTargetSelector ? document.querySelector(loadingTargetSelector) : null;
+  const loadingClass = resolve(el, 'loadingClass');
+
+  // Queue control
+  const queueMode = resolve(el, 'queue') || 'last';
+  if (queueMode === 'first' && el._htmlstarInFlight) {
+    return; // Drop request — one is already in-flight
+  }
+
   const method = getMethod(el);
   const swapStrategy = resolve(el, 'swap') || 'inner';
   const selectSelector = resolve(el, 'select');
+  const loadTarget = target; // save reference before potential retarget
 
   const requestId = ++requestCounter;
   const requestDetail = {
@@ -351,6 +367,7 @@ export async function handleRequest(el, e, onInit) {
 
   // Set loading state
   el.dataset.loading = '';
+  el._htmlstarInFlight = true;
   if (hasAttr(el, 'disable')) {
     el.disabled = true;
   }
@@ -359,6 +376,16 @@ export async function handleRequest(el, e, onInit) {
     setAria(el, 'aria-disabled', true);
   }
   setAria(target, 'aria-busy', true);
+
+  // Show loading indicator
+  if (loadingTargetEl) loadingTargetEl.hidden = false;
+  if (loadingClass) {
+    el.classList.add(loadingClass);
+    loadTarget.classList.add(loadingClass);
+  }
+
+  // Hide error boundary on new request
+  if (errorTargetEl) errorTargetEl.hidden = true;
 
   try {
     dispatchRequestEvent(el, 'htmlstar:request-start', requestDetail);
@@ -424,8 +451,8 @@ export async function handleRequest(el, e, onInit) {
     // Make request
     const finalURL = opts.url || url;
 
-    // Abort any in-flight request for this target to avoid race conditions
-    if (target._htmlstarAbort) {
+    // Abort any in-flight request for this target (skip for 'all' mode)
+    if (queueMode !== 'all' && target._htmlstarAbort) {
       target._htmlstarAbort.abort();
     }
     const controller = new AbortController();
@@ -631,18 +658,44 @@ export async function handleRequest(el, e, onInit) {
     el.dataset.errorMessage = err.message;
     target.dataset.error = '';
     console.error('htmlstar:', err);
+
+    // Show error boundary
+    if (errorTargetEl) {
+      errorTargetEl.hidden = false;
+      errorTargetEl._htmlstarRetry = () => handleRequest(el, null, onInit);
+      // Wire up retry buttons via event delegation (once per error target)
+      if (!errorTargetEl._htmlstarRetryDelegate) {
+        errorTargetEl.addEventListener('click', (evt) => {
+          if (evt.target.closest('[data-retry]') && errorTargetEl._htmlstarRetry) {
+            errorTargetEl.hidden = true;
+            errorTargetEl._htmlstarRetry();
+          }
+        });
+        errorTargetEl._htmlstarRetryDelegate = true;
+      }
+    }
+
     dispatchRequestEvent(el, 'htmlstar:request-error', {
       ...requestDetail,
       error: err
     });
   } finally {
     delete el.dataset.loading;
+    el._htmlstarInFlight = false;
     if (hasAttr(el, 'disable')) {
       el.disabled = false;
     }
     setAria(el, 'aria-busy', false);
     setAria(el, 'aria-disabled', false);
     setAria(target, 'aria-busy', false);
+
+    // Hide loading indicator
+    if (loadingTargetEl) loadingTargetEl.hidden = true;
+    if (loadingClass) {
+      el.classList.remove(loadingClass);
+      loadTarget.classList.remove(loadingClass);
+    }
+
     if (target._htmlstarAbort?.signal?.aborted || !target.isConnected) {
       delete target._htmlstarAbort;
     }

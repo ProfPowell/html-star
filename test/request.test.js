@@ -466,5 +466,227 @@ describe('request.js', () => {
       const target = container.querySelector('#main');
       expect(target.innerHTML).toContain('Cached');
     });
+
+    // --- Error Boundaries ---
+
+    it('should show error target on request failure', async () => {
+      container.innerHTML = `
+        <a href="/fail" data-target="#main" data-error-target="#error-box">Link</a>
+        <div id="main"></div>
+        <div id="error-box" hidden>Something went wrong</div>
+      `;
+      const el = container.querySelector('a');
+      const errorBox = container.querySelector('#error-box');
+
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: false,
+        status: 500,
+        statusText: 'Internal Server Error',
+        headers: new Headers()
+      });
+
+      await handleRequest(el, new Event('click'), () => {});
+
+      expect(errorBox.hidden).toBe(false);
+    });
+
+    it('should hide error target on successful request', async () => {
+      container.innerHTML = `
+        <a href="/ok" data-target="#main" data-error-target="#error-box">Link</a>
+        <div id="main"></div>
+        <div id="error-box">Visible error</div>
+      `;
+      const el = container.querySelector('a');
+      const errorBox = container.querySelector('#error-box');
+
+      global.fetch = vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        headers: new Headers(),
+        text: () => Promise.resolve('<p>OK</p>')
+      });
+
+      await handleRequest(el, new Event('click'), () => {});
+
+      expect(errorBox.hidden).toBe(true);
+    });
+
+    it('should wire up retry buttons inside error target', async () => {
+      container.innerHTML = `
+        <a href="/fail" data-target="#main" data-error-target="#error-box">Link</a>
+        <div id="main"></div>
+        <div id="error-box" hidden>
+          <p>Error occurred</p>
+          <button data-retry>Retry</button>
+        </div>
+      `;
+      const el = container.querySelector('a');
+      const errorBox = container.querySelector('#error-box');
+      const retryBtn = container.querySelector('[data-retry]');
+
+      let callCount = 0;
+      global.fetch = vi.fn(() => {
+        callCount++;
+        if (callCount === 1) {
+          return Promise.resolve({
+            ok: false,
+            status: 500,
+            statusText: 'Server Error',
+            headers: new Headers()
+          });
+        }
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          headers: new Headers(),
+          text: () => Promise.resolve('<p>Recovered</p>')
+        });
+      });
+
+      // First request fails
+      await handleRequest(el, new Event('click'), () => {});
+      expect(errorBox.hidden).toBe(false);
+
+      // Click retry — triggers a new request
+      retryBtn.click();
+
+      // Wait for the retry request to complete
+      await vi.waitFor(() => {
+        expect(errorBox.hidden).toBe(true);
+      });
+    });
+
+    // --- Loading Indicators ---
+
+    it('should show and hide loading target during request', async () => {
+      container.innerHTML = `
+        <a href="/test" data-target="#main" data-loading-target="#spinner">Link</a>
+        <div id="main"></div>
+        <div id="spinner" hidden>Loading...</div>
+      `;
+      const el = container.querySelector('a');
+      const spinner = container.querySelector('#spinner');
+
+      let resolveRequest;
+      global.fetch = vi.fn(() => new Promise(r => { resolveRequest = r; }));
+
+      const requestPromise = handleRequest(el, new Event('click'), () => {});
+
+      // Spinner should be visible during request
+      expect(spinner.hidden).toBe(false);
+
+      resolveRequest({
+        ok: true,
+        status: 200,
+        headers: new Headers(),
+        text: () => Promise.resolve('<p>Done</p>')
+      });
+
+      await requestPromise;
+
+      // Spinner should be hidden after request
+      expect(spinner.hidden).toBe(true);
+    });
+
+    it('should add and remove loading class during request', async () => {
+      container.innerHTML = `
+        <a href="/test" data-target="#main" data-loading-class="is-loading">Link</a>
+        <div id="main"></div>
+      `;
+      const el = container.querySelector('a');
+      const target = container.querySelector('#main');
+
+      let resolveRequest;
+      global.fetch = vi.fn(() => new Promise(r => { resolveRequest = r; }));
+
+      const requestPromise = handleRequest(el, new Event('click'), () => {});
+
+      // Class should be present during request
+      expect(el.classList.contains('is-loading')).toBe(true);
+      expect(target.classList.contains('is-loading')).toBe(true);
+
+      resolveRequest({
+        ok: true,
+        status: 200,
+        headers: new Headers(),
+        text: () => Promise.resolve('<p>Done</p>')
+      });
+
+      await requestPromise;
+
+      // Class should be removed after request
+      expect(el.classList.contains('is-loading')).toBe(false);
+      expect(target.classList.contains('is-loading')).toBe(false);
+    });
+
+    // --- Queue Control ---
+
+    it('should drop subsequent requests in "first" queue mode', async () => {
+      container.innerHTML = `
+        <a href="/test" data-target="#main" data-queue="first">Link</a>
+        <div id="main"></div>
+      `;
+      const el = container.querySelector('a');
+
+      let resolveFirst;
+      let callCount = 0;
+      global.fetch = vi.fn(() => {
+        callCount++;
+        if (callCount === 1) {
+          return new Promise(r => { resolveFirst = r; });
+        }
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          headers: new Headers(),
+          text: () => Promise.resolve('<p>Second</p>')
+        });
+      });
+
+      // Start first request (will hang)
+      const first = handleRequest(el, new Event('click'), () => {});
+
+      // Second request should be dropped
+      await handleRequest(el, new Event('click'), () => {});
+
+      // Only one fetch should have been made
+      expect(callCount).toBe(1);
+
+      // Resolve first request
+      resolveFirst({
+        ok: true,
+        status: 200,
+        headers: new Headers(),
+        text: () => Promise.resolve('<p>First</p>')
+      });
+      await first;
+    });
+
+    it('should allow concurrent requests in "all" queue mode', async () => {
+      container.innerHTML = `
+        <a href="/test" data-target="#main" data-queue="all">Link</a>
+        <div id="main"></div>
+      `;
+      const el = container.querySelector('a');
+
+      let callCount = 0;
+      global.fetch = vi.fn(() => {
+        callCount++;
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          headers: new Headers(),
+          text: () => Promise.resolve(`<p>Call ${callCount}</p>`)
+        });
+      });
+
+      await Promise.all([
+        handleRequest(el, new Event('click'), () => {}),
+        handleRequest(el, new Event('click'), () => {})
+      ]);
+
+      // Both fetches should have been made
+      expect(callCount).toBe(2);
+    });
   });
 });

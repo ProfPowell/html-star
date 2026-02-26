@@ -2,7 +2,7 @@
  * html★ (htmlstar)
  * A platform-native hypermedia framework for modern browsers
  *
- * @version 0.4.0
+ * @version 0.5.0
  * @license MIT
  */
 
@@ -113,7 +113,7 @@ const htmlstar = {
   injectDefaultStyles,
 
   // Version
-  version: '0.4.0',
+  version: '0.5.0',
 
   // Defaults (read-only reference)
   DEFAULTS: Object.freeze({ ...DEFAULTS })
