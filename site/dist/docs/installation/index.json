@@ -1,0 +1,9 @@
+{
+  "title": "Installation",
+  "description": "Add html-star to your project in seconds",
+  "section": "Getting Started",
+  "order": 2,
+  "slug": "installation",
+  "content_markdown": "Add html★ to your project in seconds. No build step required.\n\n## CDN (Recommended)\n\nThe fastest way to get started is via CDN. Just add this script tag:\n\n```html\n<script src=\"https://unpkg.com/html-star\"></script>\n```\n\nOr use jsDelivr:\n\n```html\n<script src=\"https://cdn.jsdelivr.net/npm/html-star\"></script>\n```\n\n## npm\n\nIf you prefer npm:\n\n```bash\nnpm install html-star\n```\n\nThen import it in your JavaScript:\n\n```javascript\n// ES Modules\nimport htmlstar from 'html-star';\n\n// Or CommonJS\nconst htmlstar = require('html-star');\n```\n\n## Download\n\nYou can also download the files directly:\n\n- [html-star.min.js](/dist/html-star.min.js) — Minified production build (~3.5KB gzipped)\n- [html-star.js](/dist/html-star.js) — Development build with source maps\n- [html-star.esm.js](/dist/html-star.esm.js) — ES Module build\n\n## Verification\n\nTo verify html★ is loaded correctly, open your browser console and type:\n\n```javascript\nconsole.log(htmlstar.version); // Should print \"0.2.0\"\n```\n\n## Browser Support\n\n| Feature | Chrome | Firefox | Safari | Edge |\n|:---|:---|:---|:---|:---|\n| Core (fetch, data-*) | ✓ | ✓ | ✓ | ✓ |\n| View Transitions | 111+ | ✗* | 18+ | 111+ |\n| dialog.showModal() | ✓ | ✓ | 15.4+ | ✓ |\n\n*\\* Firefox View Transitions behind flag, expected 2025.*\n\n> **Graceful Degradation:** Core functionality works in all modern browsers. View Transitions are automatically skipped in unsupported browsers.\n\n## Next Steps\n\nNow that html★ is installed, head to the [Quick Start guide](/docs/quick-start/) to build your first enhanced page.",
+  "url": "/docs/installation/"
+}

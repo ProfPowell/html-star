@@ -3,7 +3,7 @@
     "text": "html\u2605",
     "href": "/"
   },
-  "version": "v0.2.0",
+  "version": "v0.5.0",
   "headerNav": [
     {
       "title": "Docs",
@@ -14,6 +14,11 @@
       "title": "API",
       "href": "/docs/attributes/",
       "sections": ["Features", "Reference"]
+    },
+    {
+      "title": "Patterns",
+      "href": "/docs/content-negotiation/",
+      "sections": ["Server Patterns"]
     }
   ],
   "sections": [
@@ -42,7 +47,9 @@
         { "href": "/docs/history/", "title": "History & URLs" },
         { "href": "/docs/transitions/", "title": "View Transitions" },
         { "href": "/docs/persistence/", "title": "Persistence" },
-        { "href": "/docs/sse/", "title": "SSE & Polling" }
+        { "href": "/docs/sse/", "title": "SSE & Polling" },
+        { "href": "/docs/caching/", "title": "Caching" },
+        { "href": "/docs/error-handling/", "title": "Error Handling & Loading" }
       ]
     },
     {
@@ -52,6 +59,15 @@
         { "href": "/docs/api/", "title": "JavaScript API" },
         { "href": "/docs/css/", "title": "CSS Integration" },
         { "href": "/docs/server-integration/", "title": "Server Integration" }
+      ]
+    },
+    {
+      "title": "Server Patterns",
+      "links": [
+        { "href": "/docs/content-negotiation/", "title": "Content Negotiation" },
+        { "href": "/docs/fragment-rendering/", "title": "Fragment Rendering" },
+        { "href": "/docs/progressive-enhancement/", "title": "Progressive Enhancement" },
+        { "href": "/docs/component-registry/", "title": "Component Registry" }
       ]
     },
     {

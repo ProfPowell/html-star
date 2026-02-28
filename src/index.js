@@ -9,7 +9,7 @@
 import { resolve, hasAttr, resolveAll, DEFAULTS } from './cascade.js';
 import { getConfig, clearConfigCache } from './config.js';
 import { swap, handleRequest, getURL, getMethod, shouldSkip, registerSwapStrategy, unregisterSwapStrategy } from './request.js';
-import { initTriggers, debounce } from './triggers.js';
+import { initTriggers, debounce, throttle } from './triggers.js';
 import { initPersistence, clearPersisted, clearPersistedByPrefix } from './state.js';
 import { initSSE, initPolling, closeSSE, closeAllSSE, stopPolling } from './sse.js';
 import { initNavigation, updateHistory, hasNavigationAPI } from './navigation.js';
@@ -78,6 +78,7 @@ const htmlstar = {
 
   // Utilities
   debounce,
+  throttle,
 
   // State
   clearPersisted,
@@ -140,6 +141,7 @@ export {
   registerSwapStrategy,
   unregisterSwapStrategy,
   debounce,
+  throttle,
   clearPersisted,
   clearPersistedByPrefix,
   closeSSE,

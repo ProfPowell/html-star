@@ -1,0 +1,38 @@
+# html★
+
+> html★ is a platform-native hypermedia framework (~3.5KB gzipped) that enhances HTML with declarative AJAX capabilities via data-* attributes. It rewards semantic markup by inferring behavior from standard attributes, cascading configuration down the DOM like CSS, and leveraging modern platform APIs like View Transitions.
+
+html★ sends `X-Requested-With: htmlstar` on requests and swaps HTML fragments into the page. It follows five core principles: inference over annotation, cascade over repetition, platform over abstraction, valid HTML only, and progressive enhancement.
+
+## Docs
+
+- [Introduction](/docs/introduction/index.md): What is html★ and why use it
+- [Installation](/docs/installation/index.md): How to add html★ to your project
+- [Quick Start](/docs/quick-start/index.md): Build your first html★ page in 5 minutes
+- [How It Works](/docs/how-it-works/index.md): The request flow from click to content swap
+- [Attribute Cascade](/docs/cascade/index.md): How attributes inherit down the DOM tree
+- [URL & Method Inference](/docs/inference/index.md): Automatic URL and method detection
+- [Islands Architecture](/docs/islands/index.md): Natural islands with selective enhancement
+- [Content Swapping](/docs/swapping/index.md): Swap strategies (inner, outer, append, etc.)
+- [Triggers](/docs/triggers/index.md): Event triggers (click, submit, input, visible, load)
+- [History & URLs](/docs/history/index.md): Browser history and URL management
+- [View Transitions](/docs/transitions/index.md): Native View Transitions API integration
+- [Persistence](/docs/persistence/index.md): Form draft persistence with localStorage
+- [SSE & Polling](/docs/sse/index.md): Server-Sent Events and polling
+- [Caching](/docs/caching/index.md): Response caching with SWR, persistent storage, and invalidation
+- [Error Handling & Loading](/docs/error-handling/index.md): Error boundaries, retry, loading indicators, and queue control
+- [All Attributes](/docs/attributes/index.md): Complete attribute reference
+- [JavaScript API](/docs/api/index.md): Programmatic API reference
+- [CSS Integration](/docs/css/index.md): CSS selectors for html★ states
+- [Server Integration](/docs/server-integration/index.md): Working with server-side frameworks
+
+## Server Patterns
+
+- [Content Negotiation](/docs/content-negotiation/index.md): Three-tier response model (full page / fragment / JSON)
+- [Fragment Rendering](/docs/fragment-rendering/index.md): Server-side fragment rendering architecture
+- [Progressive Enhancement](/docs/progressive-enhancement/index.md): SSR + html★ + Custom Elements layering
+- [Component Registry](/docs/component-registry/index.md): Server-side web component rendering
+
+## Full Documentation
+
+- [Complete docs (single file)](/llms-full.txt): All documentation concatenated for LLM consumption

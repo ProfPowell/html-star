@@ -2,213 +2,242 @@
   const theme = localStorage.getItem('theme') ||
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   document.documentElement.dataset.mode = theme;
-</script><link rel="stylesheet" href="/_astro/api.L4ah2Y8E.css">
-<style>.callout[data-astro-cid-mrmim4ef]{padding:var(--size-m) var(--size-l);border-radius:var(--radius-m);margin-block:var(--size-l);border-inline-start:4px solid}.callout[data-astro-cid-mrmim4ef] p[data-astro-cid-mrmim4ef]{margin:0}.callout[data-astro-cid-mrmim4ef] p[data-astro-cid-mrmim4ef]+p[data-astro-cid-mrmim4ef]{margin-block-start:var(--size-s)}.callout-title[data-astro-cid-mrmim4ef]{font-weight:600;margin-block-end:var(--size-xs)}.callout-info[data-astro-cid-mrmim4ef]{background:var(--color-info-subtle, oklch(.95 .03 250));border-color:var(--color-info, oklch(.55 .2 250))}.callout-tip[data-astro-cid-mrmim4ef]{background:var(--color-success-subtle, oklch(.95 .05 145));border-color:var(--color-success, oklch(.55 .2 145))}.callout-warning[data-astro-cid-mrmim4ef]{background:var(--color-warning-subtle, oklch(.95 .08 85));border-color:var(--color-warning, oklch(.65 .2 85))}
-.prev-next-nav[data-astro-cid-fxft7bm5]{margin-block-start:var(--size-2xl);padding-block-start:var(--size-xl);border-block-start:var(--border-width-thin) solid var(--color-border)}.nav-link[data-astro-cid-fxft7bm5]{display:block;padding:var(--size-m);border:var(--border-width-thin) solid var(--color-border);border-radius:var(--radius-m);text-decoration:none;transition:border-color .15s,background-color .15s}.nav-link[data-astro-cid-fxft7bm5]:hover{border-color:var(--color-interactive);background:var(--color-surface-raised)}.nav-link-prev[data-astro-cid-fxft7bm5]{text-align:left}.nav-link-next[data-astro-cid-fxft7bm5]{text-align:right}.nav-label[data-astro-cid-fxft7bm5]{font-size:var(--font-size-sm);color:var(--color-text-muted)}.nav-title[data-astro-cid-fxft7bm5]{font-weight:500;color:var(--color-interactive)}@media(max-width:480px){.prev-next-nav[data-astro-cid-fxft7bm5] layout-grid[data-astro-cid-fxft7bm5]{--grid-columns: 1}.nav-link-next[data-astro-cid-fxft7bm5]{text-align:left}}
-@scope ([data-page="docs"]){:scope{overflow-x:hidden}body{min-block-size:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow-x:hidden;>*{min-inline-size:0;max-inline-size:100%}}main{overflow-x:hidden}footer{padding:var(--size-l);border-block-start:var(--border-width-thin) solid var(--color-border);text-align:center;color:var(--color-text-muted);font-size:var(--font-size-sm);& p{margin:0}& a{color:var(--color-text-muted);text-decoration:none}& a:hover{color:var(--color-interactive);text-decoration:underline}}}.skip-link{position:absolute;top:-40px;left:0;background:var(--color-interactive);color:#fff;padding:var(--size-xs) var(--size-m);z-index:100;text-decoration:none;border-radius:0 0 var(--radius-s) 0}.skip-link:focus{top:0}article{padding:var(--size-xl) var(--size-2xl);max-inline-size:min(800px,100%);margin-inline:auto}#content{view-transition-name:docs-content}::view-transition-old(docs-content){animation:fade-out .12s ease-out}::view-transition-new(docs-content){animation:fade-in .12s ease-in}@keyframes fade-out{to{opacity:0;transform:translateY(-5px)}}@keyframes fade-in{0%{opacity:0;transform:translateY(5px)}}article h1{font-size:clamp(1.75rem,4vw + 1rem,var(--font-size-3xl));font-weight:700;margin-block-end:var(--size-s)}article h2{font-size:clamp(1.25rem,2vw + .75rem,var(--font-size-xl));font-weight:600;margin-block-start:var(--size-2xl);margin-block-end:var(--size-m);padding-block-end:var(--size-s);border-block-end:var(--border-width-thin) solid var(--color-border)}article h3{font-size:clamp(1.1rem,1.5vw + .5rem,var(--font-size-lg));font-weight:600;margin-block-start:var(--size-xl);margin-block-end:var(--size-s)}article p{margin-block-end:var(--size-m)}article .lead{font-size:var(--font-size-lg);color:var(--color-text-muted);margin-block-end:var(--size-xl)}article ul,article ol{margin-block:var(--size-m);padding-inline-start:var(--size-l)}article li{margin-block-end:var(--size-xs)}article table{width:100%;border-collapse:collapse;margin-block:var(--size-l)}article th,article td{padding:var(--size-s) var(--size-m);text-align:left;border-bottom:var(--border-width-thin) solid var(--color-border)}article th{background:var(--color-surface-raised);font-weight:600;font-size:var(--font-size-sm)}article td code{font-size:var(--font-size-sm)}article code:not(pre code){font-family:var(--font-mono);font-size:.9em;background:var(--color-surface-raised);padding:var(--size-3xs) var(--size-2xs);border-radius:var(--radius-s)}code-block,browser-window{display:block;margin-block:var(--size-m)}browser-window{resize:both;overflow:auto;min-inline-size:280px;min-block-size:150px;max-inline-size:100%}browser-window+code-block{margin-block-start:var(--size-s)}.landing-content{padding:var(--size-xl) var(--size-2xl);max-inline-size:min(900px,100%);margin-inline:auto}.hero{text-align:center;padding-block:var(--size-xl) var(--size-2xl)}.hero h1{font-size:clamp(2rem,6vw + 1rem,3.5rem);margin-block-end:var(--size-m)}.hero-tagline{font-size:var(--font-size-lg);color:var(--color-text-muted);margin-block-end:var(--size-l)}.stats-bar{margin-block:var(--size-xl)}.stats-bar layout-card{text-align:center;padding:var(--size-m)}.stat-value{font-size:var(--font-size-2xl);font-weight:700;color:var(--color-interactive);margin:0}.stat-label{font-size:var(--font-size-sm);color:var(--color-text-muted);margin:0}.quick-start{background:var(--color-surface);border:var(--border-width-thin) solid var(--color-border);border-radius:var(--radius-m);padding:var(--size-l);margin-block:var(--size-xl)}.quick-start h2{margin-block-start:0;border-block-end:none;padding-block-end:0;font-size:var(--font-size-lg)}@media(max-width:1024px){article{padding:var(--size-l) var(--size-xl)}.landing-content{padding:var(--size-l) var(--size-xl)}}@media(max-width:768px){article{padding:var(--size-l) var(--size-m)}.landing-content{padding:var(--size-l) var(--size-m)}}
-</style></head> <body> <a href="#content" class="skip-link">Skip to main content</a> <header data-astro-cid-3ef6ksr2> <a href="/" class="logo" data-target="" data-astro-cid-3ef6ksr2>html★</a> <nav class="header-nav" aria-label="Main navigation" data-target="" data-astro-cid-3ef6ksr2> <ul data-astro-cid-3ef6ksr2> <li data-astro-cid-3ef6ksr2><a href="/" data-astro-cid-3ef6ksr2>Home</a></li> <li data-astro-cid-3ef6ksr2> <dropdown-wc data-position="bottom-start" data-hover="true" data-no-flip="true" data-astro-cid-3ef6ksr2="true"> <a href="/docs/introduction/" data-trigger data-astro-cid-3ef6ksr2>Docs</a> <menu data-astro-cid-3ef6ksr2>  <li class="menu-label" data-astro-cid-3ef6ksr2>Getting Started</li> <li data-astro-cid-3ef6ksr2><a href="/docs/introduction/" data-astro-cid-3ef6ksr2>Introduction</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/installation/" data-astro-cid-3ef6ksr2>Installation</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/quick-start/" data-astro-cid-3ef6ksr2>Quick Start</a></li> <li class="menu-label" data-astro-cid-3ef6ksr2>Core Concepts</li> <li data-astro-cid-3ef6ksr2><a href="/docs/how-it-works/" data-astro-cid-3ef6ksr2>How It Works</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/cascade/" data-astro-cid-3ef6ksr2>Attribute Cascade</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/inference/" data-astro-cid-3ef6ksr2>URL &amp; Method Inference</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/islands/" data-astro-cid-3ef6ksr2>Islands Architecture</a></li> </menu> </dropdown-wc> </li><li data-astro-cid-3ef6ksr2> <dropdown-wc data-position="bottom-start" data-hover="true" data-no-flip="true" data-astro-cid-3ef6ksr2="true"> <a href="/docs/attributes/" data-trigger data-astro-cid-3ef6ksr2>API</a> <menu data-astro-cid-3ef6ksr2>  <li class="menu-label" data-astro-cid-3ef6ksr2>Features</li> <li data-astro-cid-3ef6ksr2><a href="/docs/swapping/" data-astro-cid-3ef6ksr2>Content Swapping</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/triggers/" data-astro-cid-3ef6ksr2>Triggers</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/history/" data-astro-cid-3ef6ksr2>History &amp; URLs</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/transitions/" data-astro-cid-3ef6ksr2>View Transitions</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/persistence/" data-astro-cid-3ef6ksr2>Persistence</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/sse/" data-astro-cid-3ef6ksr2>SSE &amp; Polling</a></li> <li class="menu-label" data-astro-cid-3ef6ksr2>Reference</li> <li data-astro-cid-3ef6ksr2><a href="/docs/attributes/" data-astro-cid-3ef6ksr2>All Attributes</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/api/" data-astro-cid-3ef6ksr2>JavaScript API</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/css/" data-astro-cid-3ef6ksr2>CSS Integration</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/server-integration/" data-astro-cid-3ef6ksr2>Server Integration</a></li> </menu> </dropdown-wc> </li> <li data-astro-cid-3ef6ksr2> <dropdown-wc data-position="bottom-start" data-hover="true" data-no-flip="true" data-astro-cid-3ef6ksr2="true"> <a href="/examples/" data-trigger data-astro-cid-3ef6ksr2>Examples</a> <menu data-astro-cid-3ef6ksr2> <li data-astro-cid-3ef6ksr2><a href="/examples/spa-nav/" data-astro-cid-3ef6ksr2>SPA Navigation</a></li><li data-astro-cid-3ef6ksr2><a href="/examples/forms/" data-astro-cid-3ef6ksr2>Forms</a></li><li data-astro-cid-3ef6ksr2><a href="/examples/live-search/" data-astro-cid-3ef6ksr2>Live Search</a></li><li data-astro-cid-3ef6ksr2><a href="/examples/infinite-scroll/" data-astro-cid-3ef6ksr2>Infinite Scroll</a></li><li data-astro-cid-3ef6ksr2><a href="/examples/dashboard/" data-astro-cid-3ef6ksr2>Dashboard</a></li><li data-astro-cid-3ef6ksr2><a href="/examples/vanilla-breeze/" data-astro-cid-3ef6ksr2>html★ + Vanilla Breeze</a></li> </menu> </dropdown-wc> </li> </ul> </nav> <div class="header-actions" data-astro-cid-3ef6ksr2> <search-wc> <button type="button" data-trigger class="ghost"> <icon-wc name="search" size="sm"></icon-wc>
+</script><style>.prev-next-nav[data-astro-cid-fxft7bm5]{margin-block-start:var(--size-2xl);padding-block-start:var(--size-xl);border-block-start:var(--border-width-thin) solid var(--color-border)}.nav-link[data-astro-cid-fxft7bm5]{display:block;padding:var(--size-m);border:var(--border-width-thin) solid var(--color-border);border-radius:var(--radius-m);text-decoration:none;transition:border-color .15s,background-color .15s}.nav-link[data-astro-cid-fxft7bm5]:hover{border-color:var(--color-interactive);background:var(--color-surface-raised)}.nav-link-prev[data-astro-cid-fxft7bm5]{text-align:left}.nav-link-next[data-astro-cid-fxft7bm5]{text-align:right}.nav-label[data-astro-cid-fxft7bm5]{font-size:var(--font-size-sm);color:var(--color-text-muted)}.nav-title[data-astro-cid-fxft7bm5]{font-weight:500;color:var(--color-interactive)}@media(max-width:480px){.prev-next-nav[data-astro-cid-fxft7bm5] layout-grid[data-astro-cid-fxft7bm5]{--grid-columns: 1}.nav-link-next[data-astro-cid-fxft7bm5]{text-align:left}}.format-links[data-astro-cid-uadgga6g]{margin-block-start:var(--size-xl);padding-block-start:var(--size-m);border-block-start:var(--border-width-thin) solid var(--color-border);font-size:var(--font-size-sm);color:var(--color-text-muted)}.format-links[data-astro-cid-uadgga6g] a[data-astro-cid-uadgga6g]{color:var(--color-text-muted);text-decoration:underline}.format-links[data-astro-cid-uadgga6g] a[data-astro-cid-uadgga6g]:hover{color:var(--color-interactive)}
+</style>
+<link rel="stylesheet" href="/_astro/_slug_.L4ah2Y8E.css">
+<style>@scope ([data-page="docs"]){:scope{overflow-x:hidden}body{min-block-size:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow-x:hidden;>*{min-inline-size:0;max-inline-size:100%}}main{overflow-x:hidden}footer{padding:var(--size-l);border-block-start:var(--border-width-thin) solid var(--color-border);text-align:center;color:var(--color-text-muted);font-size:var(--font-size-sm);& p{margin:0}& a{color:var(--color-text-muted);text-decoration:none}& a:hover{color:var(--color-interactive);text-decoration:underline}}}.skip-link{position:absolute;top:-40px;left:0;background:var(--color-interactive);color:#fff;padding:var(--size-xs) var(--size-m);z-index:100;text-decoration:none;border-radius:0 0 var(--radius-s) 0}.skip-link:focus{top:0}article{padding:var(--size-xl) var(--size-2xl);max-inline-size:min(800px,100%);margin-inline:auto}#content{view-transition-name:docs-content}::view-transition-old(docs-content){animation:fade-out .12s ease-out}::view-transition-new(docs-content){animation:fade-in .12s ease-in}@keyframes fade-out{to{opacity:0;transform:translateY(-5px)}}@keyframes fade-in{0%{opacity:0;transform:translateY(5px)}}article h1{font-size:clamp(1.75rem,4vw + 1rem,var(--font-size-3xl));font-weight:700;margin-block-end:var(--size-s)}article h2{font-size:clamp(1.25rem,2vw + .75rem,var(--font-size-xl));font-weight:600;margin-block-start:var(--size-2xl);margin-block-end:var(--size-m);padding-block-end:var(--size-s);border-block-end:var(--border-width-thin) solid var(--color-border)}article h3{font-size:clamp(1.1rem,1.5vw + .5rem,var(--font-size-lg));font-weight:600;margin-block-start:var(--size-xl);margin-block-end:var(--size-s)}article p{margin-block-end:var(--size-m)}article .lead{font-size:var(--font-size-lg);color:var(--color-text-muted);margin-block-end:var(--size-xl)}article ul,article ol{margin-block:var(--size-m);padding-inline-start:var(--size-l)}article li{margin-block-end:var(--size-xs)}article table{width:100%;border-collapse:collapse;margin-block:var(--size-l)}article th,article td{padding:var(--size-s) var(--size-m);text-align:left;border-bottom:var(--border-width-thin) solid var(--color-border)}article th{background:var(--color-surface-raised);font-weight:600;font-size:var(--font-size-sm)}article td code{font-size:var(--font-size-sm)}article code:not(pre code){font-family:var(--font-mono);font-size:.9em;background:var(--color-surface-raised);padding:var(--size-3xs) var(--size-2xs);border-radius:var(--radius-s)}code-block,browser-window{display:block;margin-block:var(--size-m)}browser-window{resize:both;overflow:auto;min-inline-size:280px;min-block-size:150px;max-inline-size:100%}browser-window+code-block{margin-block-start:var(--size-s)}.landing-content{padding:var(--size-xl) var(--size-2xl);max-inline-size:min(900px,100%);margin-inline:auto}.hero{text-align:center;padding-block:var(--size-xl) var(--size-2xl)}.hero h1{font-size:clamp(2rem,6vw + 1rem,3.5rem);margin-block-end:var(--size-m)}.hero-tagline{font-size:var(--font-size-lg);color:var(--color-text-muted);margin-block-end:var(--size-l)}.stats-bar{margin-block:var(--size-xl)}.stats-bar layout-card{text-align:center;padding:var(--size-m)}.stat-value{font-size:var(--font-size-2xl);font-weight:700;color:var(--color-interactive);margin:0}.stat-label{font-size:var(--font-size-sm);color:var(--color-text-muted);margin:0}.quick-start{background:var(--color-surface);border:var(--border-width-thin) solid var(--color-border);border-radius:var(--radius-m);padding:var(--size-l);margin-block:var(--size-xl)}.quick-start h2{margin-block-start:0;border-block-end:none;padding-block-end:0;font-size:var(--font-size-lg)}@media(max-width:1024px){article{padding:var(--size-l) var(--size-xl)}.landing-content{padding:var(--size-l) var(--size-xl)}}@media(max-width:768px){article{padding:var(--size-l) var(--size-m)}.landing-content{padding:var(--size-l) var(--size-m)}}
+</style></head> <body> <a href="#content" class="skip-link">Skip to main content</a> <header data-astro-cid-3ef6ksr2> <a href="/" class="logo" data-target="" data-astro-cid-3ef6ksr2>html★</a> <nav class="header-nav" aria-label="Main navigation" data-target="" data-astro-cid-3ef6ksr2> <ul data-astro-cid-3ef6ksr2> <li data-astro-cid-3ef6ksr2><a href="/" data-astro-cid-3ef6ksr2>Home</a></li> <li data-astro-cid-3ef6ksr2> <dropdown-wc data-position="bottom-start" data-hover="true" data-no-flip="true" data-astro-cid-3ef6ksr2="true"> <a href="/docs/introduction/" data-trigger data-astro-cid-3ef6ksr2>Docs</a> <menu data-astro-cid-3ef6ksr2>  <li class="menu-label" data-astro-cid-3ef6ksr2>Getting Started</li> <li data-astro-cid-3ef6ksr2><a href="/docs/introduction/" data-astro-cid-3ef6ksr2>Introduction</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/installation/" data-astro-cid-3ef6ksr2>Installation</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/quick-start/" data-astro-cid-3ef6ksr2>Quick Start</a></li> <li class="menu-label" data-astro-cid-3ef6ksr2>Core Concepts</li> <li data-astro-cid-3ef6ksr2><a href="/docs/how-it-works/" data-astro-cid-3ef6ksr2>How It Works</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/cascade/" data-astro-cid-3ef6ksr2>Attribute Cascade</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/inference/" data-astro-cid-3ef6ksr2>URL &amp; Method Inference</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/islands/" data-astro-cid-3ef6ksr2>Islands Architecture</a></li> </menu> </dropdown-wc> </li><li data-astro-cid-3ef6ksr2> <dropdown-wc data-position="bottom-start" data-hover="true" data-no-flip="true" data-astro-cid-3ef6ksr2="true"> <a href="/docs/attributes/" data-trigger data-astro-cid-3ef6ksr2>API</a> <menu data-astro-cid-3ef6ksr2>  <li class="menu-label" data-astro-cid-3ef6ksr2>Features</li> <li data-astro-cid-3ef6ksr2><a href="/docs/swapping/" data-astro-cid-3ef6ksr2>Content Swapping</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/triggers/" data-astro-cid-3ef6ksr2>Triggers</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/history/" data-astro-cid-3ef6ksr2>History &amp; URLs</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/transitions/" data-astro-cid-3ef6ksr2>View Transitions</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/persistence/" data-astro-cid-3ef6ksr2>Persistence</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/sse/" data-astro-cid-3ef6ksr2>SSE &amp; Polling</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/caching/" data-astro-cid-3ef6ksr2>Caching</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/error-handling/" data-astro-cid-3ef6ksr2>Error Handling &amp; Loading</a></li> <li class="menu-label" data-astro-cid-3ef6ksr2>Reference</li> <li data-astro-cid-3ef6ksr2><a href="/docs/attributes/" data-astro-cid-3ef6ksr2>All Attributes</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/api/" data-astro-cid-3ef6ksr2>JavaScript API</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/css/" data-astro-cid-3ef6ksr2>CSS Integration</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/server-integration/" data-astro-cid-3ef6ksr2>Server Integration</a></li> </menu> </dropdown-wc> </li><li data-astro-cid-3ef6ksr2> <dropdown-wc data-position="bottom-start" data-hover="true" data-no-flip="true" data-astro-cid-3ef6ksr2="true"> <a href="/docs/content-negotiation/" data-trigger data-astro-cid-3ef6ksr2>Patterns</a> <menu data-astro-cid-3ef6ksr2>  <li class="menu-label" data-astro-cid-3ef6ksr2>Server Patterns</li> <li data-astro-cid-3ef6ksr2><a href="/docs/content-negotiation/" data-astro-cid-3ef6ksr2>Content Negotiation</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/fragment-rendering/" data-astro-cid-3ef6ksr2>Fragment Rendering</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/progressive-enhancement/" data-astro-cid-3ef6ksr2>Progressive Enhancement</a></li><li data-astro-cid-3ef6ksr2><a href="/docs/component-registry/" data-astro-cid-3ef6ksr2>Component Registry</a></li> </menu> </dropdown-wc> </li> <li data-astro-cid-3ef6ksr2> <dropdown-wc data-position="bottom-start" data-hover="true" data-no-flip="true" data-astro-cid-3ef6ksr2="true"> <a href="/examples/" data-trigger data-astro-cid-3ef6ksr2>Examples</a> <menu data-astro-cid-3ef6ksr2> <li data-astro-cid-3ef6ksr2><a href="/examples/spa-nav/" data-astro-cid-3ef6ksr2>SPA Navigation</a></li><li data-astro-cid-3ef6ksr2><a href="/examples/forms/" data-astro-cid-3ef6ksr2>Forms</a></li><li data-astro-cid-3ef6ksr2><a href="/examples/live-search/" data-astro-cid-3ef6ksr2>Live Search</a></li><li data-astro-cid-3ef6ksr2><a href="/examples/infinite-scroll/" data-astro-cid-3ef6ksr2>Infinite Scroll</a></li><li data-astro-cid-3ef6ksr2><a href="/examples/dashboard/" data-astro-cid-3ef6ksr2>Dashboard</a></li><li data-astro-cid-3ef6ksr2><a href="/examples/vanilla-breeze/" data-astro-cid-3ef6ksr2>html★ + Vanilla Breeze</a></li> </menu> </dropdown-wc> </li> </ul> </nav> <div class="header-actions" data-astro-cid-3ef6ksr2> <search-wc> <button type="button" data-trigger class="ghost"> <icon-wc name="search" size="sm"></icon-wc>
 Search
 </button> </search-wc> <theme-wc data-astro-cid-3ef6ksr2="true"> <button type="button" data-trigger class="ghost" data-astro-cid-3ef6ksr2> <icon-wc name="palette" size="sm" data-astro-cid-3ef6ksr2="true"></icon-wc>
 Theme
-</button> </theme-wc> </div> <button type="button" class="mobile-menu-toggle" popovertarget="mobile-menu" aria-label="Menu" data-astro-cid-3ef6ksr2> <icon-wc name="menu" data-astro-cid-3ef6ksr2="true"></icon-wc> </button> <nav popover id="mobile-menu" class="mobile-menu" data-astro-cid-6aabv5oc> <button type="button" class="mobile-menu-close" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu" data-astro-cid-6aabv5oc> <icon-wc name="x" data-astro-cid-6aabv5oc="true"></icon-wc> </button> <div class="mobile-menu-header" data-astro-cid-6aabv5oc> <a href="/" class="mobile-menu-logo" data-target="" data-astro-cid-6aabv5oc>html★</a> <span class="mobile-menu-version" data-astro-cid-6aabv5oc>v0.2.0</span> </div> <ul class="mobile-menu-nav" data-target="" data-astro-cid-6aabv5oc>  <li class="mobile-group" data-astro-cid-6aabv5oc> <strong class="mobile-group-title" data-astro-cid-6aabv5oc>Docs</strong> <div class="mobile-section" data-astro-cid-6aabv5oc> <span class="mobile-section-title" data-astro-cid-6aabv5oc>Getting Started</span> <ul data-astro-cid-6aabv5oc> <li data-astro-cid-6aabv5oc> <a href="/docs/introduction/" data-astro-cid-6aabv5oc> Introduction </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/installation/" data-astro-cid-6aabv5oc> Installation </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/quick-start/" data-astro-cid-6aabv5oc> Quick Start </a> </li> </ul> </div><div class="mobile-section" data-astro-cid-6aabv5oc> <span class="mobile-section-title" data-astro-cid-6aabv5oc>Core Concepts</span> <ul data-astro-cid-6aabv5oc> <li data-astro-cid-6aabv5oc> <a href="/docs/how-it-works/" data-astro-cid-6aabv5oc> How It Works </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/cascade/" data-astro-cid-6aabv5oc> Attribute Cascade </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/inference/" data-astro-cid-6aabv5oc> URL &amp; Method Inference </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/islands/" data-astro-cid-6aabv5oc> Islands Architecture </a> </li> </ul> </div> </li><li class="mobile-group" data-astro-cid-6aabv5oc> <strong class="mobile-group-title" data-astro-cid-6aabv5oc>API</strong> <div class="mobile-section" data-astro-cid-6aabv5oc> <span class="mobile-section-title" data-astro-cid-6aabv5oc>Features</span> <ul data-astro-cid-6aabv5oc> <li data-astro-cid-6aabv5oc> <a href="/docs/swapping/" data-astro-cid-6aabv5oc> Content Swapping </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/triggers/" data-astro-cid-6aabv5oc> Triggers </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/history/" data-astro-cid-6aabv5oc> History &amp; URLs </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/transitions/" data-astro-cid-6aabv5oc> View Transitions </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/persistence/" data-astro-cid-6aabv5oc> Persistence </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/sse/" data-astro-cid-6aabv5oc> SSE &amp; Polling </a> </li> </ul> </div><div class="mobile-section" data-astro-cid-6aabv5oc> <span class="mobile-section-title" data-astro-cid-6aabv5oc>Reference</span> <ul data-astro-cid-6aabv5oc> <li data-astro-cid-6aabv5oc> <a href="/docs/attributes/" data-astro-cid-6aabv5oc> All Attributes </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/api/" data-astro-cid-6aabv5oc> JavaScript API </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/css/" aria-current="page" data-astro-cid-6aabv5oc> CSS Integration </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/server-integration/" data-astro-cid-6aabv5oc> Server Integration </a> </li> </ul> </div> </li>  <li class="mobile-group" data-astro-cid-6aabv5oc> <strong class="mobile-group-title" data-astro-cid-6aabv5oc>Examples</strong> <ul data-astro-cid-6aabv5oc> <li data-astro-cid-6aabv5oc> <a href="/examples/spa-nav/" data-astro-cid-6aabv5oc> SPA Navigation </a> </li><li data-astro-cid-6aabv5oc> <a href="/examples/forms/" data-astro-cid-6aabv5oc> Forms </a> </li><li data-astro-cid-6aabv5oc> <a href="/examples/live-search/" data-astro-cid-6aabv5oc> Live Search </a> </li><li data-astro-cid-6aabv5oc> <a href="/examples/infinite-scroll/" data-astro-cid-6aabv5oc> Infinite Scroll </a> </li><li data-astro-cid-6aabv5oc> <a href="/examples/dashboard/" data-astro-cid-6aabv5oc> Dashboard </a> </li><li data-astro-cid-6aabv5oc> <a href="/examples/vanilla-breeze/" data-astro-cid-6aabv5oc> html★ + Vanilla Breeze </a> </li> </ul> </li> </ul> <div class="mobile-menu-footer" data-astro-cid-6aabv5oc> <theme-wc data-astro-cid-6aabv5oc="true"> <button type="button" data-trigger class="ghost" data-astro-cid-6aabv5oc> <icon-wc name="palette" size="sm" data-astro-cid-6aabv5oc="true"></icon-wc>
+</button> </theme-wc> </div> <button type="button" class="mobile-menu-toggle" popovertarget="mobile-menu" aria-label="Menu" data-astro-cid-3ef6ksr2> <icon-wc name="menu" data-astro-cid-3ef6ksr2="true"></icon-wc> </button> <nav popover id="mobile-menu" class="mobile-menu" data-astro-cid-6aabv5oc> <button type="button" class="mobile-menu-close" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu" data-astro-cid-6aabv5oc> <icon-wc name="x" data-astro-cid-6aabv5oc="true"></icon-wc> </button> <div class="mobile-menu-header" data-astro-cid-6aabv5oc> <a href="/" class="mobile-menu-logo" data-target="" data-astro-cid-6aabv5oc>html★</a> <span class="mobile-menu-version" data-astro-cid-6aabv5oc>v0.5.0</span> </div> <ul class="mobile-menu-nav" data-target="" data-astro-cid-6aabv5oc>  <li class="mobile-group" data-astro-cid-6aabv5oc> <strong class="mobile-group-title" data-astro-cid-6aabv5oc>Docs</strong> <div class="mobile-section" data-astro-cid-6aabv5oc> <span class="mobile-section-title" data-astro-cid-6aabv5oc>Getting Started</span> <ul data-astro-cid-6aabv5oc> <li data-astro-cid-6aabv5oc> <a href="/docs/introduction/" data-astro-cid-6aabv5oc> Introduction </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/installation/" data-astro-cid-6aabv5oc> Installation </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/quick-start/" data-astro-cid-6aabv5oc> Quick Start </a> </li> </ul> </div><div class="mobile-section" data-astro-cid-6aabv5oc> <span class="mobile-section-title" data-astro-cid-6aabv5oc>Core Concepts</span> <ul data-astro-cid-6aabv5oc> <li data-astro-cid-6aabv5oc> <a href="/docs/how-it-works/" data-astro-cid-6aabv5oc> How It Works </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/cascade/" data-astro-cid-6aabv5oc> Attribute Cascade </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/inference/" data-astro-cid-6aabv5oc> URL &amp; Method Inference </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/islands/" data-astro-cid-6aabv5oc> Islands Architecture </a> </li> </ul> </div> </li><li class="mobile-group" data-astro-cid-6aabv5oc> <strong class="mobile-group-title" data-astro-cid-6aabv5oc>API</strong> <div class="mobile-section" data-astro-cid-6aabv5oc> <span class="mobile-section-title" data-astro-cid-6aabv5oc>Features</span> <ul data-astro-cid-6aabv5oc> <li data-astro-cid-6aabv5oc> <a href="/docs/swapping/" data-astro-cid-6aabv5oc> Content Swapping </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/triggers/" data-astro-cid-6aabv5oc> Triggers </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/history/" data-astro-cid-6aabv5oc> History &amp; URLs </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/transitions/" data-astro-cid-6aabv5oc> View Transitions </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/persistence/" data-astro-cid-6aabv5oc> Persistence </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/sse/" data-astro-cid-6aabv5oc> SSE &amp; Polling </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/caching/" data-astro-cid-6aabv5oc> Caching </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/error-handling/" data-astro-cid-6aabv5oc> Error Handling &amp; Loading </a> </li> </ul> </div><div class="mobile-section" data-astro-cid-6aabv5oc> <span class="mobile-section-title" data-astro-cid-6aabv5oc>Reference</span> <ul data-astro-cid-6aabv5oc> <li data-astro-cid-6aabv5oc> <a href="/docs/attributes/" data-astro-cid-6aabv5oc> All Attributes </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/api/" data-astro-cid-6aabv5oc> JavaScript API </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/css/" aria-current="page" data-astro-cid-6aabv5oc> CSS Integration </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/server-integration/" data-astro-cid-6aabv5oc> Server Integration </a> </li> </ul> </div> </li><li class="mobile-group" data-astro-cid-6aabv5oc> <strong class="mobile-group-title" data-astro-cid-6aabv5oc>Patterns</strong> <div class="mobile-section" data-astro-cid-6aabv5oc> <span class="mobile-section-title" data-astro-cid-6aabv5oc>Server Patterns</span> <ul data-astro-cid-6aabv5oc> <li data-astro-cid-6aabv5oc> <a href="/docs/content-negotiation/" data-astro-cid-6aabv5oc> Content Negotiation </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/fragment-rendering/" data-astro-cid-6aabv5oc> Fragment Rendering </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/progressive-enhancement/" data-astro-cid-6aabv5oc> Progressive Enhancement </a> </li><li data-astro-cid-6aabv5oc> <a href="/docs/component-registry/" data-astro-cid-6aabv5oc> Component Registry </a> </li> </ul> </div> </li>  <li class="mobile-group" data-astro-cid-6aabv5oc> <strong class="mobile-group-title" data-astro-cid-6aabv5oc>Examples</strong> <ul data-astro-cid-6aabv5oc> <li data-astro-cid-6aabv5oc> <a href="/examples/spa-nav/" data-astro-cid-6aabv5oc> SPA Navigation </a> </li><li data-astro-cid-6aabv5oc> <a href="/examples/forms/" data-astro-cid-6aabv5oc> Forms </a> </li><li data-astro-cid-6aabv5oc> <a href="/examples/live-search/" data-astro-cid-6aabv5oc> Live Search </a> </li><li data-astro-cid-6aabv5oc> <a href="/examples/infinite-scroll/" data-astro-cid-6aabv5oc> Infinite Scroll </a> </li><li data-astro-cid-6aabv5oc> <a href="/examples/dashboard/" data-astro-cid-6aabv5oc> Dashboard </a> </li><li data-astro-cid-6aabv5oc> <a href="/examples/vanilla-breeze/" data-astro-cid-6aabv5oc> html★ + Vanilla Breeze </a> </li> </ul> </li> </ul> <div class="mobile-menu-footer" data-astro-cid-6aabv5oc> <theme-wc data-astro-cid-6aabv5oc="true"> <button type="button" data-trigger class="ghost" data-astro-cid-6aabv5oc> <icon-wc name="palette" size="sm" data-astro-cid-6aabv5oc="true"></icon-wc>
 Theme
-</button> </theme-wc> </div> </nav>  </header>  <main id="main"> <article id="content"> <layout-stack data-gap="m">  <h1>CSS Integration</h1> <p class="lead">Style loading states, transitions, and errors with CSS.</p> <h2>State Attributes</h2> <p>html&#9733; sets data attributes that you can target with CSS:</p> <code-block language="css"> /* Loading state on trigger element */
-[data-loading] {
-  opacity: 0.6;
-  pointer-events: none;
-  cursor: wait;
-}
-
-/* Swapping state on target */
-[data-swapping] {
-  /* View Transition in progress */
-}
-
-/* Success state (brief) */
-[data-success] {
-  /* Flash of success */
-}
-
-/* Error state */
-[data-error] {
-  outline: 2px solid #ef4444;
-} </code-block> <h2>Loading Indicators</h2> <h3>Simple Opacity</h3> <code-block language="css"> [data-loading] {
-  opacity: 0.5;
-  pointer-events: none;
-} </code-block> <h3>Spinner</h3> <code-block language="css"> [data-loading]::after {
-  content: &quot;&quot;;
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 16px;
-  height: 16px;
-  border: 2px solid #e5e7eb;
-  border-top-color: #2563eb;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: translateY(-50%) rotate(360deg); }
-} </code-block> <h3>Parent Awareness with :has()</h3> <code-block language="css"> /* Style nav when any child is loading */
-nav:has([data-loading]) {
-  cursor: wait;
-}
-
-/* Dim form while submitting */
-form:has([data-loading]) {
-  opacity: 0.7;
-  pointer-events: none;
-} </code-block> <h2>View Transitions</h2> <h3>Basic Setup</h3> <code-block language="css"> #main {
-  view-transition-name: main-content;
-}
-
-::view-transition-old(main-content) {
-  animation: fade-out 0.2s ease-out;
-}
-
-::view-transition-new(main-content) {
-  animation: fade-in 0.2s ease-in;
-}
-
-@keyframes fade-out {
-  to { opacity: 0; }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-} </code-block> <h3>Slide Transition</h3> <code-block language="css"> ::view-transition-old(main-content) {
-  animation: slide-out-left 0.2s ease-out;
-}
-
-::view-transition-new(main-content) {
-  animation: slide-in-right 0.2s ease-in;
-}
-
-@keyframes slide-out-left {
-  to {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-}
-
-@keyframes slide-in-right {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-} </code-block> <h3>Different Transitions for Different Elements</h3> <code-block language="css"> header { view-transition-name: header; }
-main { view-transition-name: main; }
-aside { view-transition-name: sidebar; }
-
-/* Header doesn&#39;t animate */
-::view-transition-old(header),
-::view-transition-new(header) {
-  animation: none;
-}
-
-/* Main slides */
-::view-transition-old(main) {
-  animation: slide-out 0.2s;
-}
-
-/* Sidebar fades */
-::view-transition-old(sidebar) {
-  animation: fade-out 0.15s;
-} </code-block> <h2>Error Styling</h2> <code-block language="css"> /* Error outline */
-[data-error] {
-  outline: 2px solid #ef4444;
-  outline-offset: 2px;
-}
-
-/* Show error message */
-[data-error]::after {
-  content: attr(data-error-message);
-  display: block;
-  color: #ef4444;
-  font-size: 0.85rem;
-  margin-top: 5px;
-}
-
-/* Error in form context */
-form [data-error] {
-  border-color: #ef4444;
-} </code-block> <h2>SSE Connection States</h2> <code-block language="css"> /* Connected indicator */
-[data-sse-connected]::before {
-  content: &quot;●&quot;;
-  color: #22c55e;
-  margin-right: 5px;
-}
-
-/* Error indicator */
-[data-sse-error]::before {
-  content: &quot;●&quot;;
-  color: #ef4444;
-  margin-right: 5px;
-} </code-block> <h2>Button States</h2> <code-block language="css"> button {
-  position: relative;
-  transition: all 0.15s;
-}
-
-button[data-loading] {
-  color: transparent;
-}
-
-button[data-loading]::after {
-  content: &quot;&quot;;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 16px;
-  height: 16px;
-  border: 2px solid currentColor;
-  border-top-color: transparent;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-button:disabled,
-button[data-loading] {
-  opacity: 0.6;
-  cursor: not-allowed;
-} </code-block> <h2>Complete Example</h2> <code-block language="css"> /* Loading states */
-[data-loading] {
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-/* View Transitions */
-#content {
-  view-transition-name: content;
-}
-
-::view-transition-old(content) {
-  animation: fade-slide-out 0.15s ease-out;
-}
-
-::view-transition-new(content) {
-  animation: fade-slide-in 0.15s ease-in;
-}
-
-@keyframes fade-slide-out {
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes fade-slide-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
-/* Errors */
-[data-error] {
-  outline: 2px solid red;
-} </code-block> <aside class="callout callout-tip" role="note" data-astro-cid-mrmim4ef> <p class="callout-title" data-astro-cid-mrmim4ef>Pro Tip</p>  <p>Keep transitions short (100-200ms) for a snappy feel. Longer animations can make the UI feel sluggish.</p>  </aside>   </layout-stack> <nav class="prev-next-nav" aria-label="Page navigation" data-select="#content" data-astro-cid-fxft7bm5><layout-grid data-columns="2" data-gap="m" data-astro-cid-fxft7bm5="true"><a href="/docs/api/" class="nav-link nav-link-prev" data-astro-cid-fxft7bm5><layout-stack data-gap="2xs" data-astro-cid-fxft7bm5="true"><span class="nav-label" data-astro-cid-fxft7bm5>Previous</span><span class="nav-title" data-astro-cid-fxft7bm5>JavaScript API</span></layout-stack></a><a href="/docs/server-integration/" class="nav-link nav-link-next" data-astro-cid-fxft7bm5><layout-stack data-gap="2xs" data-astro-cid-fxft7bm5="true"><span class="nav-label" data-astro-cid-fxft7bm5>Next</span><span class="nav-title" data-astro-cid-fxft7bm5>Server Integration</span></layout-stack></a></layout-grid></nav> </article> </main> <footer class="docs-footer" data-astro-cid-sz7xmlte> <p class="footer-tagline" data-astro-cid-sz7xmlte>
+</button> </theme-wc> </div> </nav>  </header>  <main id="main"> <article id="content"> <layout-stack data-gap="m">  <h1 data-astro-cid-uadgga6g>CSS Integration</h1> <p>Style loading states, transitions, and errors with CSS.</p>
+<h2 id="state-attributes">State Attributes</h2>
+<p>html★ sets data attributes that you can target with CSS:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#6A737D">/* Loading state on trigger element */</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-loading</span><span style="color:#E1E4E8">] {</span></span>
+<span class="line"><span style="color:#79B8FF">  opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.6</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  pointer-events</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">none</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  cursor</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">wait</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Swapping state on target */</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-swapping</span><span style="color:#E1E4E8">] {</span></span>
+<span class="line"><span style="color:#6A737D">  /* View Transition in progress */</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Success state (brief) */</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-success</span><span style="color:#E1E4E8">] {</span></span>
+<span class="line"><span style="color:#6A737D">  /* Flash of success */</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Error state */</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-error</span><span style="color:#E1E4E8">] {</span></span>
+<span class="line"><span style="color:#79B8FF">  outline</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#F97583">px</span><span style="color:#79B8FF"> solid</span><span style="color:#79B8FF"> #ef4444</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="loading-indicators">Loading Indicators</h2>
+<h3 id="simple-opacity">Simple Opacity</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-loading</span><span style="color:#E1E4E8">] {</span></span>
+<span class="line"><span style="color:#79B8FF">  opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.5</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  pointer-events</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">none</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="spinner">Spinner</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-loading</span><span style="color:#E1E4E8">]</span><span style="color:#B392F0">::after</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">  content</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">""</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  position</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">absolute</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  right</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">10</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  top</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">50</span><span style="color:#F97583">%</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  transform</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">translateY</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">-50</span><span style="color:#F97583">%</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#79B8FF">  width</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  height</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  border</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#F97583">px</span><span style="color:#79B8FF"> solid</span><span style="color:#79B8FF"> #e5e7eb</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  border-top-color</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#2563eb</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  border-radius</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">50</span><span style="color:#F97583">%</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  animation</span><span style="color:#E1E4E8">: spin </span><span style="color:#79B8FF">0.8</span><span style="color:#F97583">s</span><span style="color:#79B8FF"> linear</span><span style="color:#79B8FF"> infinite</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">@keyframes</span><span style="color:#FFAB70"> spin</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#B392F0">  to</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">transform</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">translateY</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">-50</span><span style="color:#F97583">%</span><span style="color:#E1E4E8">) </span><span style="color:#79B8FF">rotate</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">360</span><span style="color:#F97583">deg</span><span style="color:#E1E4E8">); }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="parent-awareness-with-has">Parent Awareness with :has()</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#6A737D">/* Style nav when any child is loading */</span></span>
+<span class="line"><span style="color:#85E89D">nav</span><span style="color:#B392F0">:has</span><span style="color:#E1E4E8">([</span><span style="color:#B392F0">data-loading</span><span style="color:#E1E4E8">]) {</span></span>
+<span class="line"><span style="color:#79B8FF">  cursor</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">wait</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Dim form while submitting */</span></span>
+<span class="line"><span style="color:#85E89D">form</span><span style="color:#B392F0">:has</span><span style="color:#E1E4E8">([</span><span style="color:#B392F0">data-loading</span><span style="color:#E1E4E8">]) {</span></span>
+<span class="line"><span style="color:#79B8FF">  opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.7</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  pointer-events</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">none</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="view-transitions">View Transitions</h2>
+<h3 id="basic-setup">Basic Setup</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#B392F0">#main</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">  view-transition-name</span><span style="color:#E1E4E8">: main-content;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">::view-transition-old(</span><span style="color:#85E89D">main-content</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#79B8FF">  animation</span><span style="color:#E1E4E8">: fade-out </span><span style="color:#79B8FF">0.2</span><span style="color:#F97583">s</span><span style="color:#79B8FF"> ease-out</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">::view-transition-new(</span><span style="color:#85E89D">main-content</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#79B8FF">  animation</span><span style="color:#E1E4E8">: fade-in </span><span style="color:#79B8FF">0.2</span><span style="color:#F97583">s</span><span style="color:#79B8FF"> ease-in</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">@keyframes</span><span style="color:#FFAB70"> fade-out</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#B392F0">  to</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">; }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">@keyframes</span><span style="color:#FFAB70"> fade-in</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#B392F0">  from</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">; }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="slide-transition">Slide Transition</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#E1E4E8">::view-transition-old(</span><span style="color:#85E89D">main-content</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#79B8FF">  animation</span><span style="color:#E1E4E8">: slide-out-left </span><span style="color:#79B8FF">0.2</span><span style="color:#F97583">s</span><span style="color:#79B8FF"> ease-out</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">::view-transition-new(</span><span style="color:#85E89D">main-content</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#79B8FF">  animation</span><span style="color:#E1E4E8">: slide-in-right </span><span style="color:#79B8FF">0.2</span><span style="color:#F97583">s</span><span style="color:#79B8FF"> ease-in</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">@keyframes</span><span style="color:#FFAB70"> slide-out-left</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#B392F0">  to</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">    opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">    transform</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">translateX</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">-30</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">@keyframes</span><span style="color:#FFAB70"> slide-in-right</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#B392F0">  from</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">    opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">    transform</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">translateX</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">30</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="different-transitions-for-different-elements">Different Transitions for Different Elements</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#85E89D">header</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">view-transition-name</span><span style="color:#E1E4E8">: header; }</span></span>
+<span class="line"><span style="color:#85E89D">main</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">view-transition-name</span><span style="color:#E1E4E8">: main; }</span></span>
+<span class="line"><span style="color:#85E89D">aside</span><span style="color:#E1E4E8"> { </span><span style="color:#79B8FF">view-transition-name</span><span style="color:#E1E4E8">: sidebar; }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Header doesn't animate */</span></span>
+<span class="line"><span style="color:#E1E4E8">::view-transition-old(</span><span style="color:#85E89D">header</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#E1E4E8">::view-transition-new(</span><span style="color:#85E89D">header</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#79B8FF">  animation</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">none</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Main slides */</span></span>
+<span class="line"><span style="color:#E1E4E8">::view-transition-old(</span><span style="color:#85E89D">main</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#79B8FF">  animation</span><span style="color:#E1E4E8">: slide-out </span><span style="color:#79B8FF">0.2</span><span style="color:#F97583">s</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Sidebar fades */</span></span>
+<span class="line"><span style="color:#E1E4E8">::view-transition-old(sidebar) {</span></span>
+<span class="line"><span style="color:#79B8FF">  animation</span><span style="color:#E1E4E8">: fade-out </span><span style="color:#79B8FF">0.15</span><span style="color:#F97583">s</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="error-styling">Error Styling</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#6A737D">/* Error outline */</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-error</span><span style="color:#E1E4E8">] {</span></span>
+<span class="line"><span style="color:#79B8FF">  outline</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#F97583">px</span><span style="color:#79B8FF"> solid</span><span style="color:#79B8FF"> #ef4444</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  outline-offset</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Show error message */</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-error</span><span style="color:#E1E4E8">]</span><span style="color:#B392F0">::after</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">  content</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">attr</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">data-error-message</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#79B8FF">  display</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">block</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  color</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#ef4444</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  font-size</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.85</span><span style="color:#F97583">rem</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  margin-top</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">5</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Error in form context */</span></span>
+<span class="line"><span style="color:#85E89D">form</span><span style="color:#E1E4E8"> [</span><span style="color:#B392F0">data-error</span><span style="color:#E1E4E8">] {</span></span>
+<span class="line"><span style="color:#79B8FF">  border-color</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#ef4444</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="sse-connection-states">SSE Connection States</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#6A737D">/* Connected indicator */</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-sse-connected</span><span style="color:#E1E4E8">]</span><span style="color:#B392F0">::before</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">  content</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"●"</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  color</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#22c55e</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  margin-right</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">5</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Error indicator */</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-sse-error</span><span style="color:#E1E4E8">]</span><span style="color:#B392F0">::before</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">  content</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"●"</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  color</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">#ef4444</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  margin-right</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">5</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="button-states">Button States</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#85E89D">button</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">  position</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">relative</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  transition</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">all</span><span style="color:#79B8FF"> 0.15</span><span style="color:#F97583">s</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">button</span><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-loading</span><span style="color:#E1E4E8">] {</span></span>
+<span class="line"><span style="color:#79B8FF">  color</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">transparent</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">button</span><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-loading</span><span style="color:#E1E4E8">]</span><span style="color:#B392F0">::after</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">  content</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">""</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  position</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">absolute</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  left</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">50</span><span style="color:#F97583">%</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  top</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">50</span><span style="color:#F97583">%</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  transform</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">translate</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">-50</span><span style="color:#F97583">%</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">-50</span><span style="color:#F97583">%</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#79B8FF">  width</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  height</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  border</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#F97583">px</span><span style="color:#79B8FF"> solid</span><span style="color:#79B8FF"> currentColor</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  border-top-color</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">transparent</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  border-radius</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">50</span><span style="color:#F97583">%</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  animation</span><span style="color:#E1E4E8">: spin </span><span style="color:#79B8FF">0.8</span><span style="color:#F97583">s</span><span style="color:#79B8FF"> linear</span><span style="color:#79B8FF"> infinite</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#85E89D">button</span><span style="color:#B392F0">:disabled</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#85E89D">button</span><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-loading</span><span style="color:#E1E4E8">] {</span></span>
+<span class="line"><span style="color:#79B8FF">  opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.6</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  cursor</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">not-allowed</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h2 id="complete-example">Complete Example</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#6A737D">/* Loading states */</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-loading</span><span style="color:#E1E4E8">] {</span></span>
+<span class="line"><span style="color:#79B8FF">  opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0.6</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">  pointer-events</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">none</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* View Transitions */</span></span>
+<span class="line"><span style="color:#B392F0">#content</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">  view-transition-name</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">content</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">::view-transition-old(</span><span style="color:#85E89D">content</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#79B8FF">  animation</span><span style="color:#E1E4E8">: fade-slide-out </span><span style="color:#79B8FF">0.15</span><span style="color:#F97583">s</span><span style="color:#79B8FF"> ease-out</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">::view-transition-new(</span><span style="color:#85E89D">content</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#79B8FF">  animation</span><span style="color:#E1E4E8">: fade-slide-in </span><span style="color:#79B8FF">0.15</span><span style="color:#F97583">s</span><span style="color:#79B8FF"> ease-in</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">@keyframes</span><span style="color:#FFAB70"> fade-slide-out</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#B392F0">  to</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">    opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">    transform</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">translateY</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">-10</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">@keyframes</span><span style="color:#FFAB70"> fade-slide-in</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#B392F0">  from</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#79B8FF">    opacity</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#79B8FF">    transform</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">translateY</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">10</span><span style="color:#F97583">px</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Errors */</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">data-error</span><span style="color:#E1E4E8">] {</span></span>
+<span class="line"><span style="color:#79B8FF">  outline</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#F97583">px</span><span style="color:#79B8FF"> solid</span><span style="color:#79B8FF"> red</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<blockquote>
+<p><strong>Tip:</strong> Keep transitions short (100-200ms) for a snappy feel. Longer animations can make the UI feel sluggish.</p>
+</blockquote> <p class="format-links" data-astro-cid-uadgga6g>
+View as: <a href="/docs/css/index.md" data-astro-cid-uadgga6g>Markdown</a> · <a href="/docs/css/index.json" data-astro-cid-uadgga6g>JSON</a> </p>  </layout-stack> <nav class="prev-next-nav" aria-label="Page navigation" data-select="#content" data-astro-cid-fxft7bm5><layout-grid data-columns="2" data-gap="m" data-astro-cid-fxft7bm5="true"><a href="/docs/api/" class="nav-link nav-link-prev" data-astro-cid-fxft7bm5><layout-stack data-gap="2xs" data-astro-cid-fxft7bm5="true"><span class="nav-label" data-astro-cid-fxft7bm5>Previous</span><span class="nav-title" data-astro-cid-fxft7bm5>JavaScript API</span></layout-stack></a><a href="/docs/server-integration/" class="nav-link nav-link-next" data-astro-cid-fxft7bm5><layout-stack data-gap="2xs" data-astro-cid-fxft7bm5="true"><span class="nav-label" data-astro-cid-fxft7bm5>Next</span><span class="nav-title" data-astro-cid-fxft7bm5>Server Integration</span></layout-stack></a></layout-grid></nav> </article> </main> <footer class="docs-footer" data-astro-cid-sz7xmlte> <p class="footer-tagline" data-astro-cid-sz7xmlte>
 html&#9733;
-<br data-astro-cid-sz7xmlte> <em data-astro-cid-sz7xmlte>A platform-native hypermedia framework</em> </p> <p class="footer-legal" data-astro-cid-sz7xmlte> <span data-astro-cid-sz7xmlte>&copy; 2026 Thomas A. Powell</span> <span data-astro-cid-sz7xmlte>MIT License</span> <a href="https://github.com/profpowell/html-star" data-astro-cid-sz7xmlte>GitHub</a> </p> </footer>  <script type="module">window.addEventListener("htmlstar:navigated",o=>{let e=new URL(o.detail.url,location.origin).pathname;(e==="/docs/"||e==="/docs/index.html"||e==="/")&&(e="/docs/introduction/"),e.endsWith("/")||(e=e+"/"),document.querySelectorAll(".mobile-menu-nav a[aria-current]").forEach(r=>{r.removeAttribute("aria-current")});const t=document.querySelector(`.mobile-menu-nav a[href="${e}"]`)||document.querySelector(`.mobile-menu-nav a[href="${e.slice(0,-1)}"]`);t&&t.setAttribute("aria-current","page");const n=document.getElementById("mobile-menu");n?.matches(":popover-open")&&n.hidePopover()});</script> <!-- html-star for navigation (from public/dist) --> <script type="module" src="/dist/html-star.js"></script> <script type="module" src="/_astro/DocsLayout.astro_astro_type_script_index_1_lang.ClUFnhDK.js"></script> </body> </html>
+<br data-astro-cid-sz7xmlte> <em data-astro-cid-sz7xmlte>A platform-native hypermedia framework</em> </p> <p class="footer-legal" data-astro-cid-sz7xmlte> <span data-astro-cid-sz7xmlte>&copy; 2026 Thomas A. Powell</span> <span data-astro-cid-sz7xmlte>MIT License</span> <a href="https://github.com/profpowell/html-star" data-astro-cid-sz7xmlte>GitHub</a> </p> </footer>  <script type="module">window.addEventListener("htmlstar:navigated",o=>{let e=new URL(o.detail.url,location.origin).pathname;(e==="/docs/"||e==="/docs/index.html"||e==="/")&&(e="/docs/introduction/"),e.endsWith("/")||(e=e+"/"),document.querySelectorAll(".mobile-menu-nav a[aria-current]").forEach(r=>{r.removeAttribute("aria-current")});const t=document.querySelector(`.mobile-menu-nav a[href="${e}"]`)||document.querySelector(`.mobile-menu-nav a[href="${e.slice(0,-1)}"]`);t&&t.setAttribute("aria-current","page");const n=document.getElementById("mobile-menu");n?.matches(":popover-open")&&n.hidePopover()});</script> <!-- html-star for navigation (from public/dist) --> <script type="module" src="/dist/html-star.js"></script> <script type="module" src="/_astro/DocsLayout.astro_astro_type_script_index_1_lang.0LKeAD1_.js"></script> </body> </html> 
