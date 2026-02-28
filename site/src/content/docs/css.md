@@ -1,17 +1,18 @@
 ---
-import DocsLayout from '../../layouts/DocsLayout.astro';
-import Callout from '../../components/Callout.astro';
+title: "CSS Integration"
+description: "Style loading states, transitions, and errors with CSS"
+section: "Reference"
+order: 16
 ---
-<DocsLayout title="CSS Integration" description="Style loading states, transitions, and errors with CSS">
-  <h1>CSS Integration</h1>
-  <p class="lead">Style loading states, transitions, and errors with CSS.</p>
 
-  <h2>State Attributes</h2>
+Style loading states, transitions, and errors with CSS.
 
-  <p>html&#9733; sets data attributes that you can target with CSS:</p>
+## State Attributes
 
-  <code-block language="css">
-{`/* Loading state on trigger element */
+html★ sets data attributes that you can target with CSS:
+
+```css
+/* Loading state on trigger element */
 [data-loading] {
   opacity: 0.6;
   pointer-events: none;
@@ -31,22 +32,24 @@ import Callout from '../../components/Callout.astro';
 /* Error state */
 [data-error] {
   outline: 2px solid #ef4444;
-}`}
-  </code-block>
+}
+```
 
-  <h2>Loading Indicators</h2>
+## Loading Indicators
 
-  <h3>Simple Opacity</h3>
-  <code-block language="css">
-{`[data-loading] {
+### Simple Opacity
+
+```css
+[data-loading] {
   opacity: 0.5;
   pointer-events: none;
-}`}
-  </code-block>
+}
+```
 
-  <h3>Spinner</h3>
-  <code-block language="css">
-{`[data-loading]::after {
+### Spinner
+
+```css
+[data-loading]::after {
   content: "";
   position: absolute;
   right: 10px;
@@ -62,12 +65,13 @@ import Callout from '../../components/Callout.astro';
 
 @keyframes spin {
   to { transform: translateY(-50%) rotate(360deg); }
-}`}
-  </code-block>
+}
+```
 
-  <h3>Parent Awareness with :has()</h3>
-  <code-block language="css">
-{`/* Style nav when any child is loading */
+### Parent Awareness with :has()
+
+```css
+/* Style nav when any child is loading */
 nav:has([data-loading]) {
   cursor: wait;
 }
@@ -76,14 +80,15 @@ nav:has([data-loading]) {
 form:has([data-loading]) {
   opacity: 0.7;
   pointer-events: none;
-}`}
-  </code-block>
+}
+```
 
-  <h2>View Transitions</h2>
+## View Transitions
 
-  <h3>Basic Setup</h3>
-  <code-block language="css">
-{`#main {
+### Basic Setup
+
+```css
+#main {
   view-transition-name: main-content;
 }
 
@@ -101,12 +106,13 @@ form:has([data-loading]) {
 
 @keyframes fade-in {
   from { opacity: 0; }
-}`}
-  </code-block>
+}
+```
 
-  <h3>Slide Transition</h3>
-  <code-block language="css">
-{`::view-transition-old(main-content) {
+### Slide Transition
+
+```css
+::view-transition-old(main-content) {
   animation: slide-out-left 0.2s ease-out;
 }
 
@@ -126,12 +132,13 @@ form:has([data-loading]) {
     opacity: 0;
     transform: translateX(30px);
   }
-}`}
-  </code-block>
+}
+```
 
-  <h3>Different Transitions for Different Elements</h3>
-  <code-block language="css">
-{`header { view-transition-name: header; }
+### Different Transitions for Different Elements
+
+```css
+header { view-transition-name: header; }
 main { view-transition-name: main; }
 aside { view-transition-name: sidebar; }
 
@@ -149,13 +156,13 @@ aside { view-transition-name: sidebar; }
 /* Sidebar fades */
 ::view-transition-old(sidebar) {
   animation: fade-out 0.15s;
-}`}
-  </code-block>
+}
+```
 
-  <h2>Error Styling</h2>
+## Error Styling
 
-  <code-block language="css">
-{`/* Error outline */
+```css
+/* Error outline */
 [data-error] {
   outline: 2px solid #ef4444;
   outline-offset: 2px;
@@ -173,13 +180,13 @@ aside { view-transition-name: sidebar; }
 /* Error in form context */
 form [data-error] {
   border-color: #ef4444;
-}`}
-  </code-block>
+}
+```
 
-  <h2>SSE Connection States</h2>
+## SSE Connection States
 
-  <code-block language="css">
-{`/* Connected indicator */
+```css
+/* Connected indicator */
 [data-sse-connected]::before {
   content: "●";
   color: #22c55e;
@@ -191,13 +198,13 @@ form [data-error] {
   content: "●";
   color: #ef4444;
   margin-right: 5px;
-}`}
-  </code-block>
+}
+```
 
-  <h2>Button States</h2>
+## Button States
 
-  <code-block language="css">
-{`button {
+```css
+button {
   position: relative;
   transition: all 0.15s;
 }
@@ -224,13 +231,13 @@ button:disabled,
 button[data-loading] {
   opacity: 0.6;
   cursor: not-allowed;
-}`}
-  </code-block>
+}
+```
 
-  <h2>Complete Example</h2>
+## Complete Example
 
-  <code-block language="css">
-{`/* Loading states */
+```css
+/* Loading states */
 [data-loading] {
   opacity: 0.6;
   pointer-events: none;
@@ -266,10 +273,7 @@ button[data-loading] {
 /* Errors */
 [data-error] {
   outline: 2px solid red;
-}`}
-  </code-block>
+}
+```
 
-  <Callout type="tip" title="Pro Tip">
-    <p>Keep transitions short (100-200ms) for a snappy feel. Longer animations can make the UI feel sluggish.</p>
-  </Callout>
-</DocsLayout>
+> **Tip:** Keep transitions short (100-200ms) for a snappy feel. Longer animations can make the UI feel sluggish.
