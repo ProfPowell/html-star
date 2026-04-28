@@ -7,15 +7,21 @@
     "dev": "astro dev",
     "build": "astro build && npx pagefind --site dist",
     "preview": "astro preview",
-    "search:index": "npx pagefind --site dist"
+    "search:index": "npx pagefind --site dist",
+    "build:vendor": "node scripts/build-vendor.js",
+    "dev:cook": "npm run build:vendor && cook dev",
+    "build:cook": "npm run build:vendor && cook build"
   },
   "dependencies": {
     "@profpowell/browser-window": "github:ProfPowell/browser-window",
     "@profpowell/code-block": "github:ProfPowell/code-block",
     "astro": "^5.0.0",
+    "cook-ssg": "2.1.2",
+    "unist-util-visit": "^5.1.0",
     "vanilla-breeze": "github:ProfPowell/vanilla-breeze"
   },
   "devDependencies": {
+    "linkedom": "^0.18.12",
     "lucide-static": "^0.563.0",
     "pagefind": "^1.4.0"
   }

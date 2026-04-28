@@ -4,6 +4,10 @@ node_modules/
 site/dist/
 site/.astro/
 
+# Cook docs site build output and generated vendor copies
+site/cook-dist/
+site/cook-src/assets/vendor/
+
 # Playwright artifacts
 playwright-report/
 test-results/
