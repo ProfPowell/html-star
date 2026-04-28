@@ -1,1 +1,13 @@
 node_modules/
+
+# Astro docs site build output and generated cache
+site/dist/
+site/.astro/
+
+# Playwright artifacts
+playwright-report/
+test-results/
+.playwright-mcp/
+
+# Editor / IDE
+.idea/
