@@ -1,3 +1,15 @@
+import { Renderer } from 'marked';
+
+const codeBlockRenderer = new Renderer();
+codeBlockRenderer.code = function ({ text, lang }) {
+  const language = (lang || '').trim().split(/\s+/)[0] || 'plaintext';
+  const escaped = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return `<code-block language="${language}">${escaped}</code-block>\n`;
+};
+
 export default {
   srcPath: 'cook-src',
   distPath: 'cook-dist',
@@ -33,7 +45,7 @@ export default {
     layout: 'docs',
     layoutPath: 'layouts',
     collections: true,
-    markedOptions: { gfm: true },
+    markedOptions: { gfm: true, renderer: codeBlockRenderer },
   },
 
   excludePaths: [

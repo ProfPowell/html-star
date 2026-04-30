@@ -9,8 +9,8 @@
     "preview": "astro preview",
     "search:index": "npx pagefind --site dist",
     "build:vendor": "node scripts/build-vendor.js",
-    "dev:cook": "npm run build:vendor && cook dev",
-    "build:cook": "npm run build:vendor && cook build"
+    "dev:cook": "npm run build:vendor && node scripts/inject-prev-next.js && cook dev",
+    "build:cook": "npm run build:vendor && node scripts/inject-prev-next.js && cook build"
   },
   "dependencies": {
     "@profpowell/browser-window": "github:ProfPowell/browser-window",
