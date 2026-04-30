@@ -1,4 +1,4 @@
-import navigation from '../cook-src/data/navigation.json' with { type: 'json' };
+import navigation from '../src/data/navigation.json' with { type: 'json' };
 
 const examples = [
   {

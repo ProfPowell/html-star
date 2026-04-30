@@ -1,16 +1,12 @@
 node_modules/
 
-# Astro docs site build output and generated cache
-site/dist/
-site/.astro/
-
 # Cook docs site build output and generated vendor copies
-site/cook-dist/
-site/cook-src/assets/vendor/
-# Example app subdirectories are copied from site/public/examples/ at build
-# time by scripts/build-vendor.js; the .html wrapper pages alongside them
-# are tracked source.
-site/cook-src/examples/*/
+site/dist/
+site/src/assets/vendor/
+# Example app subdirectories are copied from the repo-root examples/ at
+# build time by site/scripts/build-vendor.js; the .html wrapper pages
+# alongside them are tracked source.
+site/src/examples/*/
 
 # Playwright artifacts
 playwright-report/

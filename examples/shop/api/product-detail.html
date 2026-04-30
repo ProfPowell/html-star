@@ -1,0 +1,73 @@
+<div data-layout="stack" data-gap="m" style="padding: var(--size-l);">
+
+  <!-- Product header -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--size-l);">
+
+    <!-- Image -->
+    <div style="height: 280px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: var(--radius-m); display: flex; align-items: center; justify-content: center;">
+      <icon-wc name="headphones" size="xl" style="color: rgba(255,255,255,0.85);"></icon-wc>
+    </div>
+
+    <!-- Info -->
+    <div data-layout="stack" data-gap="s">
+      <div>
+        <span class="badge badge-new">New Arrival</span>
+      </div>
+      <h2 style="margin: 0; font-size: 1.4rem;">Wireless Headphones Pro</h2>
+      <div class="stars" style="font-size: 1rem;">&#9733;&#9733;&#9733;&#9733;&#9733; <span style="color: var(--color-text-muted); font-size: 0.85rem;">4.8 out of 5 (128 reviews)</span></div>
+      <p style="margin: 0; color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.5;">
+        Experience premium sound quality with active noise cancellation.
+        30-hour battery life, comfortable over-ear design, and seamless
+        Bluetooth 5.3 connectivity.
+      </p>
+
+      <div style="font-size: 1.6rem; font-weight: 700; margin-top: var(--size-xs);">
+        $79.99
+        <span style="text-decoration: line-through; color: var(--color-text-muted); font-size: 1rem; margin-left: var(--size-xs);">$99.99</span>
+        <span class="badge badge-sale" style="margin-left: var(--size-xs);">Save 20%</span>
+      </div>
+
+      <!-- Specs -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--size-xs); font-size: 0.85rem; margin-top: var(--size-xs);">
+        <div style="padding: var(--size-xs); background: var(--color-surface-raised); border-radius: var(--radius-s);">
+          <span style="color: var(--color-text-muted);">Battery</span><br>
+          <strong>30 hours</strong>
+        </div>
+        <div style="padding: var(--size-xs); background: var(--color-surface-raised); border-radius: var(--radius-s);">
+          <span style="color: var(--color-text-muted);">Driver</span><br>
+          <strong>40mm</strong>
+        </div>
+        <div style="padding: var(--size-xs); background: var(--color-surface-raised); border-radius: var(--radius-s);">
+          <span style="color: var(--color-text-muted);">Bluetooth</span><br>
+          <strong>5.3</strong>
+        </div>
+        <div style="padding: var(--size-xs); background: var(--color-surface-raised); border-radius: var(--radius-s);">
+          <span style="color: var(--color-text-muted);">Weight</span><br>
+          <strong>250g</strong>
+        </div>
+      </div>
+
+      <button data-variant="primary"
+              data-method="POST"
+              data-href="/examples/shop/api/cart-badge.html"
+              data-target="self" data-swap="none" data-include="closest button"
+              style="width: 100%; padding: var(--size-s); font-size: 1rem; margin-top: var(--size-s);">
+        <icon-wc name="shopping-cart" size="xs"></icon-wc>
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div style="border-top: 1px solid var(--color-border); padding-top: var(--size-m);">
+    <h3 style="margin: 0 0 var(--size-s); font-size: 1rem;">Product Description</h3>
+    <p style="margin: 0; color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.6;">
+      The Wireless Headphones Pro deliver an immersive listening experience with
+      Hi-Res Audio certification and advanced Active Noise Cancellation. The adaptive
+      sound control automatically adjusts to your environment, while the speak-to-chat
+      feature pauses your music when you start a conversation. With multipoint connection,
+      you can seamlessly switch between two devices.
+    </p>
+  </div>
+
+</div>

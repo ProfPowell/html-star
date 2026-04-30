@@ -1,0 +1,85 @@
+<!-- Quick-view modal — simpler product preview -->
+<div style="position: relative;">
+
+  <!-- Close button -->
+  <button onclick="closeModal()"
+          data-variant="ghost"
+          style="position: absolute; top: var(--size-s); right: var(--size-s); z-index: 1; width: 32px; height: 32px; padding: 0; border-radius: var(--radius-full, 50%);"
+          aria-label="Close">
+    <icon-wc name="x" size="sm"></icon-wc>
+  </button>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0;">
+
+    <!-- Image -->
+    <div style="height: 320px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; position: relative;">
+      <icon-wc name="headphones" size="xl" style="color: rgba(255,255,255,0.85);"></icon-wc>
+      <!-- Image navigation dots -->
+      <div style="position: absolute; bottom: var(--size-m); display: flex; gap: var(--size-xs);">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: white;"></span>
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4);"></span>
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4);"></span>
+      </div>
+    </div>
+
+    <!-- Quick info -->
+    <div style="padding: var(--size-l);" data-layout="stack" data-gap="s">
+      <div>
+        <span class="badge badge-sale">Sale</span>
+      </div>
+      <h2 style="margin: 0; font-size: 1.2rem;">Wireless Headphones Pro</h2>
+
+      <div class="stars" style="font-size: 0.9rem;">
+        &#9733;&#9733;&#9733;&#9733;&#9733;
+        <span style="color: var(--color-text-muted); font-size: 0.8rem;">128 reviews</span>
+      </div>
+
+      <p style="margin: 0; color: var(--color-text-muted); font-size: 0.85rem; line-height: 1.5;">
+        Premium noise-canceling headphones with Hi-Res Audio certification,
+        30-hour battery life, and Bluetooth 5.3.
+      </p>
+
+      <div style="font-size: 1.4rem; font-weight: 700;">
+        $79.99
+        <span style="text-decoration: line-through; color: var(--color-text-muted); font-size: 0.9rem; margin-left: var(--size-xs);">$99.99</span>
+      </div>
+
+      <!-- Key features -->
+      <div data-layout="stack" data-gap="2xs" style="font-size: 0.8rem; color: var(--color-text-muted);">
+        <div style="display: flex; align-items: center; gap: var(--size-xs);">
+          <icon-wc name="check" size="xs" style="color: var(--color-success);"></icon-wc>
+          Active Noise Cancellation
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--size-xs);">
+          <icon-wc name="check" size="xs" style="color: var(--color-success);"></icon-wc>
+          30-hour battery life
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--size-xs);">
+          <icon-wc name="check" size="xs" style="color: var(--color-success);"></icon-wc>
+          Bluetooth 5.3 multipoint
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--size-xs);">
+          <icon-wc name="check" size="xs" style="color: var(--color-success);"></icon-wc>
+          Free shipping &amp; 30-day returns
+        </div>
+      </div>
+
+      <div data-layout="stack" data-gap="xs" style="margin-top: auto;">
+        <button data-variant="primary"
+                data-method="POST"
+                data-href="/examples/shop/api/cart-badge.html"
+                data-target="self" data-swap="none" data-include="closest button"
+                style="width: 100%; padding: var(--size-s); font-size: 0.95rem;">
+          <icon-wc name="shopping-cart" size="xs"></icon-wc>
+          Add to Cart
+        </button>
+        <button data-variant="ghost"
+                onclick="closeModal(); openModal('/examples/shop/modals/product.html?id=1')"
+                style="width: 100%; font-size: 0.85rem;">
+          View Full Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

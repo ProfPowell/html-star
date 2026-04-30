@@ -1,0 +1,134 @@
+<!-- Product detail modal with tabbed content -->
+<div style="position: relative;">
+
+  <!-- Close button -->
+  <button onclick="closeModal()"
+          data-variant="ghost"
+          style="position: absolute; top: var(--size-s); right: var(--size-s); z-index: 1; width: 32px; height: 32px; padding: 0; border-radius: var(--radius-full, 50%);"
+          aria-label="Close">
+    <icon-wc name="x" size="sm"></icon-wc>
+  </button>
+
+  <!-- Product hero -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0;">
+
+    <!-- Image area -->
+    <div style="height: 360px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; position: relative;">
+      <icon-wc name="headphones" size="xl" style="color: rgba(255,255,255,0.85);"></icon-wc>
+      <span class="badge badge-sale" style="position: absolute; top: var(--size-m); left: var(--size-m);">-20% Off</span>
+    </div>
+
+    <!-- Product info -->
+    <div style="padding: var(--size-l);" data-layout="stack" data-gap="s">
+      <span class="badge badge-new">New Arrival</span>
+      <h2 style="margin: 0; font-size: 1.3rem;">Wireless Headphones Pro</h2>
+
+      <div class="stars" style="font-size: 0.9rem;">
+        &#9733;&#9733;&#9733;&#9733;&#9733;
+        <span style="color: var(--color-text-muted); font-size: 0.8rem;">4.8 (128 reviews)</span>
+      </div>
+
+      <p style="margin: 0; color: var(--color-text-muted); font-size: 0.85rem; line-height: 1.5;">
+        Premium noise-canceling headphones with Hi-Res Audio, 30-hour battery, and
+        Bluetooth 5.3. Designed for all-day comfort with memory foam ear cushions.
+      </p>
+
+      <div style="font-size: 1.5rem; font-weight: 700;">
+        $79.99
+        <span style="text-decoration: line-through; color: var(--color-text-muted); font-size: 0.95rem; margin-left: var(--size-xs);">$99.99</span>
+      </div>
+
+      <!-- Color selector -->
+      <div>
+        <span style="font-size: 0.8rem; color: var(--color-text-muted); display: block; margin-bottom: var(--size-2xs);">Color</span>
+        <div data-layout="cluster" data-gap="xs">
+          <button style="width: 28px; height: 28px; border-radius: 50%; background: #1e293b; border: 2px solid var(--color-primary); cursor: pointer;" aria-label="Black"></button>
+          <button style="width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0; border: 2px solid transparent; cursor: pointer;" aria-label="Silver"></button>
+          <button style="width: 28px; height: 28px; border-radius: 50%; background: #3b82f6; border: 2px solid transparent; cursor: pointer;" aria-label="Blue"></button>
+        </div>
+      </div>
+
+      <!-- Specs quick view -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--size-xs); font-size: 0.8rem;">
+        <div style="padding: var(--size-xs); background: var(--color-surface-raised); border-radius: var(--radius-s); text-align: center;">
+          <icon-wc name="battery" size="xs" style="color: var(--color-text-muted);"></icon-wc>
+          <div style="margin-top: 2px;"><strong>30hr</strong> battery</div>
+        </div>
+        <div style="padding: var(--size-xs); background: var(--color-surface-raised); border-radius: var(--radius-s); text-align: center;">
+          <icon-wc name="bluetooth" size="xs" style="color: var(--color-text-muted);"></icon-wc>
+          <div style="margin-top: 2px;"><strong>BT 5.3</strong></div>
+        </div>
+        <div style="padding: var(--size-xs); background: var(--color-surface-raised); border-radius: var(--radius-s); text-align: center;">
+          <icon-wc name="volume-2" size="xs" style="color: var(--color-text-muted);"></icon-wc>
+          <div style="margin-top: 2px;"><strong>ANC</strong></div>
+        </div>
+        <div style="padding: var(--size-xs); background: var(--color-surface-raised); border-radius: var(--radius-s); text-align: center;">
+          <icon-wc name="zap" size="xs" style="color: var(--color-text-muted);"></icon-wc>
+          <div style="margin-top: 2px;"><strong>Quick</strong> charge</div>
+        </div>
+      </div>
+
+      <button data-variant="primary"
+              data-method="POST"
+              data-href="/examples/shop/api/cart-badge.html"
+              data-target="self" data-swap="none" data-include="closest button"
+              style="width: 100%; padding: var(--size-s); font-size: 0.95rem;">
+        <icon-wc name="shopping-cart" size="xs"></icon-wc>
+        Add to Cart - $79.99
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabbed content area -->
+  <div style="border-top: 1px solid var(--color-border);">
+
+    <!-- Tab buttons -->
+    <div data-layout="cluster" data-gap="0" style="border-bottom: 1px solid var(--color-border); padding: 0 var(--size-l);">
+      <button data-variant="ghost"
+              style="padding: var(--size-s) var(--size-m); font-size: 0.85rem; border-bottom: 2px solid var(--color-primary); border-radius: 0; color: var(--color-primary);">
+        Description
+      </button>
+      <button data-variant="ghost"
+              data-href="/examples/shop/api/product-reviews.html"
+              data-target="#modal-tab-content"
+              data-select="#modal-tab-content"
+              data-cache="swr:10m"
+              data-instant
+              style="padding: var(--size-s) var(--size-m); font-size: 0.85rem; border-radius: 0; color: var(--color-text-muted);">
+        Reviews (128)
+      </button>
+      <button data-variant="ghost"
+              style="padding: var(--size-s) var(--size-m); font-size: 0.85rem; border-radius: 0; color: var(--color-text-muted);">
+        Specs
+      </button>
+    </div>
+
+    <!-- Tab content -->
+    <div id="modal-tab-content" style="padding: var(--size-l);">
+      <div data-layout="stack" data-gap="s">
+        <h3 style="margin: 0; font-size: 1rem;">About This Product</h3>
+        <p style="margin: 0; color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.6;">
+          The Wireless Headphones Pro deliver an immersive listening experience with
+          Hi-Res Audio certification and advanced Active Noise Cancellation. The adaptive
+          sound control automatically adjusts to your environment, while the speak-to-chat
+          feature pauses your music when you start a conversation.
+        </p>
+        <p style="margin: 0; color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.6;">
+          With multipoint connection, you can seamlessly switch between two devices.
+          The 30-hour battery life means you can go days without charging, and a quick
+          3-minute charge gives you 3 hours of playback.
+        </p>
+
+        <h4 style="margin: var(--size-s) 0 0; font-size: 0.95rem;">What's in the Box</h4>
+        <ul style="margin: 0; padding-left: var(--size-l); color: var(--color-text-muted); font-size: 0.85rem; line-height: 1.8;">
+          <li>Wireless Headphones Pro</li>
+          <li>USB-C charging cable</li>
+          <li>3.5mm audio cable</li>
+          <li>Carrying case</li>
+          <li>Quick start guide</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>

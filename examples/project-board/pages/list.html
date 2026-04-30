@@ -1,0 +1,109 @@
+<div id="page-content">
+  <div class="filter-bar" style="margin-bottom: var(--size-l, 1.5rem);">
+    <h2 class="page-title" style="margin: 0;">List</h2>
+    <div style="flex: 1;"></div>
+    <button data-variant="primary"
+            onclick="openModal('/examples/project-board/modals/new-task.html')">
+      <icon-wc name="plus" size="16"></icon-wc>
+      New Task
+    </button>
+  </div>
+
+  <table class="task-table">
+    <thead>
+      <tr>
+        <th>Task</th>
+        <th>Assignee</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Due Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-href="/examples/project-board/api/task-detail.html"
+          data-target="#task-sidebar"
+          data-prefetch="hover"
+          style="cursor: pointer;">
+        <td><strong>Implement user auth</strong></td>
+        <td>Alex</td>
+        <td>
+          <span class="badge" style="background: color-mix(in srgb, var(--color-danger, #ef4444) 15%, transparent); color: var(--color-danger, #ef4444);">High</span>
+        </td>
+        <td>To Do</td>
+        <td>Mar 5, 2026</td>
+      </tr>
+      <tr data-href="/examples/project-board/api/task-detail.html"
+          data-target="#task-sidebar"
+          data-prefetch="hover"
+          style="cursor: pointer;">
+        <td><strong>Build dashboard</strong></td>
+        <td>Alex</td>
+        <td>
+          <span class="badge" style="background: color-mix(in srgb, var(--color-danger, #ef4444) 15%, transparent); color: var(--color-danger, #ef4444);">High</span>
+        </td>
+        <td>In Progress</td>
+        <td>Mar 3, 2026</td>
+      </tr>
+      <tr data-href="/examples/project-board/api/task-detail.html"
+          data-target="#task-sidebar"
+          data-prefetch="hover"
+          style="cursor: pointer;">
+        <td><strong>Design settings page</strong></td>
+        <td>Sam</td>
+        <td>
+          <span class="badge" style="background: color-mix(in srgb, var(--color-warning, #f59e0b) 15%, transparent); color: var(--color-warning, #f59e0b);">Medium</span>
+        </td>
+        <td>To Do</td>
+        <td>Mar 10, 2026</td>
+      </tr>
+      <tr data-href="/examples/project-board/api/task-detail.html"
+          data-target="#task-sidebar"
+          data-prefetch="hover"
+          style="cursor: pointer;">
+        <td><strong>Fix mobile layout</strong></td>
+        <td>Taylor</td>
+        <td>
+          <span class="badge" style="background: color-mix(in srgb, var(--color-warning, #f59e0b) 15%, transparent); color: var(--color-warning, #f59e0b);">Medium</span>
+        </td>
+        <td>In Progress</td>
+        <td>Mar 7, 2026</td>
+      </tr>
+      <tr data-href="/examples/project-board/api/task-detail.html"
+          data-target="#task-sidebar"
+          data-prefetch="hover"
+          style="cursor: pointer;">
+        <td><strong>Database migration</strong></td>
+        <td>Sam</td>
+        <td>
+          <span class="badge" style="background: color-mix(in srgb, var(--color-warning, #f59e0b) 15%, transparent); color: var(--color-warning, #f59e0b);">Medium</span>
+        </td>
+        <td>Done</td>
+        <td>Feb 25, 2026</td>
+      </tr>
+      <tr data-href="/examples/project-board/api/task-detail.html"
+          data-target="#task-sidebar"
+          data-prefetch="hover"
+          style="cursor: pointer;">
+        <td><strong>Write API docs</strong></td>
+        <td>Jordan</td>
+        <td>
+          <span class="badge" style="background: color-mix(in srgb, var(--color-success, #22c55e) 15%, transparent); color: var(--color-success, #22c55e);">Low</span>
+        </td>
+        <td>To Do</td>
+        <td>Mar 15, 2026</td>
+      </tr>
+      <tr data-href="/examples/project-board/api/task-detail.html"
+          data-target="#task-sidebar"
+          data-prefetch="hover"
+          style="cursor: pointer;">
+        <td><strong>Set up CI/CD</strong></td>
+        <td>Jordan</td>
+        <td>
+          <span class="badge" style="background: color-mix(in srgb, var(--color-success, #22c55e) 15%, transparent); color: var(--color-success, #22c55e);">Low</span>
+        </td>
+        <td>Done</td>
+        <td>Feb 20, 2026</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

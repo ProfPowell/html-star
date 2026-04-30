@@ -11,8 +11,8 @@ codeBlockRenderer.code = function ({ text, lang }) {
 };
 
 export default {
-  srcPath: 'cook-src',
-  distPath: 'cook-dist',
+  srcPath: 'src',
+  distPath: 'dist',
   startPath: 'index.html',
 
   buildOnlyPaths: ['layouts', 'includes', 'components'],
@@ -49,12 +49,12 @@ export default {
   },
 
   excludePaths: [
-    /cook-dist\/assets\/vendor/,
+    /dist\/assets\/vendor/,
     // Example apps (api responses, modal/page fragments) are HTML fragments,
     // not full documents -- skip cook's HTML processing for them. The wrapper
     // pages (examples/<slug>/index.html, generated from <slug>.html) are
     // unaffected since they live one directory up.
-    /cook-dist\/examples\/[^/]+\/(api|pages|modals|demos)\//,
-    /cook-dist\/examples\/[^/]+\/app\.html$/,
+    /dist\/examples\/[^/]+\/(api|pages|modals|demos)\//,
+    /dist\/examples\/[^/]+\/app\.html$/,
   ],
 };

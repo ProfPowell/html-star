@@ -1,0 +1,50 @@
+<header style="padding: var(--size-l); border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
+  <h2 id="modal-title" style="margin: 0;">Contact Details</h2>
+  <button type="button" data-variant="ghost" onclick="document.getElementById('modal').close()" aria-label="Close" style="font-size: 1.3rem;">&times;</button>
+</header>
+<section style="padding: var(--size-l);" data-layout="stack" data-gap="m">
+  <div data-layout="stack" data-gap="xs">
+    <h3 style="margin: 0;">Sarah Chen</h3>
+    <p style="color: var(--color-text-muted); margin: 0;">VP of Engineering at Acme Corp</p>
+  </div>
+
+  <div data-layout="grid" data-min="180px" data-gap="s">
+    <div>
+      <strong style="font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase;">Email</strong>
+      <p style="margin: var(--size-2xs) 0 0;">sarah@acme.com</p>
+    </div>
+    <div>
+      <strong style="font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase;">Phone</strong>
+      <p style="margin: var(--size-2xs) 0 0;">(555) 123-4567</p>
+    </div>
+    <div>
+      <strong style="font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase;">Status</strong>
+      <p style="margin: var(--size-2xs) 0 0;"><span class="badge badge-open">Active</span></p>
+    </div>
+    <div>
+      <strong style="font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase;">Added</strong>
+      <p style="margin: var(--size-2xs) 0 0;">Jan 5, 2025</p>
+    </div>
+  </div>
+
+  <div>
+    <h4 style="margin: 0 0 var(--size-xs);">Related Deals</h4>
+    <div style="padding: var(--size-s); background: var(--color-surface-raised); border-radius: var(--radius-s); display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <strong>Enterprise License</strong>
+        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin: 0;">Negotiation stage</p>
+      </div>
+      <strong>$45,000</strong>
+    </div>
+  </div>
+
+  <div>
+    <h4 style="margin: 0 0 var(--size-xs);">Notes</h4>
+    <p style="font-size: 0.9rem; color: var(--color-text-muted); margin: 0;">Key decision maker. Prefers email communication. Follow up on Q2 budget approval.</p>
+  </div>
+
+  <div style="display: flex; gap: var(--size-s); justify-content: flex-end; padding-top: var(--size-s); border-top: 1px solid var(--color-border);">
+    <button type="button" data-variant="ghost" onclick="document.getElementById('modal').close()">Close</button>
+    <button type="button" data-variant="primary">Edit Contact</button>
+  </div>
+</section>

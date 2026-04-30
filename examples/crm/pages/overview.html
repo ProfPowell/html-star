@@ -1,0 +1,90 @@
+<div id="page-content">
+  <h1 class="page-title">Overview</h1>
+
+  <div data-layout="grid" data-min="200px" data-gap="m" style="margin-bottom: var(--size-xl);">
+    <article class="stat-card">
+      <h3>Total Contacts</h3>
+      <p class="value">1,247</p>
+      <p class="change positive">+12% this month</p>
+    </article>
+    <article class="stat-card">
+      <h3>Open Deals</h3>
+      <p class="value">38</p>
+      <p class="change positive">+5 this week</p>
+    </article>
+    <article class="stat-card">
+      <h3>Pipeline Value</h3>
+      <p class="value">$284K</p>
+      <p class="change positive">+18% this month</p>
+    </article>
+    <article class="stat-card">
+      <h3>Won This Month</h3>
+      <p class="value">$42K</p>
+      <p class="change negative">-8% vs last month</p>
+    </article>
+  </div>
+
+  <div data-layout="grid" data-min="350px" data-gap="m">
+    <article class="card">
+      <header class="card-header">
+        <h2>Recent Activity</h2>
+        <button type="button" data-variant="ghost" data-href="/examples/crm/api/activity.html" data-target="#activity-feed" data-swap="inner">
+          Refresh
+        </button>
+      </header>
+      <div class="card-body" id="activity-feed"
+           data-poll="30s"
+           data-href="/examples/crm/api/activity.html"
+           data-swap="inner">
+        <div class="activity-item">
+          <span class="activity-dot deal" aria-hidden="true"></span>
+          <p class="activity-text">
+            <strong>Deal closed:</strong> Acme Corp — $12,500
+            <time datetime="2025-01-12T10:00:00">5 min ago</time>
+          </p>
+        </div>
+        <div class="activity-item">
+          <span class="activity-dot contact" aria-hidden="true"></span>
+          <p class="activity-text">
+            <strong>New contact:</strong> Sarah Chen added
+            <time datetime="2025-01-12T09:45:00">20 min ago</time>
+          </p>
+        </div>
+        <div class="activity-item">
+          <span class="activity-dot task" aria-hidden="true"></span>
+          <p class="activity-text">
+            <strong>Follow-up due:</strong> Call with TechStart Inc
+            <time datetime="2025-01-12T09:30:00">35 min ago</time>
+          </p>
+        </div>
+        <div class="activity-item">
+          <span class="activity-dot deal" aria-hidden="true"></span>
+          <p class="activity-text">
+            <strong>Deal updated:</strong> GlobalTech moved to Negotiation
+            <time datetime="2025-01-12T09:00:00">1 hour ago</time>
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <header class="card-header">
+        <h2>Top Deals</h2>
+      </header>
+      <div class="card-body" data-layout="stack" data-gap="s">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--size-xs) 0; border-bottom: 1px solid var(--color-border);">
+          <div><strong>Acme Corp</strong><br><small style="color: var(--color-text-muted);">Enterprise License</small></div>
+          <div style="text-align: right;"><strong>$45,000</strong><br><span class="badge badge-open">Negotiation</span></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--size-xs) 0; border-bottom: 1px solid var(--color-border);">
+          <div><strong>TechStart Inc</strong><br><small style="color: var(--color-text-muted);">Annual Plan</small></div>
+          <div style="text-align: right;"><strong>$28,000</strong><br><span class="badge badge-open">Proposal</span></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--size-xs) 0;">
+          <div><strong>GlobalTech</strong><br><small style="color: var(--color-text-muted);">Platform Migration</small></div>
+          <div style="text-align: right;"><strong>$62,000</strong><br><span class="badge badge-open">Discovery</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>

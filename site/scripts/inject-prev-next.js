@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Inject prevNextHtml frontmatter into each cook-src/docs/*.md based on the
+ * Inject prevNextHtml frontmatter into each src/docs/*.md based on the
  * sequential order defined in navigation.json. The docs layout renders
  * ${prevNextHtml} verbatim; flat string fields are required because cook's
  * per-page template-string replacement does not support nested lookups.
@@ -14,8 +14,8 @@ import matter from 'gray-matter';
 import { fileURLToPath } from 'node:url';
 
 const SITE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const NAV_PATH = path.join(SITE_DIR, 'cook-src/data/navigation.json');
-const DOCS_DIR = path.join(SITE_DIR, 'cook-src/docs');
+const NAV_PATH = path.join(SITE_DIR, 'src/data/navigation.json');
+const DOCS_DIR = path.join(SITE_DIR, 'src/docs');
 
 const SEQUENTIAL_SECTIONS = [
   'Getting Started',

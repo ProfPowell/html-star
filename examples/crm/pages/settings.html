@@ -1,0 +1,87 @@
+<div id="page-content">
+  <h1 class="page-title">Settings</h1>
+
+  <div data-layout="stack" data-gap="l">
+    <!-- General Settings -->
+    <article class="card">
+      <header class="card-header">
+        <h2>General</h2>
+      </header>
+      <div class="card-body">
+        <form data-persist="crm-settings" data-layout="stack" data-gap="m">
+          <div>
+            <label for="company-name" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: var(--size-2xs);">Company Name</label>
+            <input type="text" id="company-name" name="companyName" value="My Company"
+                   style="width: 100%; padding: var(--size-xs) var(--size-s); border: 1px solid var(--color-border); border-radius: var(--radius-s);">
+          </div>
+          <div>
+            <label for="default-currency" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: var(--size-2xs);">Default Currency</label>
+            <select id="default-currency" name="currency"
+                    style="width: 100%; padding: var(--size-xs) var(--size-s); border: 1px solid var(--color-border); border-radius: var(--radius-s);">
+              <option value="USD" selected>USD ($)</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+            </select>
+          </div>
+          <div>
+            <label for="timezone" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: var(--size-2xs);">Timezone</label>
+            <select id="timezone" name="timezone"
+                    style="width: 100%; padding: var(--size-xs) var(--size-s); border: 1px solid var(--color-border); border-radius: var(--radius-s);">
+              <option>UTC</option>
+              <option selected>America/New_York</option>
+              <option>America/Los_Angeles</option>
+              <option>Europe/London</option>
+            </select>
+          </div>
+        </form>
+      </div>
+    </article>
+
+    <!-- Notifications -->
+    <article class="card">
+      <header class="card-header">
+        <h2>Notifications</h2>
+      </header>
+      <div class="card-body">
+        <form data-persist="crm-notifications" data-layout="stack" data-gap="s">
+          <label style="display: flex; align-items: center; gap: var(--size-s); cursor: pointer;">
+            <input type="checkbox" name="deal-alerts" checked>
+            <span>Email alerts for new deals</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: var(--size-s); cursor: pointer;">
+            <input type="checkbox" name="contact-alerts" checked>
+            <span>Notify when contacts are added</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: var(--size-s); cursor: pointer;">
+            <input type="checkbox" name="weekly-report">
+            <span>Weekly pipeline report</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: var(--size-s); cursor: pointer;">
+            <input type="checkbox" name="activity-digest" checked>
+            <span>Daily activity digest</span>
+          </label>
+        </form>
+      </div>
+    </article>
+
+    <!-- Danger Zone -->
+    <article class="card" style="border: 1px solid var(--color-danger);">
+      <header class="card-header">
+        <h2 style="color: var(--color-danger);">Danger Zone</h2>
+      </header>
+      <div class="card-body" data-layout="stack" data-gap="m">
+        <p style="font-size: 0.9rem; color: var(--color-text-muted);">These actions cannot be undone.</p>
+        <div>
+          <button type="button" data-variant="danger"
+                  data-href="/api/reset"
+                  data-method="delete"
+                  data-confirm="Are you sure you want to reset all CRM data? This cannot be undone!"
+                  data-target="#danger-result">
+            Reset All Data
+          </button>
+          <output id="danger-result"></output>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>

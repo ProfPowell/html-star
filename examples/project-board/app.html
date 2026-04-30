@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Board — html★ Demo</title>
+  <link rel="stylesheet" href="/node_modules/vanilla-breeze/dist/cdn/vanilla-breeze.css">
+  <style>
+    body {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--color-surface-sunken, #f1f5f9);
+      color: var(--color-text, #1e293b);
+    }
+
+    /* Header */
+    .board-header {
+      grid-column: 1 / -1;
+      background: var(--color-surface-inverse, #1e293b);
+      color: var(--color-on-primary, white);
+      padding: var(--size-m, 1rem) var(--size-l, 1.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--size-m, 1rem);
+    }
+    .board-header h1 {
+      font-size: 1.1rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--size-s, 0.5rem);
+    }
+    .board-header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--size-m, 1rem);
+    }
+
+    /* Sidebar */
+    .board-sidebar {
+      background: var(--color-surface-raised, #fff);
+      border-right: 1px solid var(--color-border, #e2e8f0);
+      padding: var(--size-m, 1rem) 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .board-sidebar h3 {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-muted, #64748b);
+      padding: var(--size-s, 0.5rem) var(--size-m, 1rem);
+      margin: var(--size-m, 1rem) 0 var(--size-2xs, 0.25rem);
+    }
+    .board-sidebar h3:first-child {
+      margin-top: 0;
+    }
+    .board-sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: var(--size-s, 0.5rem);
+      padding: var(--size-s, 0.5rem) var(--size-m, 1rem);
+      color: var(--color-text, #1e293b);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-radius: 0;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .board-sidebar nav a:hover {
+      background: var(--color-surface-sunken, #f1f5f9);
+    }
+    .board-sidebar nav a.active {
+      background: var(--color-primary, #3b82f6);
+      color: var(--color-on-primary, white);
+    }
+    .board-sidebar nav a[data-loading] {
+      opacity: 0.6;
+    }
+
+    /* Content area */
+    .board-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      overflow: auto;
+    }
+    .board-main.has-sidebar {
+      grid-template-columns: 1fr 360px;
+    }
+    #content {
+      padding: var(--size-l, 1.5rem);
+      overflow-y: auto;
+      view-transition-name: board-content;
+    }
+    #task-sidebar {
+      overflow-y: auto;
+    }
+
+    /* Page title */
+    .page-title {
+      font-size: 1.4rem;
+      margin: 0 0 var(--size-l, 1.5rem);
+    }
+
+    /* Task cards */
+    .task-card {
+      background: var(--color-surface, #fff);
+      padding: var(--size-m, 1rem);
+      border-radius: var(--radius-m, 0.5rem);
+      box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.05));
+      border-left: 3px solid var(--color-primary, #3b82f6);
+      cursor: pointer;
+      transition: box-shadow 0.15s;
+    }
+    .task-card:hover {
+      box-shadow: var(--shadow-md, 0 4px 6px rgba(0,0,0,0.1));
+    }
+    .priority-high { border-left-color: var(--color-danger, #ef4444); }
+    .priority-medium { border-left-color: var(--color-warning, #f59e0b); }
+    .priority-low { border-left-color: var(--color-success, #22c55e); }
+
+    /* Column headers */
+    .column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--size-s, 0.5rem) var(--size-m, 1rem);
+      border-radius: var(--radius-m, 0.5rem) var(--radius-m, 0.5rem) 0 0;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .column-header .count {
+      background: rgba(255,255,255,0.3);
+      border-radius: var(--radius-full, 9999px);
+      padding: 0.1rem 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    /* Board column wrapper */
+    .board-column {
+      background: var(--color-surface-sunken, #f1f5f9);
+      border-radius: var(--radius-m, 0.5rem);
+      min-height: 200px;
+    }
+    .board-column-cards {
+      padding: var(--size-s, 0.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: var(--size-s, 0.5rem);
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 0.1rem 0.5rem;
+      border-radius: var(--radius-full, 9999px);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    /* Loading state */
+    .loading-dim {
+      opacity: 0.5;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    /* Activity feed */
+    .activity-item {
+      display: flex;
+      gap: var(--size-s, 0.5rem);
+      padding: var(--size-xs, 0.375rem) 0;
+      border-bottom: 1px solid var(--color-border, #e2e8f0);
+      font-size: 0.8rem;
+    }
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+    .activity-item time {
+      color: var(--color-text-muted, #64748b);
+      white-space: nowrap;
+      font-size: 0.7rem;
+    }
+    .activity-feed {
+      padding: 0 var(--size-m, 1rem);
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      background: var(--color-surface, #fff);
+      border-radius: var(--radius-l, 0.75rem);
+      box-shadow: var(--shadow-lg, 0 10px 25px rgba(0,0,0,0.15));
+      width: 90%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: var(--size-l, 1.5rem);
+      right: var(--size-l, 1.5rem);
+      background: var(--color-surface-inverse, #1e293b);
+      color: var(--color-on-primary, white);
+      padding: var(--size-s, 0.5rem) var(--size-m, 1rem);
+      border-radius: var(--radius-m, 0.5rem);
+      font-size: 0.85rem;
+      z-index: 200;
+      transform: translateY(120%);
+      transition: transform 0.3s;
+    }
+    .toast.show {
+      transform: translateY(0);
+    }
+
+    /* Table styles */
+    .task-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--color-surface, #fff);
+      border-radius: var(--radius-m, 0.5rem);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.05));
+    }
+    .task-table th {
+      text-align: left;
+      padding: var(--size-s, 0.5rem) var(--size-m, 1rem);
+      background: var(--color-surface-sunken, #f1f5f9);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--color-text-muted, #64748b);
+      border-bottom: 1px solid var(--color-border, #e2e8f0);
+    }
+    .task-table td {
+      padding: var(--size-s, 0.5rem) var(--size-m, 1rem);
+      border-bottom: 1px solid var(--color-border, #e2e8f0);
+      font-size: 0.9rem;
+    }
+    .task-table tr:last-child td {
+      border-bottom: none;
+    }
+    .task-table tr:hover td {
+      background: var(--color-surface-sunken, #f8fafc);
+    }
+
+    /* Team card */
+    .team-card {
+      background: var(--color-surface, #fff);
+      border-radius: var(--radius-m, 0.5rem);
+      padding: var(--size-l, 1.5rem);
+      box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.05));
+      text-align: center;
+    }
+    .team-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-full, 9999px);
+      background: var(--color-primary, #3b82f6);
+      color: var(--color-on-primary, white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: var(--size-s, 0.5rem);
+    }
+
+    /* Filter bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--size-m, 1rem);
+      flex-wrap: wrap;
+    }
+    .filter-bar select {
+      padding: var(--size-xs, 0.375rem) var(--size-s, 0.5rem);
+      border: 1px solid var(--color-border, #e2e8f0);
+      border-radius: var(--radius-s, 0.25rem);
+      background: var(--color-surface, #fff);
+      font-size: 0.85rem;
+      color: var(--color-text, #1e293b);
+    }
+
+    /* Responsive: collapse sidebar on small screens */
+    @media (max-width: 640px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+      .board-sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="board-header">
+    <h1>
+      <icon-wc name="layout-grid" size="20"></icon-wc>
+      Project Board
+    </h1>
+    <div class="board-header-actions">
+      <theme-wc></theme-wc>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="board-sidebar">
+    <h3>Views</h3>
+    <nav>
+      <a href="/examples/project-board/pages/board.html"
+         class="active"
+         data-push
+         data-target="#content"
+         data-select="#page-content"
+         data-prefetch="hover"
+         data-cache="2m"
+         data-loading-class="loading-dim"
+         data-transitions>
+        <icon-wc name="columns" size="16"></icon-wc>
+        Board
+      </a>
+      <a href="/examples/project-board/pages/list.html"
+         data-push
+         data-target="#content"
+         data-select="#page-content"
+         data-prefetch="hover"
+         data-cache="2m"
+         data-loading-class="loading-dim"
+         data-transitions>
+        <icon-wc name="list" size="16"></icon-wc>
+        List
+      </a>
+      <a href="/examples/project-board/pages/team.html"
+         data-push
+         data-target="#content"
+         data-select="#page-content"
+         data-prefetch="hover"
+         data-cache="2m"
+         data-loading-class="loading-dim"
+         data-transitions>
+        <icon-wc name="users" size="16"></icon-wc>
+        Team
+      </a>
+    </nav>
+
+    <h3>Activity</h3>
+    <div class="activity-feed"
+         data-href="/examples/project-board/api/activity.html"
+         data-poll="30s"
+         data-cache="30s">
+      <div class="activity-item">
+        <span>Loading activity...</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content area -->
+  <div class="board-main" id="board-main">
+    <div id="content"
+         data-href="/examples/project-board/pages/board.html"
+         data-trigger="load"
+         data-target="self"
+         data-select="#page-content"
+         data-transitions>
+    </div>
+    <div id="task-sidebar"></div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal-panel" id="modal-content" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Error target -->
+  <div id="error-display" data-error-target
+       style="display: none; padding: var(--size-m); background: color-mix(in srgb, var(--color-danger, #ef4444) 10%, transparent); color: var(--color-danger, #ef4444); border-radius: var(--radius-m); margin: var(--size-m);">
+  </div>
+
+  <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/node_modules/vanilla-breeze/dist/cdn/vanilla-breeze.js"></script>
+  <script>
+    // Modal open/close
+    function openModal(url) {
+      var backdrop = document.getElementById('modal-backdrop');
+      var content = document.getElementById('modal-content');
+      content.setAttribute('data-href', url);
+      content.setAttribute('data-queue', 'last');
+      backdrop.classList.add('open');
+      // Trigger html-star to load content
+      if (window.htmlstar) {
+        content.setAttribute('data-trigger', 'load');
+        content.setAttribute('data-target', 'self');
+        content._htmlstar = false; // allow re-init
+        window.htmlstar.init(content.parentElement);
+      }
+    }
+
+    function closeModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      var backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.remove('open');
+      document.getElementById('modal-content').innerHTML = '';
+    }
+
+    // Toast notifications
+    function showToast(message) {
+      var toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(function() {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Sync active nav link
+    document.addEventListener('click', function(e) {
+      var link = e.target.closest('.board-sidebar nav a');
+      if (!link) return;
+      document.querySelectorAll('.board-sidebar nav a').forEach(function(a) {
+        a.classList.remove('active');
+      });
+      link.classList.add('active');
+    });
+
+    // Toggle task sidebar
+    function toggleTaskSidebar(show) {
+      var main = document.getElementById('board-main');
+      if (show) {
+        main.classList.add('has-sidebar');
+      } else {
+        main.classList.remove('has-sidebar');
+        document.getElementById('task-sidebar').innerHTML = '';
+      }
+    }
+
+    // Watch for task-sidebar content changes
+    var observer = new MutationObserver(function() {
+      var sidebar = document.getElementById('task-sidebar');
+      toggleTaskSidebar(sidebar.children.length > 0);
+    });
+    observer.observe(document.getElementById('task-sidebar'), { childList: true });
+  </script>
+
+</body>
+</html>
