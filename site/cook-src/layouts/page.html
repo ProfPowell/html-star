@@ -1,17 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-transitions data-page="landing">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title} — html★</title>
+  <title>${title} | html★</title>
   <meta name="description" content="${description}">
-  <link rel="stylesheet" href="/assets/vendor/vanilla-breeze/vanilla-breeze.css">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <div data-include="/includes/head.html"></div>
 </head>
 <body>
+
+  <div data-include="/includes/header.html"></div>
+
   <main id="main">
-    ${content}
+    <article id="content" class="landing-content">
+      ${content}
+    </article>
   </main>
+
+  <div data-include="/includes/footer.html"></div>
 
   <script type="module" src="/assets/vendor/vanilla-breeze/vanilla-breeze.js"></script>
   <script type="module" src="/assets/vendor/code-block/code-block.js"></script>

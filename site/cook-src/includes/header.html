@@ -1,0 +1,143 @@
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <a href="/" class="logo" data-target="">${navigation.logo.text}</a>
+
+  <nav class="header-nav" aria-label="Main navigation" data-target="">
+    <ul>
+      <li><a href="/">Home</a></li>
+
+      <li>
+        <dropdown-wc data-position="bottom-start" data-hover data-no-flip>
+          <a href="/docs/introduction/" data-trigger>Docs</a>
+          <menu>
+            <li class="menu-label">Getting Started</li>
+            <li><a href="/docs/introduction/">Introduction</a></li>
+            <li><a href="/docs/installation/">Installation</a></li>
+            <li><a href="/docs/quick-start/">Quick Start</a></li>
+            <li class="menu-label">Core Concepts</li>
+            <li><a href="/docs/how-it-works/">How It Works</a></li>
+            <li><a href="/docs/cascade/">Attribute Cascade</a></li>
+            <li><a href="/docs/inference/">URL &amp; Method Inference</a></li>
+            <li><a href="/docs/islands/">Islands Architecture</a></li>
+          </menu>
+        </dropdown-wc>
+      </li>
+
+      <li>
+        <dropdown-wc data-position="bottom-start" data-hover data-no-flip>
+          <a href="/docs/attributes/" data-trigger>API</a>
+          <menu>
+            <li class="menu-label">Features</li>
+            <li><a href="/docs/swapping/">Content Swapping</a></li>
+            <li><a href="/docs/triggers/">Triggers</a></li>
+            <li><a href="/docs/history/">History &amp; URLs</a></li>
+            <li><a href="/docs/transitions/">View Transitions</a></li>
+            <li><a href="/docs/persistence/">Persistence</a></li>
+            <li><a href="/docs/sse/">SSE &amp; Polling</a></li>
+            <li><a href="/docs/caching/">Caching</a></li>
+            <li><a href="/docs/error-handling/">Error Handling &amp; Loading</a></li>
+            <li class="menu-label">Reference</li>
+            <li><a href="/docs/attributes/">All Attributes</a></li>
+            <li><a href="/docs/api/">JavaScript API</a></li>
+            <li><a href="/docs/css/">CSS Integration</a></li>
+            <li><a href="/docs/server-integration/">Server Integration</a></li>
+          </menu>
+        </dropdown-wc>
+      </li>
+
+      <li>
+        <dropdown-wc data-position="bottom-start" data-hover data-no-flip>
+          <a href="/docs/content-negotiation/" data-trigger>Patterns</a>
+          <menu>
+            <li class="menu-label">Server Patterns</li>
+            <li><a href="/docs/content-negotiation/">Content Negotiation</a></li>
+            <li><a href="/docs/fragment-rendering/">Fragment Rendering</a></li>
+            <li><a href="/docs/progressive-enhancement/">Progressive Enhancement</a></li>
+            <li><a href="/docs/component-registry/">Component Registry</a></li>
+          </menu>
+        </dropdown-wc>
+      </li>
+
+      <li>
+        <dropdown-wc data-position="bottom-start" data-hover data-no-flip>
+          <a href="/examples/" data-trigger>Examples</a>
+          <menu>
+            <li><a href="/examples/crm/">CRM Dashboard</a></li>
+            <li><a href="/examples/shop/">Product Catalog</a></li>
+            <li><a href="/examples/project-board/">Project Board</a></li>
+            <li><a href="/examples/dashboard/">Dashboard</a></li>
+            <li><a href="/examples/spa-nav/">SPA Navigation</a></li>
+            <li><a href="/examples/forms/">Forms</a></li>
+            <li><a href="/examples/live-search/">Live Search</a></li>
+            <li><a href="/examples/infinite-scroll/">Infinite Scroll</a></li>
+          </menu>
+        </dropdown-wc>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="header-actions">
+    <theme-wc>
+      <button type="button" data-trigger class="ghost">
+        <icon-wc name="palette" size="sm"></icon-wc>
+        Theme
+      </button>
+    </theme-wc>
+  </div>
+
+  <nav class="site-nav-mobile" aria-label="Mobile navigation">
+    <details>
+      <summary aria-label="Menu">
+        <icon-wc name="menu"></icon-wc>
+      </summary>
+      <div class="mobile-menu" data-target="">
+        <a href="/" class="mobile-menu-logo">${navigation.logo.text}</a>
+        <span class="mobile-menu-version">${navigation.version}</span>
+
+        <div class="mobile-section">
+          <strong class="mobile-section-title">Getting Started</strong>
+          <a href="/docs/introduction/">Introduction</a>
+          <a href="/docs/installation/">Installation</a>
+          <a href="/docs/quick-start/">Quick Start</a>
+        </div>
+        <div class="mobile-section">
+          <strong class="mobile-section-title">Core Concepts</strong>
+          <a href="/docs/how-it-works/">How It Works</a>
+          <a href="/docs/cascade/">Attribute Cascade</a>
+          <a href="/docs/inference/">URL &amp; Method Inference</a>
+          <a href="/docs/islands/">Islands Architecture</a>
+        </div>
+        <div class="mobile-section">
+          <strong class="mobile-section-title">Features</strong>
+          <a href="/docs/swapping/">Content Swapping</a>
+          <a href="/docs/triggers/">Triggers</a>
+          <a href="/docs/history/">History &amp; URLs</a>
+          <a href="/docs/transitions/">View Transitions</a>
+          <a href="/docs/persistence/">Persistence</a>
+          <a href="/docs/sse/">SSE &amp; Polling</a>
+          <a href="/docs/caching/">Caching</a>
+          <a href="/docs/error-handling/">Error Handling &amp; Loading</a>
+        </div>
+        <div class="mobile-section">
+          <strong class="mobile-section-title">Reference</strong>
+          <a href="/docs/attributes/">All Attributes</a>
+          <a href="/docs/api/">JavaScript API</a>
+          <a href="/docs/css/">CSS Integration</a>
+          <a href="/docs/server-integration/">Server Integration</a>
+        </div>
+        <div class="mobile-section">
+          <strong class="mobile-section-title">Server Patterns</strong>
+          <a href="/docs/content-negotiation/">Content Negotiation</a>
+          <a href="/docs/fragment-rendering/">Fragment Rendering</a>
+          <a href="/docs/progressive-enhancement/">Progressive Enhancement</a>
+          <a href="/docs/component-registry/">Component Registry</a>
+        </div>
+        <div class="mobile-section">
+          <strong class="mobile-section-title">Examples</strong>
+          <a href="/examples/">All Examples</a>
+        </div>
+      </div>
+    </details>
+  </nav>
+</header>

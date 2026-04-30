@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-transitions data-page="example">
+<head>
+  <title>${title} | html★</title>
+  <meta name="description" content="${description}">
+  <div data-include="/includes/head.html"></div>
+</head>
+<body>
+
+  <div data-include="/includes/header.html"></div>
+
+  <main id="main">
+    <a href="/examples/" class="back-link" data-target="">&larr; Back to Examples</a>
+
+    <header class="example-header">
+      <h1>${title}</h1>
+      <p class="example-subtitle">${description}</p>
+    </header>
+
+    <article id="content">
+      ${content}
+    </article>
+  </main>
+
+  <div data-include="/includes/footer.html"></div>
+
+  <script type="module" src="/assets/vendor/vanilla-breeze/vanilla-breeze.js"></script>
+  <script type="module" src="/assets/vendor/code-block/code-block.js"></script>
+  <script type="module" src="/assets/vendor/browser-window/browser-window.js"></script>
+  <script type="module" src="/assets/vendor/html-star/html-star.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-transitions data-page="docs">
+<head>
+  <title>${title} | html★</title>
+  <meta name="description" content="${description}">
+  <div data-include="/includes/head.html"></div>
+</head>
+<body>
+
+  <div data-include="/includes/header.html"></div>
+
+  <main id="main">
+    <layout-center>
+      <layout-sidebar>
+        <div data-include="/includes/docs-sidebar.html"></div>
+        <article id="content" class="docs-content">
+          <heading-links>
+            <layout-stack data-gap="m">
+              ${content}
+            </layout-stack>
+          </heading-links>
+        </article>
+      </layout-sidebar>
+    </layout-center>
+  </main>
+
+  <div data-include="/includes/footer.html"></div>
+
+  <script type="module" src="/assets/vendor/vanilla-breeze/vanilla-breeze.js"></script>
+  <script type="module" src="/assets/vendor/code-block/code-block.js"></script>
+  <script type="module" src="/assets/vendor/browser-window/browser-window.js"></script>
+  <script type="module" src="/assets/vendor/html-star/html-star.js"></script>
+</body>
+</html>

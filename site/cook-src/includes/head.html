@@ -1,0 +1,20 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<!-- html-star defaults via meta tags -->
+<meta name="htmlstar:target" content="#content">
+<meta name="htmlstar:swap" content="inner">
+<meta name="htmlstar:select" content="#content">
+<meta name="htmlstar:push" content="true">
+
+<link rel="stylesheet" href="/assets/vendor/vanilla-breeze/vanilla-breeze.css">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/docs.css">
+
+<!-- Theme: prevent flash of wrong theme -->
+<script>
+  const theme = localStorage.getItem('theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.mode = theme;
+</script>
