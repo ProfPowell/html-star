@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-transitions data-page="example" data-template="example">
+<head>
+  <title>Product Catalog</title>
+  <meta name="description" content="E-commerce product browser powered by html★ + Vanilla Breeze">
+</head>
+<body>
+
+  <div class="launch-card">
+    <h2>Product Catalog Demo</h2>
+    <p>
+      Browse products by category, sort and filter results, view details in modals,
+      and manage a cart &mdash; all with html★ hypermedia patterns and Vanilla Breeze styling.
+    </p>
+    <a href="/examples/shop/app.html" class="launch-btn" target="_blank" data-target="">
+      Launch Demo &rarr;
+    </a>
+  </div>
+
+  <section class="example-section">
+    <h2>What's Included</h2>
+
+    <div class="feature-list">
+      <h3>Shop Features</h3>
+      <ul>
+        <li><strong>Category Navigation</strong> &mdash; Browse by category with instant loading</li>
+        <li><strong>Product Grid</strong> &mdash; Responsive grid with sort dropdown</li>
+        <li><strong>Infinite Scroll</strong> &mdash; Load more products as you scroll</li>
+        <li><strong>Product Modals</strong> &mdash; Detail view with reviews tab</li>
+        <li><strong>Cart Updates</strong> &mdash; OOB swaps update cart badge without page reload</li>
+        <li><strong>Skeleton Loading</strong> &mdash; Animated loading states during fetches</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="example-section">
+    <h2>html★ Patterns Used</h2>
+
+    <div class="feature-list">
+      <h3>Performance</h3>
+      <ul>
+        <li><code>data-cache="swr:10m"</code> &mdash; Cache product pages for 10 minutes</li>
+        <li><code>data-prefetch="hover"</code> &mdash; Preload categories on hover</li>
+        <li><code>data-instant</code> &mdash; Fire on mousedown for faster navigation</li>
+        <li><code>data-loading-class="skeleton"</code> &mdash; Animated skeleton loading</li>
+      </ul>
+    </div>
+
+    <div class="feature-list">
+      <h3>Dynamic Content</h3>
+      <ul>
+        <li><code>data-trigger="visible"</code> &mdash; Infinite scroll via IntersectionObserver</li>
+        <li><code>data-swap="beforeend"</code> &mdash; Append new products to grid</li>
+        <li><code>data-oob</code> &mdash; Out-of-band cart badge updates</li>
+        <li><code>data-queue="last"</code> &mdash; Only keep the latest sort/filter request</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="example-section">
+    <h2>Why This Matters</h2>
+    <p>
+      Product browsing with prefetch + SWR caching feels as fast as a React SPA.
+      OOB swaps update the cart badge without touching the product grid.
+      Infinite scroll with skeleton loading states provides a polished UX &mdash;
+      all without a build step or JavaScript framework.
+    </p>
+  </section>
+
+</body>
+</html>

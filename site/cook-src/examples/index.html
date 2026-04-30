@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-transitions data-page="examples-index" data-template="page">
+<head>
+  <title>Examples — html★</title>
+  <meta name="description" content="Interactive demos showcasing html★ features">
+</head>
+<body>
+
+  <header class="example-header">
+    <h1>Examples</h1>
+    <p class="example-subtitle">Interactive demos showcasing html★ features</p>
+  </header>
+
+  <p class="examples-intro">
+    Explore these interactive demos to see html★ in action. Each example showcases
+    different features and patterns you can use in your own projects.
+  </p>
+
+  <layout-grid data-min="280px" data-gap="m">
+    <a data-repeat="examples as ex" href="/examples/${ex.slug}/" class="example-link-card" data-target="">
+      <h2>${ex.title}</h2>
+      <p>${ex.description}</p>
+      <ul class="tags">${ex.tagsHtml}</ul>
+    </a>
+  </layout-grid>
+
+</body>
+</html>

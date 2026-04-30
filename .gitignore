@@ -7,6 +7,10 @@ site/.astro/
 # Cook docs site build output and generated vendor copies
 site/cook-dist/
 site/cook-src/assets/vendor/
+# Example app subdirectories are copied from site/public/examples/ at build
+# time by scripts/build-vendor.js; the .html wrapper pages alongside them
+# are tracked source.
+site/cook-src/examples/*/
 
 # Playwright artifacts
 playwright-report/

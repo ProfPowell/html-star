@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-transitions data-page="example" data-template="example">
+<head>
+  <title>Live Search</title>
+  <meta name="description" content="Search-as-you-type with debounced input">
+</head>
+<body>
+
+  <section class="example-section">
+    <h2>Interactive Search Demo</h2>
+    <p>
+      This example shows how html★ can turn a simple input field into a live search
+      interface. As you type, requests are automatically debounced and results stream in.
+    </p>
+
+    <div class="try-hint">
+      <strong>Try searching for:</strong> alice, bob, carol, david, emma, frank
+    </div>
+
+    <browser-window
+      src="/examples/live-search/demos/search-demo.html"
+      url="https://example.com/search"
+      title="Live Search"
+      style="height: 500px;">
+    </browser-window>
+
+    <div class="feature-list">
+      <h3>html★ Features Used</h3>
+      <ul>
+        <li><code>data-trigger="input"</code> &mdash; Fires on every keystroke (automatically debounced 300ms)</li>
+        <li><code>data-include="self"</code> &mdash; Includes the input's value in the request</li>
+        <li><code>data-href="/api/search"</code> &mdash; The endpoint to query</li>
+        <li><code>data-target="#results"</code> &mdash; Where to inject the search results</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="example-section">
+    <h2>How It Works</h2>
+    <p>
+      The search input uses the <code>input</code> trigger to send requests as the user types.
+      html★ automatically debounces these requests to avoid overwhelming the server.
+    </p>
+
+    <div class="feature-list">
+      <h3>Key Concepts</h3>
+      <ul>
+        <li><strong>Debouncing</strong> &mdash; Requests wait 300ms after the last keystroke before firing</li>
+        <li><strong>Loading State</strong> &mdash; The <code>[data-loading]</code> attribute enables CSS loading indicators</li>
+        <li><strong>Accessibility</strong> &mdash; Use <code>aria-live="polite"</code> on results for screen readers</li>
+        <li><strong>No JavaScript Required</strong> &mdash; Just HTML attributes configure the behavior</li>
+      </ul>
+    </div>
+  </section>
+
+</body>
+</html>

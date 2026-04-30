@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-transitions data-page="example" data-template="example">
+<head>
+  <title>Project Board</title>
+  <meta name="description" content="Kanban-style project tracker powered by html★ + Vanilla Breeze">
+</head>
+<body>
+
+  <div class="launch-card">
+    <h2>Project Board Demo</h2>
+    <p>
+      A kanban board with task columns, list and team views, polling activity feed,
+      and persistent filters &mdash; the canonical "you need React" app, without React.
+    </p>
+    <a href="/examples/project-board/app.html" class="launch-btn" target="_blank" data-target="">
+      Launch Demo &rarr;
+    </a>
+  </div>
+
+  <section class="example-section">
+    <h2>What's Included</h2>
+
+    <div class="feature-list">
+      <h3>Board Features</h3>
+      <ul>
+        <li><strong>Kanban Board</strong> &mdash; Three columns: To Do, In Progress, Done</li>
+        <li><strong>List View</strong> &mdash; Task table with sortable columns</li>
+        <li><strong>Team View</strong> &mdash; Team members with assigned task counts</li>
+        <li><strong>Task Details</strong> &mdash; Click a card to load detail sidebar</li>
+        <li><strong>Activity Feed</strong> &mdash; Auto-refreshing with 30-second polling</li>
+        <li><strong>Persistent Filters</strong> &mdash; Filter preferences survive page refresh</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="example-section">
+    <h2>html★ Patterns Used</h2>
+
+    <div class="feature-list">
+      <h3>Views &amp; Navigation</h3>
+      <ul>
+        <li><code>data-push</code> &mdash; URL updates for Board/List/Team views</li>
+        <li><code>data-cache="2m"</code> &mdash; Cache view content for fast switching</li>
+        <li><code>data-prefetch="hover"</code> &mdash; Preload views on hover</li>
+      </ul>
+    </div>
+
+    <div class="feature-list">
+      <h3>Real-time &amp; Persistence</h3>
+      <ul>
+        <li><code>data-poll="30s"</code> &mdash; Activity feed refreshes every 30 seconds</li>
+        <li><code>data-persist</code> &mdash; Filter preferences persist across sessions</li>
+        <li><code>data-swap="prepend"</code> &mdash; New activity items prepended to feed</li>
+      </ul>
+    </div>
+
+    <div class="feature-list">
+      <h3>Task Management</h3>
+      <ul>
+        <li><code>data-method="POST"</code> &mdash; Create new tasks</li>
+        <li><code>data-method="PUT"</code> &mdash; Update existing tasks</li>
+        <li><code>data-confirm</code> &mdash; Confirmation for destructive actions</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="example-section">
+    <h2>Why This Matters</h2>
+    <p>
+      A kanban board is the go-to demo for React frameworks. This version uses
+      <code>data-layout="grid"</code> for responsive columns that auto-collapse
+      on mobile, polling for live updates, and <code>data-persist</code> for
+      filter preferences &mdash; all declarative HTML, under 40 lines of inline JavaScript.
+    </p>
+  </section>
+
+</body>
+</html>

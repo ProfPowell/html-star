@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-transitions data-page="example" data-template="example">
+<head>
+  <title>CRM Dashboard</title>
+  <meta name="description" content="Customer relationship management powered by html★ + Vanilla Breeze">
+</head>
+<body>
+
+  <div class="launch-card">
+    <h2>CRM Dashboard Demo</h2>
+    <p>
+      A full CRM with contacts, deal pipeline, activity feed, and persistent settings &mdash;
+      built entirely with html★ attributes and Vanilla Breeze components. Zero JavaScript framework.
+    </p>
+    <a href="/examples/crm/app.html" class="launch-btn" target="_blank" data-target="">
+      Launch Demo &rarr;
+    </a>
+  </div>
+
+  <section class="example-section">
+    <h2>What's Included</h2>
+    <p>This CRM demonstrates how html★ + Vanilla Breeze can replace a React SPA for real business applications.</p>
+
+    <div class="feature-list">
+      <h3>CRM Features</h3>
+      <ul>
+        <li><strong>Tabbed Navigation</strong> &mdash; Overview, Contacts, Deals, and Settings with URL sync</li>
+        <li><strong>Data Table</strong> &mdash; Live search with debouncing and filter dropdowns</li>
+        <li><strong>Deal Pipeline</strong> &mdash; Kanban-style columns for deal stages</li>
+        <li><strong>Activity Feed</strong> &mdash; Auto-refreshing with 30-second polling</li>
+        <li><strong>Persistent Settings</strong> &mdash; Form values survive page refresh via <code>data-persist</code></li>
+        <li><strong>SWR Caching</strong> &mdash; Stale-while-revalidate for instant navigation</li>
+        <li><strong>32 Themes</strong> &mdash; Vanilla Breeze theme switcher works out of the box</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="example-section">
+    <h2>html★ Patterns Used</h2>
+
+    <div class="feature-list">
+      <h3>Caching &amp; Prefetch</h3>
+      <ul>
+        <li><code>data-cache="swr:5m"</code> &mdash; Serve stale content instantly, revalidate in background</li>
+        <li><code>data-prefetch="hover"</code> &mdash; Preload pages on hover for instant navigation</li>
+      </ul>
+    </div>
+
+    <div class="feature-list">
+      <h3>Search &amp; Filtering</h3>
+      <ul>
+        <li><code>data-trigger="input debounce:300"</code> &mdash; Debounced search input</li>
+        <li><code>data-trigger="change"</code> &mdash; Filter dropdown triggers refetch</li>
+        <li><code>data-loading-class="loading-dim"</code> &mdash; Visual loading feedback</li>
+      </ul>
+    </div>
+
+    <div class="feature-list">
+      <h3>Persistence &amp; State</h3>
+      <ul>
+        <li><code>data-persist="crm-settings"</code> &mdash; Form state persists across sessions</li>
+        <li><code>data-push</code> &mdash; URL updates with browser history</li>
+        <li><code>data-confirm</code> &mdash; Confirmation dialogs for destructive actions</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="example-section">
+    <h2>Why This Matters</h2>
+    <p>
+      A CRM dashboard is one of the canonical "you need React for this" applications.
+      This demo proves otherwise: four tabbed views, live search, filter dropdowns,
+      modal forms, toast notifications, and persistent settings &mdash; all with zero
+      client-side routing, zero state management, and under 40 lines of inline JavaScript.
+    </p>
+  </section>
+
+</body>
+</html>
