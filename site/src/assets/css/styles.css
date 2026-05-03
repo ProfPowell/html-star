@@ -1,5 +1,16 @@
 /* Site-specific styles. Vanilla Breeze provides the foundation; this layer holds page-specific overrides. */
 
+/* contrast-color() is browser-supported unevenly; force readable button
+   text in cases where the computed value falls back to gray. Unlayered
+   so it beats VB's layered button rules that set --_text via contrast-color(). */
+a.button:not(.secondary):not(.ghost) {
+  --_text: white !important;
+  color: white !important;
+}
+a.button.secondary {
+  --_text: var(--color-interactive) !important;
+}
+
 @layer site {
   body {
     min-height: 100vh;

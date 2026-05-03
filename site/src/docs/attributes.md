@@ -6,15 +6,15 @@ order: 14
 prevNextHtml: >-
   <nav class="prev-next-nav" aria-label="Page navigation"
   data-select="#content">
-    <layout-grid data-columns="2" data-gap="m">
+    <layout-grid data-layout-columns="2" data-layout-gap="m">
       <a href="/docs/error-handling/" class="nav-link nav-link-prev">
-        <layout-stack data-gap="2xs">
+        <layout-stack data-layout-gap="2xs">
           <span class="nav-label">Previous</span>
           <span class="nav-title">Error Handling &amp; Loading</span>
         </layout-stack>
       </a>
       <a href="/docs/api/" class="nav-link nav-link-next">
-        <layout-stack data-gap="2xs">
+        <layout-stack data-layout-gap="2xs">
           <span class="nav-label">Next</span>
           <span class="nav-title">JavaScript API</span>
         </layout-stack>

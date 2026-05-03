@@ -6,15 +6,15 @@ order: 9
 prevNextHtml: >-
   <nav class="prev-next-nav" aria-label="Page navigation"
   data-select="#content">
-    <layout-grid data-columns="2" data-gap="m">
+    <layout-grid data-layout-columns="2" data-layout-gap="m">
       <a href="/docs/swapping/" class="nav-link nav-link-prev">
-        <layout-stack data-gap="2xs">
+        <layout-stack data-layout-gap="2xs">
           <span class="nav-label">Previous</span>
           <span class="nav-title">Content Swapping</span>
         </layout-stack>
       </a>
       <a href="/docs/history/" class="nav-link nav-link-next">
-        <layout-stack data-gap="2xs">
+        <layout-stack data-layout-gap="2xs">
           <span class="nav-label">Next</span>
           <span class="nav-title">History &amp; URLs</span>
         </layout-stack>

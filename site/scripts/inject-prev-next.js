@@ -38,7 +38,7 @@ function renderPrevNext(prev, next) {
 
   const prevHtml = prev
     ? `<a href="${prev.href}" class="nav-link nav-link-prev">
-      <layout-stack data-gap="2xs">
+      <layout-stack data-layout-gap="2xs">
         <span class="nav-label">Previous</span>
         <span class="nav-title">${escapeHtml(prev.title)}</span>
       </layout-stack>
@@ -47,7 +47,7 @@ function renderPrevNext(prev, next) {
 
   const nextHtml = next
     ? `<a href="${next.href}" class="nav-link nav-link-next">
-      <layout-stack data-gap="2xs">
+      <layout-stack data-layout-gap="2xs">
         <span class="nav-label">Next</span>
         <span class="nav-title">${escapeHtml(next.title)}</span>
       </layout-stack>
@@ -55,7 +55,7 @@ function renderPrevNext(prev, next) {
     : '<span></span>';
 
   return `<nav class="prev-next-nav" aria-label="Page navigation" data-select="#content">
-  <layout-grid data-columns="2" data-gap="m">
+  <layout-grid data-layout-columns="2" data-layout-gap="m">
     ${prevHtml}
     ${nextHtml}
   </layout-grid>

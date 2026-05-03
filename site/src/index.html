@@ -7,24 +7,24 @@
 <body>
 
   <header class="hero">
-    <layout-stack data-gap="m">
+    <layout-stack data-layout-gap="m">
       <h1>html★</h1>
       <p class="hero-tagline">A platform-native hypermedia framework for modern browsers</p>
 
-      <layout-cluster class="hero-badges" data-gap="s" data-justify="center" aria-label="Key benefits">
+      <layout-cluster class="hero-badges" data-layout-gap="s" data-layout-justify="center" aria-label="Key benefits">
         <layout-badge data-color="success">~8KB gzipped</layout-badge>
         <layout-badge data-color="info">No build step</layout-badge>
         <layout-badge data-color="success">Valid HTML</layout-badge>
       </layout-cluster>
 
-      <layout-cluster class="hero-actions" data-gap="m" data-justify="center" aria-label="Get started">
-        <a href="/docs/quick-start/" class="primary" data-push>Get Started</a>
-        <a href="#examples" class="outline" data-target="">View Examples</a>
+      <layout-cluster class="hero-actions" data-layout-gap="m" data-layout-justify="center" aria-label="Get started">
+        <a href="/docs/quick-start/" class="button" data-push>Get Started</a>
+        <a href="#examples" class="button secondary" data-target="">View Examples</a>
       </layout-cluster>
     </layout-stack>
   </header>
 
-  <layout-grid class="stats-bar" data-min="150px" data-gap="m">
+  <layout-grid class="stats-bar" data-layout-min="150px" data-layout-gap="m">
     <layout-card>
       <p class="stat-value">~8KB</p>
       <p class="stat-label">Gzipped</p>
@@ -63,7 +63,7 @@
   <section aria-labelledby="features-heading">
     <h2 id="features-heading">Key Features</h2>
 
-    <layout-grid data-min="250px" data-gap="m">
+    <layout-grid data-layout-min="250px" data-layout-gap="m">
       <layout-card class="feature-card">
         <h3>Attribute Cascade</h3>
         <p>Set <code>data-target</code> once on a container and all child links inherit it. Just like CSS!</p>
@@ -160,7 +160,7 @@
     <h2 id="examples-heading">Examples</h2>
     <p>Explore interactive demos showcasing html★ features:</p>
 
-    <layout-grid data-min="280px" data-gap="m">
+    <layout-grid data-layout-min="280px" data-layout-gap="m">
       <a data-repeat="examples as ex" href="/examples/${ex.slug}/" class="example-card" data-target="">
         <layout-card>
           <h3>${ex.title}</h3>
