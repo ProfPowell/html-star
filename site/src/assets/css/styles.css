@@ -36,6 +36,42 @@ a.button.secondary {
      (header.site, nav.horizontal.pills, mobile-menu, drop-down).
      Only minimal site-specific tweaks belong here. */
 
+  /* ---------- Search popover ---------- */
+
+  .search-popover {
+    inline-size: min(720px, 100vw);
+    block-size: min(80vh, 600px);
+    margin: auto;
+    padding: var(--size-l);
+    border: var(--border-width-thin) solid var(--color-border);
+    border-radius: var(--radius-l);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 8px 24px oklch(0% 0 0 / 0.15);
+    overflow: auto;
+  }
+
+  .search-popover::backdrop {
+    background: oklch(0% 0 0 / 0.4);
+  }
+
+  .search-close {
+    position: absolute;
+    inset-block-start: var(--size-s);
+    inset-inline-end: var(--size-s);
+    padding: var(--size-xs);
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    border-radius: var(--radius-s);
+    cursor: pointer;
+  }
+
+  .search-close:hover {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+  }
+
   /* ---------- Prev/Next nav (rendered into doc frontmatter
      by scripts/inject-prev-next.js) ---------- */
 
@@ -83,6 +119,14 @@ a.button.secondary {
     font-size: var(--font-size-5xl, 4rem);
     line-height: 1;
     margin: 0;
+    background: linear-gradient(135deg, var(--color-interactive) 0%, oklch(60% 0.25 320) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero h1 { background: none; color: var(--color-text); }
   }
 
   .hero-tagline {

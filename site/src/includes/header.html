@@ -73,6 +73,10 @@
   </nav>
 
   <site-tools>
+    <button type="button" class="ghost" popovertarget="site-search" aria-label="Search">
+      <icon-wc name="search" size="sm"></icon-wc>
+      Search
+    </button>
     <theme-picker compact>
       <button type="button" data-trigger class="ghost">
         <icon-wc name="palette" size="sm"></icon-wc>
@@ -80,6 +84,13 @@
       </button>
     </theme-picker>
   </site-tools>
+
+  <div id="site-search" popover class="search-popover">
+    <button type="button" class="search-close" popovertarget="site-search" popovertargetaction="hide" aria-label="Close search">
+      <icon-wc name="x"></icon-wc>
+    </button>
+    <div id="pagefind-mount"></div>
+  </div>
 
   <mobile-menu breakpoint="52rem">
     <button type="button" data-trigger popovertarget="mobile-menu" aria-label="Menu">

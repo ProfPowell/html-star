@@ -9,6 +9,7 @@
 <meta name="htmlstar:push" content="true">
 
 <link rel="stylesheet" href="/assets/vendor/vanilla-breeze/vanilla-breeze.css">
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="/assets/css/styles.css">
 <link rel="stylesheet" href="/assets/css/docs.css">
 
@@ -17,4 +18,26 @@
   const theme = localStorage.getItem('theme') ||
     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   document.documentElement.dataset.mode = theme;
+</script>
+
+<!-- Pagefind UI: lazy-init when the search popover first opens -->
+<script>
+  function _initPagefindLazy() {
+    const popover = document.getElementById('site-search');
+    if (!popover) return setTimeout(_initPagefindLazy, 50);
+    popover.addEventListener('toggle', (e) => {
+      if (e.newState !== 'open' || window._pagefindInited) return;
+      window._pagefindInited = true;
+      const s = document.createElement('script');
+      s.src = '/pagefind/pagefind-ui.js';
+      s.onload = () => new PagefindUI({
+        element: '#pagefind-mount',
+        showSubResults: true,
+        autofocus: true,
+      });
+      document.head.appendChild(s);
+    });
+  }
+  if (document.readyState !== 'loading') _initPagefindLazy();
+  else document.addEventListener('DOMContentLoaded', _initPagefindLazy);
 </script>
