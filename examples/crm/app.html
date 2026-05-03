@@ -55,11 +55,11 @@
   <header class="crm-header">
     <h1>CRM Dashboard</h1>
     <div style="display: flex; align-items: center; gap: var(--size-m);">
-      <theme-wc>
+      <theme-picker>
         <button data-trigger data-variant="ghost" aria-label="Change theme" style="color: inherit;">
           <icon-wc name="palette" size="sm"></icon-wc>
         </button>
-      </theme-wc>
+      </theme-picker>
       <span>Sales Team</span>
     </div>
   </header>
@@ -91,7 +91,7 @@
         <h1 class="page-title">Overview</h1>
 
         <!-- Stats -->
-        <div data-layout="grid" data-min="200px" data-gap="m" style="margin-bottom: var(--size-xl);">
+        <div data-layout="grid" data-layout-min="200px" data-layout-gap="m" style="margin-bottom: var(--size-xl);">
           <article class="stat-card">
             <h3>Total Contacts</h3>
             <p class="value">1,247</p>
@@ -115,7 +115,7 @@
         </div>
 
         <!-- Activity + Deals -->
-        <div data-layout="grid" data-min="350px" data-gap="m">
+        <div data-layout="grid" data-layout-min="350px" data-layout-gap="m">
           <!-- Recent Activity -->
           <article class="card">
             <header class="card-header">
@@ -164,7 +164,7 @@
             <header class="card-header">
               <h2>Top Deals</h2>
             </header>
-            <div class="card-body" data-layout="stack" data-gap="s">
+            <div class="card-body" data-layout="stack" data-layout-gap="s">
               <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--size-xs) 0; border-bottom: 1px solid var(--color-border);">
                 <div><strong>Acme Corp</strong><br><small style="color: var(--color-text-muted);">Enterprise License</small></div>
                 <div style="text-align: right;"><strong>$45,000</strong><br><span class="badge badge-open">Negotiation</span></div>

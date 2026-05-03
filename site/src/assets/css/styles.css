@@ -36,7 +36,23 @@ a.button.secondary {
      (header.site, nav.horizontal.pills, mobile-menu, drop-down).
      Only minimal site-specific tweaks belong here. */
 
-  /* ---------- Search popover ---------- */
+  /* ---------- Search trigger + popover ---------- */
+
+  .search-shortcut {
+    margin-inline-start: var(--size-xs);
+    padding: 0 var(--size-2xs);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    border: var(--border-width-thin) solid var(--color-border);
+    border-radius: var(--radius-s);
+    background: var(--color-surface-raised);
+    font-family: var(--font-mono, ui-monospace);
+  }
+
+  @media (max-width: 52rem) {
+    .search-shortcut { display: none; }
+  }
+
 
   .search-popover {
     inline-size: min(720px, 100vw);
@@ -119,14 +135,30 @@ a.button.secondary {
     font-size: var(--font-size-5xl, 4rem);
     line-height: 1;
     margin: 0;
-    background: linear-gradient(135deg, var(--color-interactive) 0%, oklch(60% 0.25 320) 100%);
+    background: linear-gradient(
+      135deg,
+      var(--color-interactive) 0%,
+      oklch(60% 0.25 320) 50%,
+      var(--color-interactive) 100%
+    );
+    background-size: 200% 200%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    animation: hero-gradient-shift 8s ease-in-out infinite;
+  }
+
+  @keyframes hero-gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero h1 { background: none; color: var(--color-text); }
+    .hero h1 {
+      background: none;
+      color: var(--color-text);
+      animation: none;
+    }
   }
 
   .hero-tagline {

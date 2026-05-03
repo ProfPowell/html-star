@@ -20,11 +20,13 @@
   document.documentElement.dataset.mode = theme;
 </script>
 
-<!-- Pagefind UI: lazy-init when the search popover first opens -->
+<!-- Pagefind UI: lazy-init when the search popover first opens.
+     Also bind Cmd/Ctrl+K and "/" to open the search. -->
 <script>
   function _initPagefindLazy() {
     const popover = document.getElementById('site-search');
     if (!popover) return setTimeout(_initPagefindLazy, 50);
+
     popover.addEventListener('toggle', (e) => {
       if (e.newState !== 'open' || window._pagefindInited) return;
       window._pagefindInited = true;
@@ -36,6 +38,18 @@
         autofocus: true,
       });
       document.head.appendChild(s);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const isShortcut = (e.key === 'k' && (e.metaKey || e.ctrlKey))
+        || (e.key === '/' && !e.metaKey && !e.ctrlKey);
+      if (!isShortcut) return;
+      const target = e.target;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || target?.isContentEditable) return;
+      e.preventDefault();
+      if (popover.matches(':popover-open')) popover.hidePopover();
+      else popover.showPopover();
     });
   }
   if (document.readyState !== 'loading') _initPagefindLazy();

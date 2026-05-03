@@ -1,14 +1,14 @@
 <div id="page-content">
   <h1 class="page-title">Settings</h1>
 
-  <div data-layout="stack" data-gap="l">
+  <div data-layout="stack" data-layout-gap="l">
     <!-- General Settings -->
     <article class="card">
       <header class="card-header">
         <h2>General</h2>
       </header>
       <div class="card-body">
-        <form data-persist="crm-settings" data-layout="stack" data-gap="m">
+        <form data-persist="crm-settings" data-layout="stack" data-layout-gap="m">
           <div>
             <label for="company-name" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: var(--size-2xs);">Company Name</label>
             <input type="text" id="company-name" name="companyName" value="My Company"
@@ -43,7 +43,7 @@
         <h2>Notifications</h2>
       </header>
       <div class="card-body">
-        <form data-persist="crm-notifications" data-layout="stack" data-gap="s">
+        <form data-persist="crm-notifications" data-layout="stack" data-layout-gap="s">
           <label style="display: flex; align-items: center; gap: var(--size-s); cursor: pointer;">
             <input type="checkbox" name="deal-alerts" checked>
             <span>Email alerts for new deals</span>
@@ -69,7 +69,7 @@
       <header class="card-header">
         <h2 style="color: var(--color-danger);">Danger Zone</h2>
       </header>
-      <div class="card-body" data-layout="stack" data-gap="m">
+      <div class="card-body" data-layout="stack" data-layout-gap="m">
         <p style="font-size: 0.9rem; color: var(--color-text-muted);">These actions cannot be undone.</p>
         <div>
           <button type="button" data-variant="danger"

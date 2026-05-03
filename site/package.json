@@ -7,6 +7,7 @@
     "dev": "npm run build:vendor && node scripts/inject-prev-next.js && cook dev",
     "build": "npm run build:vendor && node scripts/inject-prev-next.js && cook build && node scripts/prepend-llms-intro.js && npx pagefind --site dist --glob \"**/index.html\"",
     "build:vendor": "node scripts/build-vendor.js",
+    "postinstall": "node scripts/patch-codeblock-langs.js",
     "search:index": "npx pagefind --site dist --glob \"**/index.html\""
   },
   "dependencies": {
