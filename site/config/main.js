@@ -19,7 +19,20 @@ export default {
 
   sitemap: {
     url: 'https://profpowell.github.io/html-star',
-    excludePaths: [/\/assets/, /^\/404\.html/],
+    excludePaths: [
+      /\/assets/,
+      /^\/404\.html/,
+      // Cook fragment outputs and per-page .json/.md mirrors are not
+      // pages users navigate to.
+      /\/_fragment\.html$/,
+      /^\/api\//,
+      /^\/md\//,
+      // Example apps' internal HTML (api responses, page partials, modal
+      // fragments, demo iframes) are reached through their app shell, not
+      // directly.
+      /\/examples\/[^/]+\/(api|pages|modals|demos)\//,
+      /\/examples\/[^/]+\/app\.html$/,
+    ],
   },
 
   autoComponents: {

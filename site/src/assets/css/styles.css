@@ -36,6 +36,42 @@ a.button.secondary {
      (header.site, nav.horizontal.pills, mobile-menu, drop-down).
      Only minimal site-specific tweaks belong here. */
 
+  /* ---------- Prev/Next nav (rendered into doc frontmatter
+     by scripts/inject-prev-next.js) ---------- */
+
+  .prev-next-nav {
+    margin-block-start: var(--size-2xl);
+    padding-block-start: var(--size-xl);
+    border-block-start: var(--border-width-thin) solid var(--color-border);
+  }
+
+  .nav-link {
+    display: block;
+    padding: var(--size-m);
+    border: var(--border-width-thin) solid var(--color-border);
+    border-radius: var(--radius-m);
+    text-decoration: none;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .nav-link:hover {
+    border-color: var(--color-interactive);
+    background: var(--color-surface-raised);
+  }
+
+  .nav-link-prev { text-align: start; }
+  .nav-link-next { text-align: end; }
+
+  .nav-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  .nav-title {
+    font-weight: 500;
+    color: var(--color-interactive);
+  }
+
   /* ---------- Hero / landing ---------- */
 
   .hero {
