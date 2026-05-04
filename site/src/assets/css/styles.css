@@ -36,6 +36,78 @@ a.button.secondary {
      (header.site, nav.horizontal.pills, mobile-menu, drop-down).
      Only minimal site-specific tweaks belong here. */
 
+  /* ---------- Docs page layout ---------- */
+
+  /* Push docs content away from the page header. */
+  main#main {
+    padding-block: var(--size-xl);
+  }
+
+  /* Page-level docs header (title + description) above the article body. */
+  .docs-header {
+    margin-block-end: var(--size-xl);
+    padding-block-end: var(--size-l);
+    border-block-end: var(--border-width-thin) solid var(--color-border);
+  }
+
+  .docs-header h1 {
+    margin: 0;
+    font-size: var(--font-size-3xl);
+    line-height: 1.15;
+  }
+
+  .docs-lede {
+    margin: var(--size-s) 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+  }
+
+  /* Sidebar nav within the docs sidebar — keep it sticky so long
+     articles don't lose context when scrolled. */
+  .docs-sidebar {
+    position: sticky;
+    inset-block-start: var(--size-xl);
+    align-self: start;
+    max-block-size: calc(100vh - var(--size-2xl));
+    overflow-y: auto;
+  }
+
+  .docs-sidebar h3 {
+    margin-block: var(--size-m) var(--size-xs);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .docs-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .docs-sidebar li > a {
+    display: block;
+    padding: var(--size-2xs) var(--size-s);
+    border-radius: var(--radius-s);
+    text-decoration: none;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+  }
+
+  .docs-sidebar li > a:hover {
+    color: var(--color-text);
+    background: var(--color-surface-raised);
+  }
+
+  .docs-sidebar li > a.active,
+  .docs-sidebar li > a[aria-current="page"] {
+    color: var(--color-interactive);
+    background: var(--color-interactive-subtle, oklch(0.95 0.05 250));
+    font-weight: 500;
+  }
+
+
   /* ---------- Search trigger + popover ---------- */
 
   .search-shortcut {
