@@ -1,0 +1,9 @@
+# Cloudflare Pages config for the html-star docs site.
+# Build runs in this directory (see scripts in package.json):
+#   npm install
+#   npm run build       (=> build:vendor + inject-prev-next + cook build + pagefind)
+# and outputs to ./dist.
+
+name = "html-star"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-04-29"

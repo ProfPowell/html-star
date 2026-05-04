@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-transitions>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Dashboard - html★ + Vanilla Breeze</title>
+  <link rel="stylesheet" href="/node_modules/vanilla-breeze/dist/cdn/vanilla-breeze.css">
+  <style>
+    body { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; margin: 0; }
+    .crm-header { grid-column: 1 / -1; background: var(--color-surface-inverse, #1e293b); color: var(--color-on-primary, white); padding: 0 var(--size-l); display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+    .crm-header h1 { font-size: 1.1rem; margin: 0; }
+    .crm-sidebar { background: var(--color-surface-raised); border-right: 1px solid var(--color-border); padding: var(--size-m) 0; }
+    .crm-sidebar nav ul { list-style: none; margin: 0; padding: 0; }
+    .crm-sidebar nav a { display: flex; align-items: center; gap: var(--size-s); padding: var(--size-s) var(--size-l); color: var(--color-text-muted); text-decoration: none; transition: all 0.15s; }
+    .crm-sidebar nav a:hover { background: var(--color-surface); color: var(--color-text); }
+    .crm-sidebar nav a.active { background: var(--color-primary); color: var(--color-on-primary, white); }
+    .crm-sidebar nav a[data-loading] { opacity: 0.6; }
+    main { padding: var(--size-l); overflow-y: auto; }
+    .page-title { font-size: 1.4rem; margin: 0 0 var(--size-l); }
+    .stat-card { background: var(--color-surface); padding: var(--size-l); border-radius: var(--radius-m); box-shadow: var(--shadow-sm); }
+    .stat-card h3 { font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 var(--size-xs); }
+    .stat-card .value { font-size: 1.8rem; font-weight: bold; margin: 0; }
+    .stat-card .change { font-size: 0.8rem; margin: var(--size-2xs) 0 0; }
+    .stat-card .change.positive { color: var(--color-success); }
+    .stat-card .change.negative { color: var(--color-danger); }
+    .activity-item { display: flex; gap: var(--size-s); padding: var(--size-s) 0; border-bottom: 1px solid var(--color-border); }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+    .activity-dot.deal { background: var(--color-primary); }
+    .activity-dot.contact { background: var(--color-success); }
+    .activity-dot.task { background: var(--color-warning); }
+    .activity-text { flex: 1; font-size: 0.9rem; margin: 0; }
+    .activity-text time { display: block; font-size: 0.8rem; color: var(--color-text-muted); }
+    .card { background: var(--color-surface); border-radius: var(--radius-m); box-shadow: var(--shadow-sm); }
+    .card-header { padding: var(--size-m) var(--size-l); border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; }
+    .card-header h2 { font-size: 1rem; margin: 0; }
+    .card-body { padding: var(--size-m) var(--size-l); }
+    .badge { display: inline-block; padding: 2px var(--size-xs); border-radius: var(--radius-s); font-size: 0.75rem; font-weight: 600; }
+    .badge-won { background: color-mix(in srgb, var(--color-success) 15%, transparent); color: var(--color-success); }
+    .badge-open { background: color-mix(in srgb, var(--color-primary) 15%, transparent); color: var(--color-primary); }
+    .badge-lost { background: color-mix(in srgb, var(--color-danger) 15%, transparent); color: var(--color-danger); }
+    .loading-dim { opacity: 0.5; pointer-events: none; }
+    #content { view-transition-name: crm-content; }
+    dialog { border: none; border-radius: var(--radius-l); box-shadow: var(--shadow-xl); padding: 0; max-width: min(500px, 90vw); width: 90%; }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+    dialog[open] { display: flex; flex-direction: column; }
+    ::view-transition-old(crm-content) { animation: fade-out 0.15s ease-out; }
+    ::view-transition-new(crm-content) { animation: fade-in 0.15s ease-in; }
+    @keyframes fade-out { to { opacity: 0; } }
+    @keyframes fade-in { from { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="crm-header">
+    <h1>CRM Dashboard</h1>
+    <div style="display: flex; align-items: center; gap: var(--size-m);">
+      <theme-picker>
+        <button data-trigger data-variant="ghost" aria-label="Change theme" style="color: inherit;">
+          <icon-wc name="palette" size="sm"></icon-wc>
+        </button>
+      </theme-picker>
+      <span>Sales Team</span>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="crm-sidebar" aria-label="CRM navigation">
+    <nav data-target="#content" data-push data-select="#page-content" aria-label="Main menu">
+      <ul>
+        <li><a href="/examples/crm/pages/overview.html" class="active" aria-current="page" data-prefetch="hover" data-cache="swr:5m">
+          <icon-wc name="bar-chart-2" size="sm"></icon-wc> Overview
+        </a></li>
+        <li><a href="/examples/crm/pages/contacts.html" data-prefetch="hover" data-cache="swr:5m">
+          <icon-wc name="users" size="sm"></icon-wc> Contacts
+        </a></li>
+        <li><a href="/examples/crm/pages/deals.html" data-prefetch="hover" data-cache="swr:5m">
+          <icon-wc name="briefcase" size="sm"></icon-wc> Deals
+        </a></li>
+        <li><a href="/examples/crm/pages/settings.html" data-prefetch="hover">
+          <icon-wc name="settings" size="sm"></icon-wc> Settings
+        </a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <main>
+    <article id="content">
+      <div id="page-content">
+        <h1 class="page-title">Overview</h1>
+
+        <!-- Stats -->
+        <div data-layout="grid" data-layout-min="200px" data-layout-gap="m" style="margin-bottom: var(--size-xl);">
+          <article class="stat-card">
+            <h3>Total Contacts</h3>
+            <p class="value">1,247</p>
+            <p class="change positive">+12% this month</p>
+          </article>
+          <article class="stat-card">
+            <h3>Open Deals</h3>
+            <p class="value">38</p>
+            <p class="change positive">+5 this week</p>
+          </article>
+          <article class="stat-card">
+            <h3>Pipeline Value</h3>
+            <p class="value">$284K</p>
+            <p class="change positive">+18% this month</p>
+          </article>
+          <article class="stat-card">
+            <h3>Won This Month</h3>
+            <p class="value">$42K</p>
+            <p class="change negative">-8% vs last month</p>
+          </article>
+        </div>
+
+        <!-- Activity + Deals -->
+        <div data-layout="grid" data-layout-min="350px" data-layout-gap="m">
+          <!-- Recent Activity -->
+          <article class="card">
+            <header class="card-header">
+              <h2>Recent Activity</h2>
+              <button type="button" data-variant="ghost" data-href="/examples/crm/api/activity.html" data-target="#activity-feed" data-swap="inner">
+                Refresh
+              </button>
+            </header>
+            <div class="card-body" id="activity-feed"
+                 data-poll="30s"
+                 data-href="/examples/crm/api/activity.html"
+                 data-swap="inner">
+              <div class="activity-item">
+                <span class="activity-dot deal" aria-hidden="true"></span>
+                <p class="activity-text">
+                  <strong>Deal closed:</strong> Acme Corp — $12,500
+                  <time datetime="2025-01-12T10:00:00">5 min ago</time>
+                </p>
+              </div>
+              <div class="activity-item">
+                <span class="activity-dot contact" aria-hidden="true"></span>
+                <p class="activity-text">
+                  <strong>New contact:</strong> Sarah Chen added
+                  <time datetime="2025-01-12T09:45:00">20 min ago</time>
+                </p>
+              </div>
+              <div class="activity-item">
+                <span class="activity-dot task" aria-hidden="true"></span>
+                <p class="activity-text">
+                  <strong>Follow-up due:</strong> Call with TechStart Inc
+                  <time datetime="2025-01-12T09:30:00">35 min ago</time>
+                </p>
+              </div>
+              <div class="activity-item">
+                <span class="activity-dot deal" aria-hidden="true"></span>
+                <p class="activity-text">
+                  <strong>Deal updated:</strong> GlobalTech moved to Negotiation
+                  <time datetime="2025-01-12T09:00:00">1 hour ago</time>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Top Deals -->
+          <article class="card">
+            <header class="card-header">
+              <h2>Top Deals</h2>
+            </header>
+            <div class="card-body" data-layout="stack" data-layout-gap="s">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--size-xs) 0; border-bottom: 1px solid var(--color-border);">
+                <div><strong>Acme Corp</strong><br><small style="color: var(--color-text-muted);">Enterprise License</small></div>
+                <div style="text-align: right;"><strong>$45,000</strong><br><span class="badge badge-open">Negotiation</span></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--size-xs) 0; border-bottom: 1px solid var(--color-border);">
+                <div><strong>TechStart Inc</strong><br><small style="color: var(--color-text-muted);">Annual Plan</small></div>
+                <div style="text-align: right;"><strong>$28,000</strong><br><span class="badge badge-open">Proposal</span></div>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--size-xs) 0;">
+                <div><strong>GlobalTech</strong><br><small style="color: var(--color-text-muted);">Platform Migration</small></div>
+                <div style="text-align: right;"><strong>$62,000</strong><br><span class="badge badge-open">Discovery</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Modal -->
+  <dialog id="modal" aria-labelledby="modal-title">
+    <article id="modal-content"></article>
+  </dialog>
+
+  <!-- Error boundary -->
+  <div id="error-display" style="display: none; padding: var(--size-l); text-align: center;">
+    <p style="color: var(--color-danger);">Something went wrong loading this content.</p>
+    <button data-variant="primary" onclick="location.reload()">Retry</button>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container" style="position: fixed; bottom: var(--size-l); right: var(--size-l); z-index: 1000; display: flex; flex-direction: column; gap: var(--size-s);"></div>
+
+  <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/node_modules/vanilla-breeze/dist/cdn/vanilla-breeze.js"></script>
+  <script>
+    // Modal open/close
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modal-content');
+    new MutationObserver(() => {
+      if (modalContent.children.length > 0 && !modal.open) modal.showModal();
+    }).observe(modalContent, { childList: true });
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+    // Toast notifications
+    document.addEventListener('htmlstar:request-end', e => {
+      if (e.detail?.method === 'POST') {
+        const toast = document.createElement('div');
+        toast.style.cssText = 'background: var(--color-success); color: white; padding: var(--size-s) var(--size-l); border-radius: var(--radius-m); box-shadow: var(--shadow-md); animation: fade-in 0.2s;';
+        toast.textContent = 'Action completed successfully';
+        document.getElementById('toast-container').appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      }
+    });
+
+    // Active nav sync
+    document.addEventListener('htmlstar:navigated', () => {
+      const path = location.pathname + location.search;
+      document.querySelectorAll('.crm-sidebar nav a').forEach(a => {
+        const isActive = path.includes(a.getAttribute('href'));
+        a.classList.toggle('active', isActive);
+        a.toggleAttribute('aria-current', isActive);
+      });
+    });
+  </script>
+</body>
+</html>

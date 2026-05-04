@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-transitions>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Catalog - html★ + Vanilla Breeze</title>
+  <link rel="stylesheet" href="/node_modules/vanilla-breeze/dist/cdn/vanilla-breeze.css">
+  <style>
+    body { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: auto 1fr; min-height: 100vh; margin: 0; }
+    .shop-header { grid-column: 1 / -1; background: var(--color-surface-inverse, #1e293b); color: var(--color-on-primary, white); padding: 0 var(--size-l); display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
+    .shop-header h1 { font-size: 1.1rem; margin: 0; display: flex; align-items: center; gap: var(--size-s); }
+    .shop-sidebar { background: var(--color-surface-raised); border-right: 1px solid var(--color-border); padding: var(--size-m) 0; overflow-y: auto; }
+    .shop-sidebar h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-text-muted); padding: 0 var(--size-l); margin: var(--size-m) 0 var(--size-xs); }
+    .shop-sidebar nav ul { list-style: none; margin: 0; padding: 0; }
+    .shop-sidebar nav a { display: flex; align-items: center; gap: var(--size-s); padding: var(--size-s) var(--size-l); color: var(--color-text-muted); text-decoration: none; transition: all 0.15s; font-size: 0.9rem; }
+    .shop-sidebar nav a:hover { background: var(--color-surface); color: var(--color-text); }
+    .shop-sidebar nav a.active { background: var(--color-primary); color: var(--color-on-primary, white); }
+    .shop-sidebar nav a[data-loading] { opacity: 0.6; }
+    main { padding: var(--size-l); overflow-y: auto; }
+    .page-title { font-size: 1.4rem; margin: 0 0 var(--size-l); }
+    .cart-badge { position: relative; cursor: pointer; background: none; border: none; color: inherit; padding: var(--size-xs); }
+    .cart-badge .count { position: absolute; top: -4px; right: -6px; background: var(--color-danger); color: white; font-size: 0.65rem; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
+    .loading-dim { opacity: 0.5; pointer-events: none; }
+    .skeleton { background: linear-gradient(90deg, var(--color-surface-raised) 25%, var(--color-surface) 50%, var(--color-surface-raised) 75%); background-size: 200% 100%; animation: skeleton-pulse 1.5s infinite; border-radius: var(--radius-s); min-height: 120px; }
+    @keyframes skeleton-pulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    #content { view-transition-name: shop-content; }
+    ::view-transition-old(shop-content) { animation: fade-out 0.15s ease-out; }
+    ::view-transition-new(shop-content) { animation: fade-in 0.15s ease-in; }
+    @keyframes fade-out { to { opacity: 0; } }
+    @keyframes fade-in { from { opacity: 0; } }
+    .product-card { background: var(--color-surface); border-radius: var(--radius-m); box-shadow: var(--shadow-sm); overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+    .product-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-panel { background: var(--color-surface); border-radius: var(--radius-l); box-shadow: var(--shadow-lg); max-width: 640px; width: 90%; max-height: 85vh; overflow-y: auto; transform: translateY(12px); transition: transform 0.2s; }
+    .modal-backdrop.open .modal-panel { transform: translateY(0); }
+    #toast-container { position: fixed; bottom: var(--size-l); right: var(--size-l); z-index: 200; display: flex; flex-direction: column; gap: var(--size-s); }
+    .stars { color: var(--color-warning, #f59e0b); letter-spacing: 1px; }
+    .badge { display: inline-block; padding: 2px var(--size-xs); border-radius: var(--radius-s); font-size: 0.75rem; font-weight: 600; }
+    .badge-sale { background: color-mix(in srgb, var(--color-danger) 15%, transparent); color: var(--color-danger); }
+    .badge-new { background: color-mix(in srgb, var(--color-success) 15%, transparent); color: var(--color-success); }
+    .badge-hot { background: color-mix(in srgb, var(--color-warning) 15%, transparent); color: var(--color-warning, #f59e0b); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="shop-header">
+    <h1>
+      <icon-wc name="shopping-bag" size="sm"></icon-wc>
+      Product Catalog
+    </h1>
+    <div style="display: flex; align-items: center; gap: var(--size-m);">
+      <theme-picker>
+        <button data-trigger data-variant="ghost" aria-label="Change theme" style="color: inherit;">
+          <icon-wc name="palette" size="sm"></icon-wc>
+        </button>
+      </theme-picker>
+      <button class="cart-badge"
+              data-href="/examples/shop/pages/cart.html"
+              data-target="#content"
+              data-push
+              data-loading-class="loading-dim"
+              aria-label="View cart">
+        <icon-wc name="shopping-cart" size="sm"></icon-wc>
+        <span class="count" id="cart-count">2</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="shop-sidebar">
+    <h2>Browse</h2>
+    <nav>
+      <ul>
+        <li>
+          <a href="/examples/shop/pages/home.html"
+             data-target="#content"
+             data-push
+             data-prefetch="hover"
+             data-cache="swr:10m"
+             data-loading-class="loading-dim"
+             class="active">
+            <icon-wc name="home" size="sm"></icon-wc>
+            Home
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <h2>Categories</h2>
+    <nav>
+      <ul>
+        <li>
+          <a href="/examples/shop/pages/category.html?cat=electronics"
+             data-target="#content"
+             data-push
+             data-prefetch="hover"
+             data-cache="swr:10m"
+             data-loading-class="loading-dim">
+            <icon-wc name="monitor" size="sm"></icon-wc>
+            Electronics
+          </a>
+        </li>
+        <li>
+          <a href="/examples/shop/pages/category.html?cat=clothing"
+             data-target="#content"
+             data-push
+             data-prefetch="hover"
+             data-cache="swr:10m"
+             data-loading-class="loading-dim">
+            <icon-wc name="shirt" size="sm"></icon-wc>
+            Clothing
+          </a>
+        </li>
+        <li>
+          <a href="/examples/shop/pages/category.html?cat=home"
+             data-target="#content"
+             data-push
+             data-prefetch="hover"
+             data-cache="swr:10m"
+             data-loading-class="loading-dim">
+            <icon-wc name="armchair" size="sm"></icon-wc>
+            Home &amp; Garden
+          </a>
+        </li>
+        <li>
+          <a href="/examples/shop/pages/category.html?cat=sports"
+             data-target="#content"
+             data-push
+             data-prefetch="hover"
+             data-cache="swr:10m"
+             data-loading-class="loading-dim">
+            <icon-wc name="trophy" size="sm"></icon-wc>
+            Sports
+          </a>
+        </li>
+        <li>
+          <a href="/examples/shop/pages/category.html?cat=books"
+             data-target="#content"
+             data-push
+             data-prefetch="hover"
+             data-cache="swr:10m"
+             data-loading-class="loading-dim">
+            <icon-wc name="book-open" size="sm"></icon-wc>
+            Books
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <h2>Quick Links</h2>
+    <nav>
+      <ul>
+        <li>
+          <a href="/examples/shop/pages/cart.html"
+             data-target="#content"
+             data-push
+             data-prefetch="hover"
+             data-loading-class="loading-dim">
+            <icon-wc name="shopping-cart" size="sm"></icon-wc>
+            My Cart
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <div id="content"
+         data-href="/examples/shop/pages/home.html"
+         data-trigger="load"
+         data-target="self"
+         data-loading-class="skeleton">
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+    <div class="modal-panel" id="modal-content"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script type="module" src="/dist/html-star.js"></script>
+  <script type="module" src="/node_modules/vanilla-breeze/dist/cdn/vanilla-breeze.js"></script>
+  <script>
+    // Modal helpers
+    function openModal(url) {
+      const mc = document.getElementById('modal-content');
+      mc.setAttribute('data-href', url);
+      mc.setAttribute('data-trigger', 'load');
+      mc.setAttribute('data-target', 'self');
+      mc.removeAttribute('data-cache');
+      mc._htmlstar = false; // allow re-init
+      document.getElementById('modal-backdrop').classList.add('open');
+      window.htmlstar?.init(mc.parentElement);
+    }
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+      document.getElementById('modal-content').innerHTML = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Toast on POST actions
+    document.addEventListener('htmlstar:request-end', e => {
+      if (e.detail?.method === 'POST') {
+        const toast = document.createElement('div');
+        toast.style.cssText = 'padding: var(--size-s) var(--size-l); background: var(--color-success); color: white; border-radius: var(--radius-m); box-shadow: var(--shadow-md); font-size: 0.9rem; animation: fade-in 0.2s;';
+        toast.textContent = 'Added to cart!';
+        document.getElementById('toast-container').appendChild(toast);
+        setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.3s'; }, 2500);
+        setTimeout(() => toast.remove(), 3000);
+      }
+    });
+
+    // Nav sync — highlight active sidebar link
+    document.addEventListener('htmlstar:request-end', e => {
+      const href = e.detail?.href;
+      if (!href) return;
+      document.querySelectorAll('.shop-sidebar nav a').forEach(a => {
+        a.classList.toggle('active', href.includes(a.getAttribute('href')));
+      });
+    });
+  </script>
+
+</body>
+</html>

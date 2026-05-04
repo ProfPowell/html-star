@@ -1,0 +1,205 @@
+<div id="page-content">
+  <h1 class="page-title">Welcome to the Shop</h1>
+
+  <!-- Featured Products -->
+  <section style="margin-bottom: var(--size-xl);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--size-m);">
+      <h2 style="margin: 0; font-size: 1.15rem;">Featured Products</h2>
+      <span class="badge badge-hot">Hot Picks</span>
+    </div>
+
+    <div data-layout="grid" data-layout-min="220px" data-layout-gap="m">
+
+      <!-- Product 1 -->
+      <article class="product-card">
+        <div style="height: 180px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; position: relative;">
+          <icon-wc name="headphones" size="lg" style="color: rgba(255,255,255,0.85);"></icon-wc>
+          <span class="badge badge-sale" style="position: absolute; top: var(--size-s); right: var(--size-s);">Sale</span>
+        </div>
+        <div style="padding: var(--size-m);" data-layout="stack" data-layout-gap="xs">
+          <h3 style="margin: 0; font-size: 1rem;">Wireless Headphones</h3>
+          <p style="margin: 0; color: var(--color-text-muted); font-size: 0.85rem;">Premium noise-canceling, 30hr battery</p>
+          <div class="stars" style="font-size: 0.85rem;">&#9733;&#9733;&#9733;&#9733;&#9733; <span style="color: var(--color-text-muted);">(128)</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--size-xs);">
+            <div>
+              <strong style="font-size: 1.1rem;">$79.99</strong>
+              <span style="text-decoration: line-through; color: var(--color-text-muted); font-size: 0.8rem; margin-left: var(--size-2xs);">$99.99</span>
+            </div>
+            <button data-variant="primary"
+                    data-method="POST"
+                    data-href="/examples/shop/api/cart-badge.html"
+                    data-target="self" data-swap="none" data-include="closest button"
+                    style="font-size: 0.85rem;">
+              Add to Cart
+            </button>
+          </div>
+          <button data-variant="ghost"
+                  onclick="openModal('/examples/shop/modals/quick-view.html?id=1')"
+                  style="font-size: 0.8rem; width: 100%; margin-top: var(--size-2xs);">
+            <icon-wc name="eye" size="xs"></icon-wc> Quick View
+          </button>
+        </div>
+      </article>
+
+      <!-- Product 2 -->
+      <article class="product-card">
+        <div style="height: 180px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; position: relative;">
+          <icon-wc name="watch" size="lg" style="color: rgba(255,255,255,0.85);"></icon-wc>
+          <span class="badge badge-new" style="position: absolute; top: var(--size-s); right: var(--size-s);">New</span>
+        </div>
+        <div style="padding: var(--size-m);" data-layout="stack" data-layout-gap="xs">
+          <h3 style="margin: 0; font-size: 1rem;">Smart Watch Pro</h3>
+          <p style="margin: 0; color: var(--color-text-muted); font-size: 0.85rem;">Fitness tracking, heart rate, GPS</p>
+          <div class="stars" style="font-size: 0.85rem;">&#9733;&#9733;&#9733;&#9733;&#9734; <span style="color: var(--color-text-muted);">(84)</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--size-xs);">
+            <strong style="font-size: 1.1rem;">$199.99</strong>
+            <button data-variant="primary"
+                    data-method="POST"
+                    data-href="/examples/shop/api/cart-badge.html"
+                    data-target="self" data-swap="none" data-include="closest button"
+                    style="font-size: 0.85rem;">
+              Add to Cart
+            </button>
+          </div>
+          <button data-variant="ghost"
+                  onclick="openModal('/examples/shop/modals/quick-view.html?id=2')"
+                  style="font-size: 0.8rem; width: 100%; margin-top: var(--size-2xs);">
+            <icon-wc name="eye" size="xs"></icon-wc> Quick View
+          </button>
+        </div>
+      </article>
+
+      <!-- Product 3 -->
+      <article class="product-card">
+        <div style="height: 180px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center;">
+          <icon-wc name="speaker" size="lg" style="color: rgba(255,255,255,0.85);"></icon-wc>
+        </div>
+        <div style="padding: var(--size-m);" data-layout="stack" data-layout-gap="xs">
+          <h3 style="margin: 0; font-size: 1rem;">Portable Speaker</h3>
+          <p style="margin: 0; color: var(--color-text-muted); font-size: 0.85rem;">Waterproof, 360-degree sound</p>
+          <div class="stars" style="font-size: 0.85rem;">&#9733;&#9733;&#9733;&#9733;&#9733; <span style="color: var(--color-text-muted);">(216)</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--size-xs);">
+            <strong style="font-size: 1.1rem;">$49.99</strong>
+            <button data-variant="primary"
+                    data-method="POST"
+                    data-href="/examples/shop/api/cart-badge.html"
+                    data-target="self" data-swap="none" data-include="closest button"
+                    style="font-size: 0.85rem;">
+              Add to Cart
+            </button>
+          </div>
+          <button data-variant="ghost"
+                  onclick="openModal('/examples/shop/modals/quick-view.html?id=3')"
+                  style="font-size: 0.8rem; width: 100%; margin-top: var(--size-2xs);">
+            <icon-wc name="eye" size="xs"></icon-wc> Quick View
+          </button>
+        </div>
+      </article>
+
+      <!-- Product 4 -->
+      <article class="product-card">
+        <div style="height: 180px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); display: flex; align-items: center; justify-content: center; position: relative;">
+          <icon-wc name="camera" size="lg" style="color: rgba(255,255,255,0.85);"></icon-wc>
+          <span class="badge badge-sale" style="position: absolute; top: var(--size-s); right: var(--size-s);">-20%</span>
+        </div>
+        <div style="padding: var(--size-m);" data-layout="stack" data-layout-gap="xs">
+          <h3 style="margin: 0; font-size: 1rem;">Action Camera</h3>
+          <p style="margin: 0; color: var(--color-text-muted); font-size: 0.85rem;">4K video, image stabilization</p>
+          <div class="stars" style="font-size: 0.85rem;">&#9733;&#9733;&#9733;&#9733;&#9734; <span style="color: var(--color-text-muted);">(62)</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--size-xs);">
+            <div>
+              <strong style="font-size: 1.1rem;">$159.99</strong>
+              <span style="text-decoration: line-through; color: var(--color-text-muted); font-size: 0.8rem; margin-left: var(--size-2xs);">$199.99</span>
+            </div>
+            <button data-variant="primary"
+                    data-method="POST"
+                    data-href="/examples/shop/api/cart-badge.html"
+                    data-target="self" data-swap="none" data-include="closest button"
+                    style="font-size: 0.85rem;">
+              Add to Cart
+            </button>
+          </div>
+          <button data-variant="ghost"
+                  onclick="openModal('/examples/shop/modals/quick-view.html?id=4')"
+                  style="font-size: 0.8rem; width: 100%; margin-top: var(--size-2xs);">
+            <icon-wc name="eye" size="xs"></icon-wc> Quick View
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Browse Categories -->
+  <section>
+    <h2 style="margin: 0 0 var(--size-m); font-size: 1.15rem;">Browse Categories</h2>
+
+    <div data-layout="grid" data-layout-min="240px" data-layout-gap="m">
+
+      <a href="/examples/shop/pages/category.html?cat=electronics"
+         data-target="#content"
+         data-push
+         data-prefetch="hover"
+         data-cache="swr:10m"
+         style="text-decoration: none; color: inherit; display: block; background: var(--color-surface); border-radius: var(--radius-m); box-shadow: var(--shadow-sm); overflow: hidden; transition: box-shadow 0.2s, transform 0.2s;"
+         onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'"
+         onmouseout="this.style.boxShadow='var(--shadow-sm)'; this.style.transform='none'">
+        <div style="height: 100px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center;">
+          <icon-wc name="monitor" size="lg" style="color: rgba(255,255,255,0.9);"></icon-wc>
+        </div>
+        <div style="padding: var(--size-m);">
+          <h3 style="margin: 0; font-size: 1rem;">Electronics</h3>
+          <p style="margin: var(--size-2xs) 0 0; color: var(--color-text-muted); font-size: 0.85rem;">Phones, laptops, audio &amp; more</p>
+        </div>
+      </a>
+
+      <a href="/examples/shop/pages/category.html?cat=clothing"
+         data-target="#content"
+         data-push
+         data-prefetch="hover"
+         data-cache="swr:10m"
+         style="text-decoration: none; color: inherit; display: block; background: var(--color-surface); border-radius: var(--radius-m); box-shadow: var(--shadow-sm); overflow: hidden; transition: box-shadow 0.2s, transform 0.2s;"
+         onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'"
+         onmouseout="this.style.boxShadow='var(--shadow-sm)'; this.style.transform='none'">
+        <div style="height: 100px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center;">
+          <icon-wc name="shirt" size="lg" style="color: rgba(255,255,255,0.9);"></icon-wc>
+        </div>
+        <div style="padding: var(--size-m);">
+          <h3 style="margin: 0; font-size: 1rem;">Clothing</h3>
+          <p style="margin: var(--size-2xs) 0 0; color: var(--color-text-muted); font-size: 0.85rem;">Apparel, shoes &amp; accessories</p>
+        </div>
+      </a>
+
+      <a href="/examples/shop/pages/category.html?cat=home"
+         data-target="#content"
+         data-push
+         data-prefetch="hover"
+         data-cache="swr:10m"
+         style="text-decoration: none; color: inherit; display: block; background: var(--color-surface); border-radius: var(--radius-m); box-shadow: var(--shadow-sm); overflow: hidden; transition: box-shadow 0.2s, transform 0.2s;"
+         onmouseover="this.style.boxShadow='var(--shadow-md)'; this.style.transform='translateY(-2px)'"
+         onmouseout="this.style.boxShadow='var(--shadow-sm)'; this.style.transform='none'">
+        <div style="height: 100px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); display: flex; align-items: center; justify-content: center;">
+          <icon-wc name="armchair" size="lg" style="color: rgba(255,255,255,0.9);"></icon-wc>
+        </div>
+        <div style="padding: var(--size-m);">
+          <h3 style="margin: 0; font-size: 1rem;">Home &amp; Garden</h3>
+          <p style="margin: var(--size-2xs) 0 0; color: var(--color-text-muted); font-size: 0.85rem;">Furniture, decor &amp; outdoor</p>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Trending now - lazy loaded via visible trigger -->
+  <section style="margin-top: var(--size-xl);">
+    <h2 style="margin: 0 0 var(--size-m); font-size: 1.15rem;">Trending Now</h2>
+    <div data-href="/examples/shop/api/products.html"
+         data-trigger="visible"
+         data-target="self"
+         data-loading-class="skeleton"
+         data-cache="swr:10m"
+         data-prefetch="visible"
+         style="min-height: 200px;">
+    </div>
+  </section>
+</div>

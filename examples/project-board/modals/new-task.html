@@ -1,0 +1,90 @@
+<div style="padding: var(--size-l, 1.5rem);">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--size-l, 1.5rem);">
+    <h2 style="margin: 0; font-size: 1.2rem;">New Task</h2>
+    <button data-variant="ghost" onclick="closeModal(event)" style="font-size: 1.2rem; line-height: 1; padding: var(--size-xs, 0.375rem);">&#215;</button>
+  </div>
+
+  <form data-method="POST"
+        data-href="/examples/project-board/api/task-detail.html"
+        data-target="#modal-content"
+        data-swap="prepend"
+        data-loading-class="loading-dim"
+        data-error-target="#form-errors"
+        data-queue="last"
+        data-cache-invalidate="/examples/project-board/pages/board.html">
+
+    <div id="form-errors"></div>
+
+    <div data-layout="stack" data-layout-gap="m">
+
+      <div>
+        <label for="task-title" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: var(--size-2xs, 0.25rem);">Title</label>
+        <input type="text" id="task-title" name="title" required
+               placeholder="Enter task title..."
+               style="width: 100%; padding: var(--size-s, 0.5rem); border: 1px solid var(--color-border, #e2e8f0); border-radius: var(--radius-s, 0.25rem); font-size: 0.9rem; box-sizing: border-box;">
+      </div>
+
+      <div>
+        <label for="task-desc" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: var(--size-2xs, 0.25rem);">Description</label>
+        <textarea id="task-desc" name="description" rows="3"
+                  placeholder="Describe the task..."
+                  style="width: 100%; padding: var(--size-s, 0.5rem); border: 1px solid var(--color-border, #e2e8f0); border-radius: var(--radius-s, 0.25rem); font-size: 0.9rem; resize: vertical; box-sizing: border-box;"></textarea>
+      </div>
+
+      <div data-layout="grid" data-layout-min="180px" data-layout-gap="m">
+        <div>
+          <label for="task-assignee" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: var(--size-2xs, 0.25rem);">Assignee</label>
+          <select id="task-assignee" name="assignee"
+                  data-persist
+                  style="width: 100%; padding: var(--size-s, 0.5rem); border: 1px solid var(--color-border, #e2e8f0); border-radius: var(--radius-s, 0.25rem); font-size: 0.9rem; box-sizing: border-box;">
+            <option value="">Unassigned</option>
+            <option value="alex">Alex Chen</option>
+            <option value="sam">Sam Rivera</option>
+            <option value="taylor">Taylor Kim</option>
+            <option value="jordan">Jordan Lee</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="task-priority" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: var(--size-2xs, 0.25rem);">Priority</label>
+          <select id="task-priority" name="priority"
+                  data-persist
+                  style="width: 100%; padding: var(--size-s, 0.5rem); border: 1px solid var(--color-border, #e2e8f0); border-radius: var(--radius-s, 0.25rem); font-size: 0.9rem; box-sizing: border-box;">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+
+      <div data-layout="grid" data-layout-min="180px" data-layout-gap="m">
+        <div>
+          <label for="task-status" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: var(--size-2xs, 0.25rem);">Status</label>
+          <select id="task-status" name="status"
+                  style="width: 100%; padding: var(--size-s, 0.5rem); border: 1px solid var(--color-border, #e2e8f0); border-radius: var(--radius-s, 0.25rem); font-size: 0.9rem; box-sizing: border-box;">
+            <option value="todo" selected>To Do</option>
+            <option value="in-progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="task-due" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: var(--size-2xs, 0.25rem);">Due Date</label>
+          <input type="date" id="task-due" name="due_date"
+                 style="width: 100%; padding: var(--size-s, 0.5rem); border: 1px solid var(--color-border, #e2e8f0); border-radius: var(--radius-s, 0.25rem); font-size: 0.9rem; box-sizing: border-box;">
+        </div>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--color-border, #e2e8f0); margin: 0;">
+
+      <div data-layout="cluster" data-layout-gap="s" style="justify-content: flex-end;">
+        <button type="button" data-variant="ghost" onclick="closeModal(event)">Cancel</button>
+        <button type="submit" data-variant="primary">
+          <icon-wc name="plus" size="14"></icon-wc>
+          Create Task
+        </button>
+      </div>
+
+    </div>
+  </form>
+</div>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-transitions data-page="example" data-template="example">
+<head>
+  <title>Dashboard Example</title>
+  <meta name="description" content="A full-featured admin dashboard built with html★ + Vanilla Breeze">
+</head>
+<body>
+
+  <div class="launch-card">
+    <h2>Interactive Dashboard Demo</h2>
+    <p>
+      Experience a complete admin interface with navigation, modals, live updates,
+      and form handling &mdash; powered by html★ attributes and styled with Vanilla Breeze.
+    </p>
+    <a href="/examples/dashboard/app.html" class="launch-btn" target="_blank" data-target="">
+      Launch Dashboard &rarr;
+    </a>
+  </div>
+
+  <section class="example-section">
+    <h2>What's Included</h2>
+    <p>This dashboard demonstrates how html★ can power a complex application with multiple interactive patterns working together.</p>
+
+    <div class="feature-list">
+      <h3>Dashboard Features</h3>
+      <ul>
+        <li><strong>SPA Navigation</strong> &mdash; Sidebar links update the main content area</li>
+        <li><strong>Modal Dialogs</strong> &mdash; Forms that open in native <code>&lt;dialog&gt;</code> elements</li>
+        <li><strong>Live Updates</strong> &mdash; SSE-powered notifications stream</li>
+        <li><strong>Polling</strong> &mdash; Activity feed refreshes periodically</li>
+        <li><strong>Form Handling</strong> &mdash; Settings forms with AJAX submission</li>
+        <li><strong>View Transitions</strong> &mdash; Smooth animations between pages</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="example-section">
+    <h2>html★ Patterns Used</h2>
+
+    <div class="feature-list">
+      <h3>Navigation</h3>
+      <ul>
+        <li><code>data-target="#main"</code> on the nav container</li>
+        <li><code>data-push</code> for browser history integration</li>
+        <li><code>data-transitions</code> for View Transitions API</li>
+      </ul>
+    </div>
+
+    <div class="feature-list">
+      <h3>Modals</h3>
+      <ul>
+        <li><code>data-target="dialog#modal"</code> to load content into dialog</li>
+        <li>Native <code>&lt;dialog&gt;</code> element for accessibility</li>
+        <li>Form submission closes modal and shows confirmation</li>
+      </ul>
+    </div>
+
+    <div class="feature-list">
+      <h3>Live Data</h3>
+      <ul>
+        <li><code>data-sse="/api/notifications/stream"</code> for server-sent events</li>
+        <li><code>data-trigger="every 30s"</code> for polling</li>
+        <li><code>data-swap="prepend"</code> for adding new items to lists</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="example-section">
+    <h2>Why This Matters</h2>
+    <p>
+      This dashboard would traditionally require a JavaScript framework like React or Vue.
+      With html★, the entire application is built with HTML attributes &mdash; no build step,
+      no component system, no state management library. Just HTML that progressively enhances
+      with JavaScript.
+    </p>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-transitions data-page="landing" data-template="page">
+<head>
+  <title>html★ — A platform-native hypermedia framework</title>
+  <meta name="description" content="A platform-native hypermedia framework for modern browsers. ~8KB gzipped, no build step, valid HTML.">
+</head>
+<body>
+
+  <header class="hero">
+    <layout-stack data-layout-gap="m">
+      <h1>html★</h1>
+      <p class="hero-tagline">A platform-native hypermedia framework for modern browsers</p>
+
+      <layout-cluster class="hero-badges" data-layout-gap="s" data-layout-justify="center" aria-label="Key benefits">
+        <layout-badge data-color="success">~8KB gzipped</layout-badge>
+        <layout-badge data-color="info">No build step</layout-badge>
+        <layout-badge data-color="success">Valid HTML</layout-badge>
+      </layout-cluster>
+
+      <layout-cluster class="hero-actions" data-layout-gap="m" data-layout-justify="center" aria-label="Get started">
+        <a href="/docs/quick-start/" class="button" data-push>Get Started</a>
+        <a href="#examples" class="button secondary" data-target="">View Examples</a>
+      </layout-cluster>
+    </layout-stack>
+  </header>
+
+  <layout-grid class="stats-bar" data-layout-min="150px" data-layout-gap="m">
+    <layout-card>
+      <p class="stat-value">~8KB</p>
+      <p class="stat-label">Gzipped</p>
+    </layout-card>
+    <layout-card>
+      <p class="stat-value">17</p>
+      <p class="stat-label">Data Attributes</p>
+    </layout-card>
+    <layout-card>
+      <p class="stat-value">0</p>
+      <p class="stat-label">Dependencies</p>
+    </layout-card>
+    <layout-card>
+      <p class="stat-value">100%</p>
+      <p class="stat-label">Valid HTML</p>
+    </layout-card>
+  </layout-grid>
+
+  <section class="quick-start" aria-labelledby="quick-start-heading">
+    <h2 id="quick-start-heading">Quick Start</h2>
+    <p>Add html★ to your page and start using data attributes:</p>
+    <code-block language="html">&lt;!-- Add the script --&gt;
+&lt;script src="https://unpkg.com/html-star"&gt;&lt;/script&gt;
+
+&lt;!-- AJAX-enable your navigation --&gt;
+&lt;nav data-target="#main" data-push&gt;
+  &lt;a href="/home"&gt;Home&lt;/a&gt;
+  &lt;a href="/about"&gt;About&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main id="main"&gt;
+  &lt;!-- Content loads here --&gt;
+&lt;/main&gt;</code-block>
+  </section>
+
+  <section aria-labelledby="features-heading">
+    <h2 id="features-heading">Key Features</h2>
+
+    <layout-grid data-layout-min="250px" data-layout-gap="m">
+      <layout-card class="feature-card">
+        <h3>Attribute Cascade</h3>
+        <p>Set <code>data-target</code> once on a container and all child links inherit it. Just like CSS!</p>
+      </layout-card>
+      <layout-card class="feature-card">
+        <h3>Smart Inference</h3>
+        <p>URLs from <code>href</code>/<code>action</code>, methods from <code>method</code>. No redundant attributes.</p>
+      </layout-card>
+      <layout-card class="feature-card">
+        <h3>View Transitions</h3>
+        <p>Native View Transitions API support for smooth, animated page changes.</p>
+      </layout-card>
+      <layout-card class="feature-card">
+        <h3>Valid HTML</h3>
+        <p>All configuration via standard <code>data-*</code> attributes. No custom syntax.</p>
+      </layout-card>
+      <layout-card class="feature-card">
+        <h3>Tiny &amp; Fast</h3>
+        <p>Under 8KB gzipped. No dependencies. No build step required.</p>
+      </layout-card>
+      <layout-card class="feature-card">
+        <h3>Progressive Enhancement</h3>
+        <p>Links work without JavaScript. html★ makes them better.</p>
+      </layout-card>
+    </layout-grid>
+  </section>
+
+  <section aria-labelledby="insight-heading">
+    <h2 id="insight-heading">The Key Insight</h2>
+
+    <p>This nav requires <strong>one attribute</strong> to AJAX-enable five links:</p>
+
+    <code-block language="html">&lt;nav data-target="#main" data-push&gt;
+  &lt;a href="/"&gt;Home&lt;/a&gt;
+  &lt;a href="/users"&gt;Users&lt;/a&gt;
+  &lt;a href="/settings"&gt;Settings&lt;/a&gt;
+  &lt;a href="/about"&gt;About&lt;/a&gt;
+  &lt;a href="/help"&gt;Help&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main id="main"&gt;&lt;!-- Content loads here --&gt;&lt;/main&gt;</code-block>
+
+    <p>Without JS, they're normal links. With JS, they become SPA navigation with View Transitions and browser history.</p>
+  </section>
+
+  <section aria-labelledby="comparison-heading">
+    <h2 id="comparison-heading">Comparison</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col">HTMX</th>
+          <th scope="col">Hotwired</th>
+          <th scope="col">html★</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Size (gzip)</th>
+          <td>14KB</td>
+          <td>~20KB</td>
+          <td><strong>~8KB</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Attribute cascade</th>
+          <td>No</td>
+          <td>No</td>
+          <td><strong>Yes</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">URL inference</th>
+          <td>No</td>
+          <td>Partial</td>
+          <td><strong>Yes</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">View Transitions</th>
+          <td>Plugin</td>
+          <td>Partial</td>
+          <td><strong>Native</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Valid HTML</th>
+          <td>No (hx-*)</td>
+          <td>No</td>
+          <td><strong>Yes</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-heading">
+    <h2 id="examples-heading">Examples</h2>
+    <p>Explore interactive demos showcasing html★ features:</p>
+
+    <layout-grid data-layout-min="280px" data-layout-gap="m">
+      <a data-repeat="examples as ex" href="/examples/${ex.slug}/" class="example-card" data-target="">
+        <layout-card>
+          <h3>${ex.title}</h3>
+          <p>${ex.description}</p>
+        </layout-card>
+      </a>
+    </layout-grid>
+  </section>
+
+  <aside class="callout callout-info" role="note">
+    <p class="callout-title">Ready to dive in?</p>
+    <p>Check out the <a href="/docs/quick-start/">Quick Start guide</a> to get started.</p>
+  </aside>
+
+</body>
+</html>

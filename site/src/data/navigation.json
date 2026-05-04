@@ -73,12 +73,14 @@
     {
       "title": "Examples",
       "links": [
+        { "href": "/examples/crm/", "title": "CRM Dashboard", "external": true },
+        { "href": "/examples/shop/", "title": "Product Catalog", "external": true },
+        { "href": "/examples/project-board/", "title": "Project Board", "external": true },
+        { "href": "/examples/dashboard/", "title": "Dashboard", "external": true },
         { "href": "/examples/spa-nav/", "title": "SPA Navigation", "external": true },
         { "href": "/examples/forms/", "title": "Forms", "external": true },
         { "href": "/examples/live-search/", "title": "Live Search", "external": true },
-        { "href": "/examples/infinite-scroll/", "title": "Infinite Scroll", "external": true },
-        { "href": "/examples/dashboard/", "title": "Dashboard", "external": true },
-        { "href": "/examples/vanilla-breeze/", "title": "html\u2605 + Vanilla Breeze", "external": true }
+        { "href": "/examples/infinite-scroll/", "title": "Infinite Scroll", "external": true }
       ]
     }
   ]

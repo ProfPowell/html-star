@@ -1,1 +1,17 @@
 node_modules/
+
+# Cook docs site build output and generated vendor copies
+site/dist/
+site/src/assets/vendor/
+# Example app subdirectories are copied from the repo-root examples/ at
+# build time by site/scripts/build-vendor.js; the .html wrapper pages
+# alongside them are tracked source.
+site/src/examples/*/
+
+# Playwright artifacts
+playwright-report/
+test-results/
+.playwright-mcp/
+
+# Editor / IDE
+.idea/

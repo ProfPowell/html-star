@@ -1,0 +1,98 @@
+<div id="page-content">
+  <h1 class="page-title">Contacts</h1>
+
+  <article class="card">
+    <header class="card-header">
+      <h2>All Contacts</h2>
+      <div style="display: flex; gap: var(--size-s); align-items: center;">
+        <input type="search" name="q" placeholder="Search contacts..."
+               data-trigger="input debounce:300"
+               data-href="/examples/crm/api/contact-search.html"
+               data-target="#contacts-table-body"
+               data-loading-class="loading-dim"
+               data-loading-target="#contacts-table-body"
+               style="padding: var(--size-xs) var(--size-s); border: 1px solid var(--color-border); border-radius: var(--radius-s);"
+               autocomplete="off">
+
+        <select data-trigger="change"
+                data-href="/examples/crm/api/contacts-filtered.html"
+                data-target="#contacts-table-body"
+                data-loading-class="loading-dim"
+                data-loading-target="#contacts-table-body"
+                name="status"
+                style="padding: var(--size-xs) var(--size-s); border: 1px solid var(--color-border); border-radius: var(--radius-s);">
+          <option value="all">All Status</option>
+          <option value="active">Active</option>
+          <option value="lead">Lead</option>
+          <option value="inactive">Inactive</option>
+        </select>
+
+        <button type="button" data-variant="primary"
+                data-href="/examples/crm/modals/add-contact.html"
+                data-target="#modal-content">
+          + Add Contact
+        </button>
+      </div>
+    </header>
+    <div class="card-body" style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr>
+            <th style="text-align: left; padding: var(--size-s); border-bottom: 2px solid var(--color-border); font-size: 0.85rem; color: var(--color-text-muted);">Name</th>
+            <th style="text-align: left; padding: var(--size-s); border-bottom: 2px solid var(--color-border); font-size: 0.85rem; color: var(--color-text-muted);">Email</th>
+            <th style="text-align: left; padding: var(--size-s); border-bottom: 2px solid var(--color-border); font-size: 0.85rem; color: var(--color-text-muted);">Company</th>
+            <th style="text-align: left; padding: var(--size-s); border-bottom: 2px solid var(--color-border); font-size: 0.85rem; color: var(--color-text-muted);">Status</th>
+            <th style="text-align: left; padding: var(--size-s); border-bottom: 2px solid var(--color-border); font-size: 0.85rem; color: var(--color-text-muted);">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="contacts-table-body">
+          <tr>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">Sarah Chen</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">sarah@acme.com</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">Acme Corp</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);"><span class="badge badge-open">Active</span></td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">
+              <button data-variant="ghost" data-href="/examples/crm/modals/contact-detail.html" data-target="#modal-content" style="font-size: 0.85rem;">View</button>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">James Wilson</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">james@techstart.io</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">TechStart Inc</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);"><span class="badge badge-open">Active</span></td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">
+              <button data-variant="ghost" data-href="/examples/crm/modals/contact-detail.html" data-target="#modal-content" style="font-size: 0.85rem;">View</button>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">Maria Garcia</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">maria@globaltech.com</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">GlobalTech</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);"><span class="badge badge-won">Lead</span></td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">
+              <button data-variant="ghost" data-href="/examples/crm/modals/contact-detail.html" data-target="#modal-content" style="font-size: 0.85rem;">View</button>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">David Kim</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">david@startup.co</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">StartupCo</td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);"><span class="badge badge-open">Active</span></td>
+            <td style="padding: var(--size-s); border-bottom: 1px solid var(--color-border);">
+              <button data-variant="ghost" data-href="/examples/crm/modals/contact-detail.html" data-target="#modal-content" style="font-size: 0.85rem;">View</button>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding: var(--size-s);">Lisa Park</td>
+            <td style="padding: var(--size-s);">lisa@inactive.com</td>
+            <td style="padding: var(--size-s);">OldCorp</td>
+            <td style="padding: var(--size-s);"><span class="badge badge-lost">Inactive</span></td>
+            <td style="padding: var(--size-s);">
+              <button data-variant="ghost" data-href="/examples/crm/modals/contact-detail.html" data-target="#modal-content" style="font-size: 0.85rem;">View</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</div>
