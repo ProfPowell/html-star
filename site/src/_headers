@@ -1,0 +1,20 @@
+# Cloudflare Pages cache rules.
+# https://developers.cloudflare.com/pages/configuration/headers/
+#
+# CSS/JS we author here get a short TTL so visitors don't keep seeing stale
+# styles for hours after each deploy. Vendored bundles (vanilla-breeze,
+# code-block, etc.) and pagefind chunks are content-addressed enough at the
+# bundle level that their full filenames change rarely, so we let them be
+# cached longer.
+
+/assets/css/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/assets/js/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+/assets/vendor/*
+  Cache-Control: public, max-age=86400
+
+/pagefind/*
+  Cache-Control: public, max-age=3600
