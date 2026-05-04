@@ -10,10 +10,14 @@
   <div data-include="/includes/header.html"></div>
 
   <main id="main">
-    <layout-center>
-      <layout-sidebar>
+    <layout-center data-layout-max="wide">
+      <layout-sidebar data-layout-gap="xl" data-layout-content-min="60">
         <div data-include="/includes/docs-sidebar.html"></div>
         <article id="content" class="docs-content">
+          <header class="docs-header">
+            <h1>${title}</h1>
+            <p class="docs-lede">${description}</p>
+          </header>
           <heading-links>
             <layout-stack data-layout-gap="m">
               ${content}
