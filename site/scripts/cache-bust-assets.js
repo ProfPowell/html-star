@@ -28,9 +28,10 @@ try {
 }
 
 // Match attribute values that point at any of our cache-busted asset paths.
-// The capture group is the URL (without quotes); we rewrite by stripping any
-// existing ?v= and appending a fresh one.
-const ASSET_PATTERN = /(?<=["'(])(\/(?:assets\/(?:css|js|vendor)|pagefind|favicon\.svg)[^"'?\s)]*)(\?[^"'\s)]*)?/g;
+// Only target paths that end in a known file extension so directory-style
+// values (e.g. data-icon-path="/assets/vendor/vanilla-breeze/icons") aren't
+// rewritten and broken.
+const ASSET_PATTERN = /(?<=["'(])(\/(?:assets\/(?:css|js|vendor)|pagefind|favicon)[^"'?\s)]*\.(?:css|js|svg|json|woff2?|map))(\?[^"'\s)]*)?/g;
 
 async function walk(dir) {
   const out = [];

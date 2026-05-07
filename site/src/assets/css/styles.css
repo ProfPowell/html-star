@@ -11,6 +11,32 @@ a.button.secondary {
   --_text: var(--color-interactive) !important;
 }
 
+/* Prose links — match VB's "blue + always underlined" treatment so a
+   reader can see at a glance that something is a link. Unlayered so it
+   beats VB's layered defaults that left article anchors looking like
+   plain dark-gray text. Excludes anchors that already opt into a
+   different role (heading anchors, button-styled anchors, cards,
+   layout-card link wrappers, sidebar nav links). */
+.docs-content p a,
+.docs-content li a,
+.docs-content blockquote a,
+.docs-content td a,
+.docs-content th a,
+.callout p a {
+  color: var(--color-interactive) !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.docs-content p a:hover,
+.docs-content li a:hover,
+.docs-content blockquote a:hover,
+.docs-content td a:hover,
+.docs-content th a:hover,
+.callout p a:hover {
+  text-decoration-thickness: 2px;
+}
+
 @layer site {
   body {
     min-height: 100vh;
@@ -36,6 +62,35 @@ a.button.secondary {
      (header.site, nav.horizontal.pills, mobile-menu, drop-down).
      Only minimal site-specific tweaks belong here. */
 
+  /* ---------- Header dropdown menus ---------- */
+
+  /* VB's drop-down menu has flat link items by default. We add
+     section labels (<li class="menu-label">) so one dropdown can
+     group "Getting Started" / "Core Concepts" etc. — style them
+     as small uppercase muted headers, with breathing room between
+     groups. */
+  drop-down menu li.menu-label {
+    list-style: none;
+    padding: var(--size-s) var(--size-m) var(--size-2xs);
+    margin-block-start: var(--size-xs);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+  drop-down menu li.menu-label:first-child {
+    margin-block-start: 0;
+  }
+
+  /* Bump vertical breathing room on dropdown items so a 12-item
+     menu doesn't feel like a wall of text. */
+  drop-down menu li > a {
+    padding-block: var(--size-xs);
+    line-height: 1.4;
+  }
+
   /* ---------- Docs page layout ---------- */
 
   /* Push docs content away from the page header. */
@@ -45,21 +100,24 @@ a.button.secondary {
 
   /* Page-level docs header (title + description) above the article body. */
   .docs-header {
-    margin-block-end: var(--size-xl);
-    padding-block-end: var(--size-l);
+    margin-block-end: var(--size-l);
+    padding-block-end: var(--size-m);
     border-block-end: var(--border-width-thin) solid var(--color-border);
   }
 
   .docs-header h1 {
     margin: 0;
-    font-size: var(--font-size-3xl);
-    line-height: 1.15;
+    font-size: var(--font-size-4xl);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
   }
 
   .docs-lede {
-    margin: var(--size-s) 0 0;
+    margin: var(--size-xs) 0 0;
     color: var(--color-text-muted);
     font-size: var(--font-size-lg);
+    line-height: 1.5;
+    max-inline-size: 50rem;
   }
 
   /* Sidebar nav within the docs sidebar — keep it sticky so long
