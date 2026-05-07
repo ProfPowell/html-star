@@ -2,6 +2,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
+<!-- Disable vanilla-breeze analytics. VB's analytics module logs every
+     page.view / perf.* / __scroll event to the console when transport
+     isn't set, and the default endpoint (/api/analytics) doesn't exist
+     on this host. Disabled keeps the dev console clean. -->
+<script>
+  window.vbAnalyticsConfig = { transport: 'disabled' };
+</script>
+
 <!-- html-star defaults via meta tags -->
 <meta name="htmlstar:target" content="#content">
 <meta name="htmlstar:swap" content="inner">
