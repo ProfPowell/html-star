@@ -37,6 +37,24 @@ a.button.secondary {
   text-decoration-thickness: 2px;
 }
 
+/* Card-style anchors wrap structured content (a heading + a description
+   + tags) and should not look like a "link" -- they look like clickable
+   cards. VB's defaults give every <a> an underline and an interactive
+   color; on hover, a:has(> layout-card) loses to a:hover by source
+   order so the underline + interactive color creep back in. Pin both
+   states unlayered so the cascade can't pull them away. */
+a.example-card,
+a.example-card:hover,
+a.example-card:focus,
+a.example-card:focus-visible,
+a.example-link-card,
+a.example-link-card:hover,
+a.example-link-card:focus,
+a.example-link-card:focus-visible {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
 @layer site {
   body {
     min-height: 100vh;
